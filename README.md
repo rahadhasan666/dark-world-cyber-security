@@ -17,6 +17,12 @@ Official website of the Bengali cybersecurity YouTube channel **DARK WORLD | CYB
 - 6 learning categories (Kali Linux, Ethical Hacking, Website Security, Social
   Engineering Awareness, OSINT & Recon, Android & Flutter)
 - Latest 6 videos, top 3 most-watched, full 21-video archive table
+- **Cyber Security Learning page** (`#/learn`) — beginner roadmap, Kali Linux basic
+  commands grouped by topic (navigation, files, system, permission, packages,
+  search, network, monitoring) with copy buttons, and 8 important tools
+  (Nmap, Metasploit, SQLMap, OWASP ZAP, Burp Suite, Wireshark, Hydra,
+  Aircrack-ng) with install + basic commands. All content is lab-only
+  (localhost / own VM) with an authorized-testing-only warning.
 - About + safety warning (educational content only)
 
 ## Run locally

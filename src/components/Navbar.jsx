@@ -1,20 +1,33 @@
 import { useState } from 'react'
 import { CloseIcon, MenuIcon, ShieldIcon } from './icons.jsx'
 
-const LINKS = [
-  { href: '#learn', label: 'কী শিখবে' },
-  { href: '#latest', label: 'লেটেস্ট ভিডিও' },
-  { href: '#popular', label: 'জনপ্রিয়' },
-  { href: '#all', label: 'সব ভিডিও' },
-  { href: '#about', label: 'সম্পর্কে' },
-]
-
-export default function Navbar() {
+export default function Navbar({ onSection }) {
   const [open, setOpen] = useState(false)
+
+  function section(id) {
+    return (e) => {
+      e.preventDefault()
+      setOpen(false)
+      onSection(id)
+    }
+  }
+
   return (
     <nav className="nav">
       <div className="nav-inner">
-        <a className="logo" href="#top">
+        <a
+          className="logo"
+          href="#/"
+          onClick={(e) => {
+            e.preventDefault()
+            setOpen(false)
+            if (window.location.hash !== '#/' && window.location.hash !== '') {
+              window.location.hash = '#/'
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            }
+          }}
+        >
           <span className="logo-mark">
             <ShieldIcon />
           </span>
@@ -30,11 +43,24 @@ export default function Navbar() {
           {open ? <CloseIcon /> : <MenuIcon />}
         </button>
         <div className={`nav-links${open ? ' open' : ''}`}>
-          {LINKS.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-              {l.label}
-            </a>
-          ))}
+          <a href="#learn" onClick={section('learn')}>
+            কী শিখবে
+          </a>
+          <a href="#/learn" onClick={() => setOpen(false)} className="nav-learn">
+            Learning
+          </a>
+          <a href="#latest" onClick={section('latest')}>
+            লেটেস্ট ভিডিও
+          </a>
+          <a href="#popular" onClick={section('popular')}>
+            জনপ্রিয়
+          </a>
+          <a href="#all" onClick={section('all')}>
+            সব ভিডিও
+          </a>
+          <a href="#about" onClick={section('about')}>
+            সম্পর্কে
+          </a>
           <a
             className="nav-cta"
             href="https://youtube.com/@darkworld45"

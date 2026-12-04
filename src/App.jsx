@@ -1,42 +1,97 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import GravityCanvas from './components/GravityCanvas.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import Categories from './components/Categories.jsx'
+import Learning from './components/Learning.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
 import { About, Footer } from './components/About.jsx'
 
+function getRoute() {
+  return window.location.hash === '#/learn' ? 'learn' : 'home'
+}
+
+function LearnBanner() {
+  return (
+    <section className="section">
+      <div className="learn-banner reveal">
+        <div className="learn-banner-text">
+          <span className="kicker">NEW • CYBER SECURITY LEARNING</span>
+          <h2>একদম শুরু থেকে শেখো — বেসিক গাইড</h2>
+          <p>
+            Kali Linux-এর বেসিক কমান্ড থেকে Nmap, Metasploit, SQLMap-এর মতো গুরুত্বপূর্ণ
+            টুলগুলোর ব্যবহার — বাংলায়, ধাপে ধাপে, কপি করার মতো কমান্ডসহ।
+          </p>
+        </div>
+        <a className="btn btn-primary" href="#/learn">
+          শেখা শুরু করো
+        </a>
+      </div>
+    </section>
+  )
+}
+
 export default function App() {
+  const [route, setRoute] = useState(getRoute)
+
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-            io.unobserve(entry.target)
-          }
-        }
-      },
-      { threshold: 0.12 },
-    )
-    const els = document.querySelectorAll('.reveal')
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    const onHash = () => {
+      setRoute(getRoute())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
   }, [])
+
+  useEffect(() => {
+    let io
+    const t = window.setTimeout(() => {
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible')
+              io.unobserve(entry.target)
+            }
+          }
+        },
+        { threshold: 0.12 },
+      )
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+    }, 60)
+    return () => {
+      window.clearTimeout(t)
+      if (io) io.disconnect()
+    }
+  }, [route])
+
+  function goSection(id) {
+    if (route !== 'home') window.location.hash = '#/'
+    window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    }, 120)
+  }
 
   return (
     <div className="app">
       <GravityCanvas />
       <div className="orb orb-a" aria-hidden="true" />
       <div className="orb orb-b" aria-hidden="true" />
-      <Navbar />
+      <Navbar onSection={goSection} />
       <main>
-        <Hero />
-        <Categories />
-        <LatestVideos />
-        <PopularVideos />
-        <AllVideos />
-        <About />
+        {route === 'learn' ? (
+          <Learning />
+        ) : (
+          <>
+            <Hero />
+            <Categories />
+            <LearnBanner />
+            <LatestVideos />
+            <PopularVideos />
+            <AllVideos />
+            <About />
+          </>
+        )}
       </main>
       <Footer />
     </div>
