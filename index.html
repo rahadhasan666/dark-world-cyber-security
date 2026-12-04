@@ -5,117 +5,171 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DARK WORLD | CYBER SECURITY — Learn, Explore, Secure</title>
 <meta name="description" content="DARK WORLD | CYBER SECURITY — Bengali cybersecurity tutorials: Kali Linux, Ethical Hacking, Cyber Awareness, Android & Flutter. LEARN | EXPLORE | SECURE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0e14;
-    --bg2: #0f1622;
-    --card: #111a28;
-    --border: #1e2d42;
+    --bg: #05070d;
+    --bg2: #0a0f1c;
+    --card: rgba(17, 26, 40, 0.72);
+    --border: rgba(0, 255, 136, 0.16);
     --green: #00ff88;
     --cyan: #00d4ff;
+    --violet: #a855f7;
     --red: #ff3b5c;
-    --text: #e6edf3;
-    --muted: #8b98a9;
     --yellow: #ffd60a;
+    --text: #eef3f8;
+    --muted: #93a1b5;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Bengali', sans-serif; line-height: 1.6; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Hind Siliguri', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .logo, .btn, .stat b { font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  ::selection { background: var(--green); color: #04140a; }
 
-  /* Navbar */
-  nav { position: sticky; top: 0; z-index: 50; background: rgba(10,14,20,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 1px; color: var(--text); }
-  .logo span { color: var(--green); }
-  .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
-  .nav-links a { color: var(--muted); font-weight: 600; font-size: .95rem; }
+  /* ---------- Gravity canvas + orbs ---------- */
+  #gravity { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .5; z-index: 0; pointer-events: none; }
+  .orb-1 { width: 480px; height: 480px; background: radial-gradient(circle, rgba(0,255,136,.55), transparent 65%); top: -140px; left: -120px; animation: drift1 22s ease-in-out infinite alternate; }
+  .orb-2 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(0,212,255,.5), transparent 65%); top: 35%; right: -160px; animation: drift2 26s ease-in-out infinite alternate; }
+  .orb-3 { width: 380px; height: 380px; background: radial-gradient(circle, rgba(168,85,247,.45), transparent 65%); bottom: -140px; left: 30%; animation: drift3 30s ease-in-out infinite alternate; }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(90px, 60px) scale(1.15); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-70px, -50px) scale(.95); } }
+  @keyframes drift3 { from { transform: translate(0,0) scale(1); } to { transform: translate(60px, -70px) scale(1.2); } }
+  .page { position: relative; z-index: 1; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-d1 { transition-delay: .08s; } .reveal-d2 { transition-delay: .16s; }
+  .reveal-d3 { transition-delay: .24s; } .reveal-d4 { transition-delay: .32s; }
+  .reveal-d5 { transition-delay: .4s; } .reveal-d6 { transition-delay: .48s; }
+
+  /* ---------- Navbar ---------- */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(5,7,13,.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.07); }
+  .nav-inner { max-width: 1140px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 1px; color: var(--text); }
+  .logo span { background: linear-gradient(90deg, var(--green), var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); font-weight: 600; font-size: .95rem; transition: color .2s; }
   .nav-links a:hover { color: var(--green); text-decoration: none; }
 
-  /* Hero */
-  header { text-align: center; padding: 70px 20px 50px; background: radial-gradient(ellipse at 50% 0%, #12233d 0%, var(--bg) 65%); }
-  .badge { display: inline-block; border: 1px solid var(--green); color: var(--green); border-radius: 999px; padding: 5px 16px; font-size: .85rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 18px; }
-  h1 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 900; line-height: 1.15; }
-  h1 .cyber { color: var(--green); }
-  .tagline { margin-top: 12px; font-size: 1.15rem; letter-spacing: 4px; font-weight: 700; color: var(--cyan); }
-  .hero-sub { max-width: 640px; margin: 18px auto 0; color: var(--muted); font-size: 1.05rem; }
-  .btn-row { margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 12px 26px; border-radius: 10px; font-weight: 700; font-size: 1rem; }
-  .btn:hover { text-decoration: none; opacity: .9; }
-  .btn-red { background: var(--red); color: #fff; }
-  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--bg2); }
+  /* ---------- Hero ---------- */
+  header { text-align: center; padding: 90px 20px 56px; }
+  .badge { display: inline-block; border: 1px solid rgba(0,255,136,.5); background: rgba(0,255,136,.08); color: var(--green); border-radius: 999px; padding: 6px 18px; font-size: .85rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 20px; box-shadow: 0 0 24px rgba(0,255,136,.18); animation: pulseGlow 2.6s ease-in-out infinite; }
+  @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 18px rgba(0,255,136,.14); } 50% { box-shadow: 0 0 34px rgba(0,255,136,.35); } }
+  h1 { font-size: clamp(2.1rem, 6.5vw, 3.8rem); font-weight: 700; line-height: 1.12; letter-spacing: -1px; }
+  h1 .cyber { background: linear-gradient(90deg, var(--green), var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% auto; animation: shine 5s linear infinite; }
+  @keyframes shine { to { background-position: 200% center; } }
+  .tagline { margin-top: 16px; font-size: 1.2rem; letter-spacing: 5px; font-weight: 700; color: var(--cyan); min-height: 1.8em; }
+  .tagline .caret { display: inline-block; width: 3px; height: 1.1em; background: var(--green); vertical-align: -0.15em; margin-left: 3px; animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-sub { max-width: 660px; margin: 16px auto 0; color: var(--muted); font-size: 1.08rem; }
+  .btn-row { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 28px; border-radius: 999px; font-weight: 700; font-size: 1rem; transition: transform .2s, box-shadow .2s; }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn-red { background: linear-gradient(135deg, #ff3b5c, #ff6a3d); color: #fff; box-shadow: 0 8px 28px rgba(255,59,92,.4); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,.18); color: var(--text); background: rgba(255,255,255,.05); backdrop-filter: blur(6px); }
+  .btn-ghost:hover { border-color: var(--green); box-shadow: 0 8px 28px rgba(0,255,136,.18); }
 
-  /* Stats */
-  .stats { max-width: 900px; margin: 0 auto; padding: 0 20px 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
-  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 12px; text-align: center; }
-  .stat b { display: block; font-size: 1.9rem; color: var(--green); }
+  /* ---------- Stats ---------- */
+  .stats { max-width: 920px; margin: 0 auto; padding: 0 20px 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 12px; text-align: center; backdrop-filter: blur(10px); transition: transform .25s, border-color .25s; }
+  .stat:hover { transform: translateY(-4px) scale(1.02); border-color: rgba(0,255,136,.45); }
+  .stat b { display: block; font-size: 2rem; background: linear-gradient(90deg, var(--green), var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .stat span { color: var(--muted); font-size: .92rem; }
 
-  main { max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; }
-  section { margin-top: 56px; }
-  h2 { font-size: 1.7rem; margin-bottom: 6px; }
+  main { max-width: 1140px; margin: 0 auto; padding: 30px 20px 60px; }
+  section { margin-top: 64px; }
+  h2 { font-size: 1.8rem; margin-bottom: 6px; }
   h2 .bar { color: var(--green); }
-  .sec-sub { color: var(--muted); margin-bottom: 22px; }
+  .sec-sub { color: var(--muted); margin-bottom: 24px; }
 
-  /* Category cards */
-  .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .cat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; transition: border-color .2s, transform .2s; }
-  .cat:hover { border-color: var(--green); transform: translateY(-3px); }
-  .cat .icon { font-size: 2rem; }
-  .cat h3 { margin: 10px 0 6px; font-size: 1.15rem; }
-  .cat p { color: var(--muted); font-size: .95rem; }
-  .cat .count { display: inline-block; margin-top: 12px; font-size: .85rem; font-weight: 700; color: var(--cyan); }
+  /* ---------- Category cards ---------- */
+  .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .cat { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 24px; backdrop-filter: blur(10px); transition: transform .25s, border-color .25s, box-shadow .25s; transform-style: preserve-3d; will-change: transform; }
+  .cat:hover { border-color: rgba(0,255,136,.5); box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(0,255,136,.15), 0 0 32px rgba(0,255,136,.12); }
+  .cat .icon { font-size: 2.1rem; filter: drop-shadow(0 4px 12px rgba(0,255,136,.35)); }
+  .cat h3 { margin: 12px 0 6px; font-size: 1.18rem; }
+  .cat p { color: var(--muted); font-size: .96rem; }
+  .cat .count { display: inline-block; margin-top: 14px; font-size: .85rem; font-weight: 700; color: var(--cyan); }
 
-  /* Video grid */
+  /* ---------- Video grid ---------- */
   .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-  .video { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color .2s, transform .2s; }
-  .video:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .video { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; overflow: hidden; backdrop-filter: blur(10px); transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .video:hover { transform: translateY(-6px); border-color: rgba(0,212,255,.55); box-shadow: 0 20px 44px rgba(0,0,0,.5), 0 0 28px rgba(0,212,255,.14); }
   .video a { display: block; color: var(--text); }
   .video a:hover { text-decoration: none; }
-  .thumb { position: relative; display: block; }
-  .thumb img { width: 100%; height: 180px; object-fit: cover; display: block; }
-  .dur { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.85); color: #fff; font-size: .8rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
-  .vbody { padding: 14px 16px 16px; }
-  .vbody h3 { font-size: 1rem; line-height: 1.45; }
-  .vmeta { margin-top: 8px; color: var(--muted); font-size: .85rem; display: flex; gap: 14px; flex-wrap: wrap; }
-  .new-tag { display: inline-block; background: var(--red); color: #fff; font-size: .72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; letter-spacing: 1px; }
+  .thumb { position: relative; display: block; overflow: hidden; }
+  .thumb img { width: 100%; height: 180px; object-fit: cover; display: block; transition: transform .45s ease; }
+  .video:hover .thumb img { transform: scale(1.07); }
+  .thumb::after { content: "▶"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; color: #fff; background: rgba(0,0,0,.35); opacity: 0; transition: opacity .25s; text-shadow: 0 2px 18px rgba(0,0,0,.8); }
+  .video:hover .thumb::after { opacity: 1; }
+  .dur { position: absolute; right: 8px; bottom: 8px; z-index: 2; background: rgba(0,0,0,.85); color: #fff; font-size: .8rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+  .vbody { padding: 15px 17px 17px; }
+  .vbody h3 { font-size: 1.02rem; line-height: 1.45; font-family: 'Hind Siliguri', sans-serif; font-weight: 600; }
+  .vmeta { margin-top: 9px; color: var(--muted); font-size: .85rem; display: flex; gap: 14px; flex-wrap: wrap; }
+  .new-tag { display: inline-block; background: linear-gradient(135deg, var(--red), #ff6a3d); color: #fff; font-size: .72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; letter-spacing: 1px; animation: pulseGlow 2.4s ease-in-out infinite; }
 
-  /* Popular */
+  /* ---------- Popular ---------- */
   .pop-list { display: flex; flex-direction: column; gap: 12px; }
-  .pop { display: flex; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; }
-  .pop .rank { font-size: 1.8rem; font-weight: 900; color: var(--yellow); min-width: 40px; text-align: center; }
-  .pop h3 { font-size: 1rem; }
+  .pop { display: flex; gap: 18px; align-items: center; background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 14px 18px; backdrop-filter: blur(10px); transition: transform .25s, border-color .25s; }
+  .pop:hover { transform: translateX(6px); border-color: rgba(255,214,10,.5); }
+  .pop .rank { font-size: 2rem; font-weight: 700; min-width: 44px; text-align: center; background: linear-gradient(180deg, var(--yellow), #ff9a3d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .pop h3 { font-size: 1.02rem; font-family: 'Hind Siliguri', sans-serif; font-weight: 600; }
   .pop .vmeta { margin-top: 4px; }
 
-  /* Archive table */
+  /* ---------- Archive table ---------- */
+  .table-wrap { overflow-x: auto; border: 1px solid rgba(255,255,255,.09); border-radius: 18px; background: var(--card); backdrop-filter: blur(10px); }
   .archive { width: 100%; border-collapse: collapse; font-size: .95rem; }
-  .archive th, .archive td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .archive th, .archive td { text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.06); }
   .archive th { color: var(--green); font-size: .85rem; letter-spacing: 1px; }
-  .archive td.date { color: var(--muted); white-space: nowrap; }
-  .archive td.views { color: var(--muted); white-space: nowrap; }
-  .archive tr:hover td { background: var(--bg2); }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+  .archive td.date, .archive td.views { color: var(--muted); white-space: nowrap; }
+  .archive tbody tr { transition: background .2s; }
+  .archive tbody tr:hover td { background: rgba(0,255,136,.05); }
 
-  /* About */
-  .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .about-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
-  .about-card h3 { margin-bottom: 8px; }
+  /* ---------- About ---------- */
+  .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .about-card { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 26px; backdrop-filter: blur(10px); transition: transform .25s, border-color .25s; }
+  .about-card:hover { transform: translateY(-4px); border-color: rgba(168,85,247,.5); }
+  .about-card h3 { margin-bottom: 10px; }
   .about-card p, .about-card li { color: var(--muted); }
   .about-card ul { padding-left: 20px; }
 
-  .warning { margin-top: 56px; background: #2a1503; border: 1px solid #7a4a06; border-radius: 14px; padding: 20px 22px; }
+  .warning { margin-top: 64px; background: linear-gradient(135deg, rgba(255,214,10,.1), rgba(255,59,92,.08)); border: 1px solid rgba(255,214,10,.35); border-radius: 18px; padding: 22px 24px; }
   .warning h3 { color: var(--yellow); margin-bottom: 6px; }
   .warning p { color: #e8c88a; font-size: .95rem; }
 
-  footer { border-top: 1px solid var(--border); padding: 30px 20px 40px; text-align: center; color: var(--muted); }
-  footer .flinks { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+  footer { position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,.07); padding: 34px 20px 44px; text-align: center; color: var(--muted); }
+  footer .flinks { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
   @media (max-width: 600px) {
-    .pop { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .pop { flex-direction: column; align-items: flex-start; gap: 4px; }
     .tagline { letter-spacing: 2px; }
+    header { padding-top: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
+
+<canvas id="gravity"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="page">
 
 <nav>
   <div class="nav-inner">
@@ -133,7 +187,7 @@
 <header>
   <div class="badge">🇧🇩 BANGLA CYBERSECURITY CHANNEL</div>
   <h1>DARK WORLD <span class="cyber">| CYBER SECURITY</span></h1>
-  <div class="tagline">LEARN &nbsp;|&nbsp; EXPLORE &nbsp;|&nbsp; SECURE</div>
+  <div class="tagline"><span id="typewriter"></span><span class="caret"></span></div>
   <p class="hero-sub">বাংলায় সাইবার সিকিউরিটি শেখো — Kali Linux, Ethical Hacking, Cyber Awareness — একদম শুরু থেকে, সহজ ভাষায়, নিজের ল্যাবে নিরাপদে প্র্যাকটিস করে।</p>
   <div class="btn-row">
     <a class="btn btn-red" href="https://youtube.com/@darkworld45" target="_blank" rel="noopener">▶ YouTube-এ Subscribe করো</a>
@@ -142,50 +196,50 @@
 </header>
 
 <div class="stats">
-  <div class="stat"><b>70+</b><span>Subscribers</span></div>
-  <div class="stat"><b>25</b><span>ভিডিও</span></div>
-  <div class="stat"><b>10,800+</b><span>মোট Views</span></div>
-  <div class="stat"><b>2025</b><span>থেকে শুরু</span></div>
+  <div class="stat reveal"><b><span class="count-up" data-target="70">0</span>+</b><span>Subscribers</span></div>
+  <div class="stat reveal reveal-d1"><b><span class="count-up" data-target="25">0</span></b><span>ভিডিও</span></div>
+  <div class="stat reveal reveal-d2"><b><span class="count-up" data-target="10800">0</span>+</b><span>মোট Views</span></div>
+  <div class="stat reveal reveal-d3"><b>2025</b><span>থেকে শুরু</span></div>
 </div>
 
 <main>
 
   <!-- What you learn -->
   <section id="learn">
-    <h2><span class="bar">▸</span> এখানে কী কী শিখবে</h2>
-    <p class="sec-sub">চ্যানেলে যেসব বিষয়ে শিক্ষামূলক ভিডিও দেওয়া হয় — সবই বাংলায়, একদম প্র্যাকটিক্যাল।</p>
+    <h2 class="reveal"><span class="bar">▸</span> এখানে কী কী শিখবে</h2>
+    <p class="sec-sub reveal">চ্যানেলে যেসব বিষয়ে শিক্ষামূলক ভিডিও দেওয়া হয় — সবই বাংলায়, একদম প্র্যাকটিক্যাল।</p>
     <div class="cats">
-      <div class="cat">
+      <div class="cat tilt reveal">
         <div class="icon">🐉</div>
         <h3>Kali Linux — Zero to Hero</h3>
         <p>ইনস্টল, বুট, বেসিক কমান্ড থেকে অ্যাডভান্সড টুল পর্যন্ত — ধাপে ধাপে পুরো কোর্স। নতুনদের জন্য Class 01, 02 সিরিজ চলছে।</p>
         <span class="count">▶ Class 01 দেখো — Basic Commands</span>
       </div>
-      <div class="cat">
+      <div class="cat tilt reveal reveal-d1">
         <div class="icon">🛡️</div>
         <h3>Ethical Hacking</h3>
         <p>Metasploit, Burp Suite, SQL Injection, POST Data Injection — শুধু নিজের ল্যাবে, শেখার জন্য। কীভাবে আক্রমণ হয়, আর কীভাবে বাঁচবে।</p>
         <span class="count">▶ Metasploit Full Course</span>
       </div>
-      <div class="cat">
+      <div class="cat tilt reveal reveal-d2">
         <div class="icon">🔍</div>
         <h3>Website Security Testing</h3>
         <p>OWASP ZAP দিয়ে ওয়েবসাইটের দুর্বলতা খুঁজে বের করা — Vulnerability Scanning হাতে-কলমে শেখো।</p>
         <span class="count">▶ OWASP ZAP #01 &amp; #02</span>
       </div>
-      <div class="cat">
+      <div class="cat tilt reveal">
         <div class="icon">🎭</div>
         <h3>Social Engineering Awareness</h3>
         <p>সোশ্যাল ইঞ্জিনিয়ারিং কী, কীভাবে কাজ করে, আর কীভাবে নিজেকে বাঁচাবে — সচেতনতামূলক ভিডিও, নিরাপদ ল্যাব ডেমোসহ।</p>
         <span class="count">▶ শীঘ্রই আসছে — Safe Lab Demo</span>
       </div>
-      <div class="cat">
+      <div class="cat tilt reveal reveal-d1">
         <div class="icon">🕵️</div>
         <h3>OSINT &amp; Recon</h3>
         <p>Spiderfoot, Bettercap, MITM Attack — তথ্য সংগ্রহ আর নেটওয়ার্ক অ্যানালাইসিসের টুলগুলো বাংলায়।</p>
         <span class="count">▶ Spiderfoot OSINT Guide</span>
       </div>
-      <div class="cat">
+      <div class="cat tilt reveal reveal-d2">
         <div class="icon">📱</div>
         <h3>Android &amp; Flutter Development</h3>
         <p>Kali Linux-এ Android Studio + Flutter সেটআপ থেকে অ্যাপ বানানো পর্যন্ত — ডেভেলপমেন্ট শেখার ভিডিও।</p>
@@ -196,42 +250,42 @@
 
   <!-- Latest videos -->
   <section id="latest">
-    <h2><span class="bar">▸</span> লেটেস্ট ভিডিও</h2>
-    <p class="sec-sub">সবচেয়ে নতুন আপলোডগুলো — থাম্বনেইলে ক্লিক করলেই YouTube-এ দেখতে পারবে।</p>
+    <h2 class="reveal"><span class="bar">▸</span> লেটেস্ট ভিডিও</h2>
+    <p class="sec-sub reveal">সবচেয়ে নতুন আপলোডগুলো — থাম্বনেইলে ক্লিক করলেই YouTube-এ দেখতে পারবে।</p>
     <div class="videos">
-      <div class="video">
+      <div class="video reveal">
         <a href="https://www.youtube.com/watch?v=auRXWXE-I0w" target="_blank" rel="noopener">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/auRXWXE-I0w/hqdefault.jpg" alt="Localhost এ Free Domain সেটআপ!"><span class="dur">1:43</span></span>
+          <span class="thumb"><img src="https://i.ytimg.com/vi/auRXWXE-I0w/hqdefault.jpg" alt="Localhost এ Free Domain সেটআপ!" loading="lazy"><span class="dur">1:43</span></span>
           <span class="vbody"><span class="new-tag">NEW</span><h3>Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial</h3><span class="vmeta"><span>📅 24 Nov 2026</span><span>👁 215 views</span><span>👍 5</span></span></span>
         </a>
       </div>
-      <div class="video">
+      <div class="video reveal reveal-d1">
         <a href="https://www.youtube.com/watch?v=NrUbzKRH6Is" target="_blank" rel="noopener">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/NrUbzKRH6Is/hqdefault.jpg" alt="OWASP ZAP Tutorial Bangla #02"><span class="dur">2:56</span></span>
+          <span class="thumb"><img src="https://i.ytimg.com/vi/NrUbzKRH6Is/hqdefault.jpg" alt="OWASP ZAP Tutorial Bangla #02" loading="lazy"><span class="dur">2:56</span></span>
           <span class="vbody"><span class="new-tag">NEW</span><h3>OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #02</h3><span class="vmeta"><span>📅 28 Oct 2026</span><span>👁 82 views</span><span>👍 0</span></span></span>
         </a>
       </div>
-      <div class="video">
+      <div class="video reveal reveal-d2">
         <a href="https://www.youtube.com/watch?v=4_p2rzNMCZ4" target="_blank" rel="noopener">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/4_p2rzNMCZ4/hqdefault.jpg" alt="OWASP ZAP Tutorial Bangla #01"><span class="dur">3:26</span></span>
+          <span class="thumb"><img src="https://i.ytimg.com/vi/4_p2rzNMCZ4/hqdefault.jpg" alt="OWASP ZAP Tutorial Bangla #01" loading="lazy"><span class="dur">3:26</span></span>
           <span class="vbody"><h3>OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01</h3><span class="vmeta"><span>📅 21 Oct 2026</span><span>👁 112 views</span><span>👍 2</span></span></span>
         </a>
       </div>
-      <div class="video">
+      <div class="video reveal">
         <a href="https://www.youtube.com/watch?v=qC54vxV8CrI" target="_blank" rel="noopener">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/qC54vxV8CrI/hqdefault.jpg" alt="Kali Linux Zero to Hero Class 01"><span class="dur">8:34</span></span>
+          <span class="thumb"><img src="https://i.ytimg.com/vi/qC54vxV8CrI/hqdefault.jpg" alt="Kali Linux Zero to Hero Class 01" loading="lazy"><span class="dur">8:34</span></span>
           <span class="vbody"><h3>Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla</h3><span class="vmeta"><span>📅 14 Oct 2026</span><span>👁 227 views</span><span>👍 4</span></span></span>
         </a>
       </div>
-      <div class="video">
+      <div class="video reveal reveal-d1">
         <a href="https://www.youtube.com/watch?v=Xn2T8p_dpHQ" target="_blank" rel="noopener">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/Xn2T8p_dpHQ/hqdefault.jpg" alt="How hackers gain remote access"><span class="dur">2:34</span></span>
+          <span class="thumb"><img src="https://i.ytimg.com/vi/Xn2T8p_dpHQ/hqdefault.jpg" alt="How hackers gain remote access" loading="lazy"><span class="dur">2:34</span></span>
           <span class="vbody"><h3>This is how hackers gain remote access to a system. Let's break it down</h3><span class="vmeta"><span>📅 2 Oct 2026</span><span>👁 53 views</span><span>👍 2</span></span></span>
         </a>
       </div>
-      <div class="video">
+      <div class="video reveal reveal-d2">
         <a href="https://www.youtube.com/watch?v=KqG14j7clJQ" target="_blank" rel="noopener">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/KqG14j7clJQ/hqdefault.jpg" alt="POST Data Injection Testing"><span class="dur">5:11</span></span>
+          <span class="thumb"><img src="https://i.ytimg.com/vi/KqG14j7clJQ/hqdefault.jpg" alt="POST Data Injection Testing" loading="lazy"><span class="dur">5:11</span></span>
           <span class="vbody"><h3>🔐 POST Data Injection Testing Explained | Kali Linux &amp; Android Termux</h3><span class="vmeta"><span>📅 16 Sep 2026</span><span>👁 113 views</span><span>👍 3</span></span></span>
         </a>
       </div>
@@ -240,24 +294,24 @@
 
   <!-- Most popular -->
   <section id="popular">
-    <h2><span class="bar">▸</span> সবচেয়ে জনপ্রিয় ভিডিও</h2>
-    <p class="sec-sub">দর্শকরা সবচেয়ে বেশি দেখেছে যেগুলো।</p>
+    <h2 class="reveal"><span class="bar">▸</span> সবচেয়ে জনপ্রিয় ভিডিও</h2>
+    <p class="sec-sub reveal">দর্শকরা সবচেয়ে বেশি দেখেছে যেগুলো।</p>
     <div class="pop-list">
-      <div class="pop">
+      <div class="pop reveal">
         <div class="rank">1</div>
         <div>
           <h3><a href="https://www.youtube.com/watch?v=_SVJlg0w-_I" target="_blank" rel="noopener">🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)</a></h3>
           <div class="vmeta"><span>📅 5 Jun 2026</span><span>👁 1,078 views</span><span>👍 10</span><span>⏱ 19:44</span></div>
         </div>
       </div>
-      <div class="pop">
+      <div class="pop reveal reveal-d1">
         <div class="rank">2</div>
         <div>
           <h3><a href="https://www.youtube.com/watch?v=3XAoADG9pLk" target="_blank" rel="noopener">🔥 Kali Linux Boot Tutorial Bangla 2026 | How to Boot Kali Linux from USB with Rufus (100% Working)</a></h3>
           <div class="vmeta"><span>📅 23 Apr 2026</span><span>👁 600 views</span><span>👍 17</span><span>⏱ 15:05</span></div>
         </div>
       </div>
-      <div class="pop">
+      <div class="pop reveal reveal-d2">
         <div class="rank">3</div>
         <div>
           <h3><a href="https://www.youtube.com/watch?v=8EOMV2w1zAY" target="_blank" rel="noopener">Canva Premium Free | No Payment Required Method 🔥 Get Canva Pro Assets FREE (2026)</a></h3>
@@ -269,9 +323,9 @@
 
   <!-- All videos -->
   <section id="all">
-    <h2><span class="bar">▸</span> সব ভিডিও</h2>
-    <p class="sec-sub">চ্যানেলের সব লং ভিডিও — নতুন থেকে পুরনো।</p>
-    <div class="table-wrap">
+    <h2 class="reveal"><span class="bar">▸</span> সব ভিডিও</h2>
+    <p class="sec-sub reveal">চ্যানেলের সব লং ভিডিও — নতুন থেকে পুরনো।</p>
+    <div class="table-wrap reveal">
       <table class="archive">
         <thead><tr><th>ভিডিও</th><th>তারিখ</th><th>Views</th></tr></thead>
         <tbody>
@@ -304,14 +358,14 @@
 
   <!-- About -->
   <section id="about">
-    <h2><span class="bar">▸</span> চ্যানেল সম্পর্কে</h2>
-    <p class="sec-sub">কে বানায় এই ভিডিওগুলো, আর কেন।</p>
+    <h2 class="reveal"><span class="bar">▸</span> চ্যানেল সম্পর্কে</h2>
+    <p class="sec-sub reveal">কে বানায় এই ভিডিওগুলো, আর কেন।</p>
     <div class="about">
-      <div class="about-card">
+      <div class="about-card reveal">
         <h3>👨‍💻 Rahad Hasan</h3>
         <p>Diploma in Computer Science (6th Semester), TMSS Polytechnic, Joypurhat, Bangladesh। Flutter Android Developer ও Cybersecurity শিক্ষার্থী — নিজে শিখে, নিজের ল্যাবে প্র্যাকটিস করে, তারপর বাংলায় শেখায়।</p>
       </div>
-      <div class="about-card">
+      <div class="about-card reveal reveal-d1">
         <h3>🎯 চ্যানেলের লক্ষ্য</h3>
         <ul>
           <li>বাংলাদেশি দর্শকদের জন্য বাংলায় সাইবার সিকিউরিটি শেখানো</li>
@@ -320,7 +374,7 @@
           <li>শুধু নিজের ল্যাবে নিরাপদ প্র্যাকটিস</li>
         </ul>
       </div>
-      <div class="about-card">
+      <div class="about-card reveal reveal-d2">
         <h3>🔗 আরও দেখো</h3>
         <p>
           🌐 পোর্টফোলিও: <a href="https://rahadhasan.iam.bd" target="_blank" rel="noopener">rahadhasan.iam.bd</a><br>
@@ -331,7 +385,7 @@
       </div>
     </div>
 
-    <div class="warning">
+    <div class="warning reveal">
       <h3>⚠️ সতর্কতা</h3>
       <p>এই চ্যানেলের সব ভিডিও শুধুমাত্র শিক্ষামূলক ও সচেতনতার জন্য। ভিডিওতে দেখানো টেকনিকগুলো শুধু নিজের ল্যাবে বা লিখিত অনুমতি নেওয়া সিস্টেমে প্র্যাকটিস করবে। অন্য কারো সিস্টেমে অনুমতি ছাড়া পরীক্ষা করা অবৈধ।</p>
     </div>
@@ -348,6 +402,150 @@
   <p>© 2026 DARK WORLD | CYBER SECURITY — LEARN | EXPLORE | SECURE</p>
   <p style="margin-top:6px;font-size:.85rem;">Made with ❤️ in Joypurhat, Bangladesh</p>
 </footer>
+
+</div><!-- .page -->
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Gravity particle field ---------- */
+  var canvas = document.getElementById('gravity');
+  var ctx = canvas.getContext('2d');
+  var W, H, particles = [], mouse = { x: -9999, y: -9999 };
+  var COLORS = ['0,255,136', '0,212,255', '168,85,247', '255,214,10'];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function spawn(n) {
+    particles = [];
+    for (var i = 0; i < n; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.6,
+        c: COLORS[Math.floor(Math.random() * COLORS.length)],
+        a: Math.random() * 0.5 + 0.25,
+        drift: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  spawn(Math.min(90, Math.floor(W * H / 22000)));
+
+  window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('mouseleave', function () { mouse.x = -9999; mouse.y = -9999; });
+
+  var GRAVITY = 0.012, LINK_DIST = 130;
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    var i, j, p, q, dx, dy, d;
+    for (i = 0; i < particles.length; i++) {
+      p = particles[i];
+      p.drift += 0.004;
+      p.vx += Math.cos(p.drift) * 0.004;
+      p.vy += Math.sin(p.drift) * 0.004 + GRAVITY; /* gentle gravity pull */
+      /* mouse repel */
+      dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 120 && d > 0.01) { p.vx += (dx / d) * 0.35; p.vy += (dy / d) * 0.35; }
+      /* soft speed cap */
+      p.vx *= 0.995; p.vy *= 0.995;
+      p.x += p.vx; p.y += p.vy;
+      /* bounce off floor, wrap sides/top */
+      if (p.y > H - p.r) { p.y = H - p.r; p.vy *= -0.55; }
+      if (p.y < p.r) { p.y = p.r; p.vy = Math.abs(p.vy) * 0.4; }
+      if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + p.c + ',' + p.a + ')';
+      ctx.fill();
+    }
+    /* link nearby particles */
+    for (i = 0; i < particles.length; i++) {
+      for (j = i + 1; j < particles.length; j++) {
+        p = particles[i]; q = particles[j];
+        dx = p.x - q.x; dy = p.y - q.y; d = dx * dx + dy * dy;
+        if (d < LINK_DIST * LINK_DIST) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = 'rgba(0,255,136,' + (0.10 * (1 - d / (LINK_DIST * LINK_DIST))) + ')';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!reduceMotion) requestAnimationFrame(tick);
+
+  /* ---------- Typewriter tagline ---------- */
+  var phrases = ['LEARN  |  EXPLORE  |  SECURE', 'শেখো  |  ঘুরে দেখো  |  সুরক্ষিত থাকো', 'KALI LINUX  •  ETHICAL HACKING  •  CYBER AWARENESS'];
+  var tw = document.getElementById('typewriter');
+  var pi = 0, ci = 0, deleting = false;
+  function type() {
+    var full = phrases[pi];
+    if (!deleting) {
+      ci++;
+      tw.textContent = full.slice(0, ci);
+      if (ci === full.length) { deleting = true; setTimeout(type, 2200); return; }
+      setTimeout(type, 55);
+    } else {
+      ci--;
+      tw.textContent = full.slice(0, ci);
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(type, 350); return; }
+      setTimeout(type, 22);
+    }
+  }
+  if (!reduceMotion) type(); else tw.textContent = phrases[0];
+
+  /* ---------- Scroll reveal ---------- */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  /* ---------- Animated counters ---------- */
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      cio.unobserve(en.target);
+      var el = en.target, target = parseInt(el.getAttribute('data-target'), 10);
+      var start = null, dur = 1400;
+      function step(ts) {
+        if (!start) start = ts;
+        var prog = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - prog, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('en-US');
+        if (prog < 1) requestAnimationFrame(step);
+      }
+      if (!reduceMotion) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString('en-US');
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.count-up').forEach(function (el) { cio.observe(el); });
+
+  /* ---------- 3D tilt on category cards ---------- */
+  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.tilt').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+        card.style.transform = 'perspective(700px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-3px)';
+      });
+      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
