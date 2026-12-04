@@ -1,0 +1,89 @@
+import { BookIcon, GithubIcon, GlobeIcon, MailIcon, ShieldIcon, UsersIcon, YoutubeIcon } from './icons.jsx'
+import { CHANNEL } from '../data/videos.js'
+
+export function About() {
+  return (
+    <section className="section" id="about">
+      <div className="section-head reveal">
+        <span className="kicker">SECURE</span>
+        <h2>DARK WORLD সম্পর্কে</h2>
+        <p>
+          DARK WORLD | CYBER SECURITY — বাংলাদেশের দর্শকদের জন্য বাংলায় সাইবার সিকিউরিটি শেখার
+          চ্যানেল। প্রেজেন্টার: রাহাদ হাসান — ডিপ্লোমা ইন কম্পিউটার সায়েন্স (৬ষ্ঠ সেমিস্টার),
+          Android / Flutter ডেভেলপার, সাইবার সিকিউরিটি শিখছি ও শেখাচ্ছি।
+        </p>
+      </div>
+      <div className="grid three">
+        <article className="card reveal">
+          <div className="icon-chip">
+            <BookIcon />
+          </div>
+          <h3>শেখার ধরণ</h3>
+          <p>সহজ বাংলা, হাতে-কলমে ডেমো, ধাপে ধাপে। জটিল বিষয়ও যেন একজন নতুন মানুষ বুঝতে পারে।</p>
+        </article>
+        <article className="card reveal reveal-d1">
+          <div className="icon-chip">
+            <ShieldIcon />
+          </div>
+          <h3>নিরাপদ প্র্যাকটিস</h3>
+          <p>সব ডেমো নিজের ল্যাবে — localhost-এ, কাল্পনিক অ্যাকাউন্টে। আসল সাইট বা আসল পাসওয়ার্ড কখনো নয়।</p>
+        </article>
+        <article className="card reveal reveal-d2">
+          <div className="icon-chip">
+            <UsersIcon />
+          </div>
+          <h3>কমিউনিটি</h3>
+          <p>৭০+ সাবস্ক্রাইবারের ছোট কিন্তু আন্তরিক কমিউনিটি — শেখো, প্রশ্ন করো, শেয়ার করো।</p>
+        </article>
+      </div>
+
+      <div className="warning reveal">
+        <span className="warning-icon">
+          <ShieldIcon />
+        </span>
+        <div>
+          <strong>সতর্কতা — শুধু শেখার জন্য</strong>
+          <p>
+            এই চ্যানেলের ভিডিওগুলো শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে। কোনো ভিডিওতে দেখানো টেকনিক অন্যের
+            অনুমতি ছাড়া কারো সিস্টেম, অ্যাকাউন্ট বা নেটওয়ার্কে ব্যবহার করা আইনত দণ্ডনীয়। শেখো,
+            নিজেকে সুরক্ষিত রাখো — অপব্যবহার করো না।
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-inner">
+        <div className="footer-brand">
+          <span className="logo-mark">
+            <ShieldIcon />
+          </span>
+          <strong>DARK WORLD | CYBER SECURITY</strong>
+          <span className="footer-tag">LEARN | EXPLORE | SECURE</span>
+        </div>
+        <div className="footer-links">
+          <a href={CHANNEL.url} target="_blank" rel="noopener noreferrer">
+            <YoutubeIcon /> YouTube
+          </a>
+          <a href={CHANNEL.github} target="_blank" rel="noopener noreferrer">
+            <GithubIcon /> GitHub
+          </a>
+          <a href={CHANNEL.portfolio} target="_blank" rel="noopener noreferrer">
+            <GlobeIcon /> Portfolio
+          </a>
+          <a href={`mailto:${CHANNEL.email}`}>
+            <MailIcon /> Email
+          </a>
+        </div>
+        <p className="footer-note">
+          © 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. সব ভিডিও শুধুমাত্র শিক্ষামূলক
+          উদ্দেশ্যে।
+        </p>
+      </div>
+    </footer>
+  )
+}

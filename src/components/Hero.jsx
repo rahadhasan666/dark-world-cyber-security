@@ -1,0 +1,153 @@
+import { useEffect, useRef, useState } from 'react'
+import { GithubIcon, YoutubeIcon } from './icons.jsx'
+import { CHANNEL } from '../data/videos.js'
+
+const PHRASES = [
+  'LEARN  |  EXPLORE  |  SECURE',
+  'শেখো  |  ঘুরে দেখো  |  সুরক্ষিত থাকো',
+  'KALI LINUX  •  ETHICAL HACKING  •  CYBER AWARENESS',
+]
+
+function useTypewriter() {
+  const [text, setText] = useState('')
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setText(PHRASES[0])
+      return undefined
+    }
+    let pi = 0
+    let ci = 0
+    let deleting = false
+    let timer = 0
+    function step() {
+      const full = PHRASES[pi]
+      if (!deleting) {
+        ci += 1
+        setText(full.slice(0, ci))
+        if (ci === full.length) {
+          deleting = true
+          timer = window.setTimeout(step, 2200)
+          return
+        }
+        timer = window.setTimeout(step, 55)
+      } else {
+        ci -= 1
+        setText(full.slice(0, ci))
+        if (ci === 0) {
+          deleting = false
+          pi = (pi + 1) % PHRASES.length
+          timer = window.setTimeout(step, 350)
+          return
+        }
+        timer = window.setTimeout(step, 22)
+      }
+    }
+    timer = window.setTimeout(step, 400)
+    return () => window.clearTimeout(timer)
+  }, [])
+  return text
+}
+
+function Counter({ target, suffix = '' }) {
+  const ref = useRef(null)
+  const [value, setValue] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(target)
+      return undefined
+    }
+    let raf = 0
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return
+        io.disconnect()
+        const start = performance.now()
+        const dur = 1400
+        const tick = (ts) => {
+          const prog = Math.min((ts - start) / dur, 1)
+          const eased = 1 - Math.pow(1 - prog, 3)
+          setValue(Math.round(target * eased))
+          if (prog < 1) raf = requestAnimationFrame(tick)
+        }
+        raf = requestAnimationFrame(tick)
+      },
+      { threshold: 0.5 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
+  }, [target])
+  return (
+    <span ref={ref}>
+      {value.toLocaleString('en-US')}
+      {suffix}
+    </span>
+  )
+}
+
+export default function Hero() {
+  const typed = useTypewriter()
+  return (
+    <header className="hero" id="top">
+      <div className="badge">🇧🇩 BANGLA CYBERSECURITY CHANNEL</div>
+      <h1>
+        DARK WORLD <span className="cyber">| CYBER SECURITY</span>
+      </h1>
+      <div className="tagline" aria-live="polite">
+        <span>{typed}</span>
+        <span className="caret" />
+      </div>
+      <p className="hero-sub">
+        বাংলায় সাইবার সিকিউরিটি শেখো — Kali Linux, Ethical Hacking, Cyber Awareness — একদম শুরু
+        থেকে, সহজ ভাষায়, নিজের ল্যাবে নিরাপদে প্র্যাকটিস করে।
+      </p>
+      <div className="btn-row">
+        <a
+          className="btn btn-primary"
+          href={CHANNEL.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <YoutubeIcon /> YouTube-এ Subscribe করো
+        </a>
+        <a
+          className="btn btn-ghost"
+          href={CHANNEL.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <GithubIcon /> GitHub প্রোফাইল
+        </a>
+      </div>
+
+      <div className="stats">
+        <div className="stat reveal">
+          <b>
+            <Counter target={CHANNEL.subscribers} suffix="+" />
+          </b>
+          <span>Subscribers</span>
+        </div>
+        <div className="stat reveal reveal-d1">
+          <b>
+            <Counter target={CHANNEL.totalVideos} />
+          </b>
+          <span>ভিডিও</span>
+        </div>
+        <div className="stat reveal reveal-d2">
+          <b>
+            <Counter target={CHANNEL.totalViews} suffix="+" />
+          </b>
+          <span>মোট Views</span>
+        </div>
+        <div className="stat reveal reveal-d3">
+          <b>2025</b>
+          <span>থেকে শুরু</span>
+        </div>
+      </div>
+    </header>
+  )
+}
