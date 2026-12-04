@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK WORLD | CYBER SECURITY — Learn, Explore, Secure</title>
+<meta name="description" content="DARK WORLD | CYBER SECURITY — Bengali cybersecurity tutorials: Kali Linux, Ethical Hacking, Cyber Awareness, Android & Flutter. LEARN | EXPLORE | SECURE">
+<style>
+  :root {
+    --bg: #0a0e14;
+    --bg2: #0f1622;
+    --card: #111a28;
+    --border: #1e2d42;
+    --green: #00ff88;
+    --cyan: #00d4ff;
+    --red: #ff3b5c;
+    --text: #e6edf3;
+    --muted: #8b98a9;
+    --yellow: #ffd60a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Bengali', sans-serif; line-height: 1.6; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Navbar */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(10,14,20,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 1px; color: var(--text); }
+  .logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); font-weight: 600; font-size: .95rem; }
+  .nav-links a:hover { color: var(--green); text-decoration: none; }
+
+  /* Hero */
+  header { text-align: center; padding: 70px 20px 50px; background: radial-gradient(ellipse at 50% 0%, #12233d 0%, var(--bg) 65%); }
+  .badge { display: inline-block; border: 1px solid var(--green); color: var(--green); border-radius: 999px; padding: 5px 16px; font-size: .85rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 18px; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 900; line-height: 1.15; }
+  h1 .cyber { color: var(--green); }
+  .tagline { margin-top: 12px; font-size: 1.15rem; letter-spacing: 4px; font-weight: 700; color: var(--cyan); }
+  .hero-sub { max-width: 640px; margin: 18px auto 0; color: var(--muted); font-size: 1.05rem; }
+  .btn-row { margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 26px; border-radius: 10px; font-weight: 700; font-size: 1rem; }
+  .btn:hover { text-decoration: none; opacity: .9; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--bg2); }
+
+  /* Stats */
+  .stats { max-width: 900px; margin: 0 auto; padding: 0 20px 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 12px; text-align: center; }
+  .stat b { display: block; font-size: 1.9rem; color: var(--green); }
+  .stat span { color: var(--muted); font-size: .92rem; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; }
+  section { margin-top: 56px; }
+  h2 { font-size: 1.7rem; margin-bottom: 6px; }
+  h2 .bar { color: var(--green); }
+  .sec-sub { color: var(--muted); margin-bottom: 22px; }
+
+  /* Category cards */
+  .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .cat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; transition: border-color .2s, transform .2s; }
+  .cat:hover { border-color: var(--green); transform: translateY(-3px); }
+  .cat .icon { font-size: 2rem; }
+  .cat h3 { margin: 10px 0 6px; font-size: 1.15rem; }
+  .cat p { color: var(--muted); font-size: .95rem; }
+  .cat .count { display: inline-block; margin-top: 12px; font-size: .85rem; font-weight: 700; color: var(--cyan); }
+
+  /* Video grid */
+  .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .video { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color .2s, transform .2s; }
+  .video:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .video a { display: block; color: var(--text); }
+  .video a:hover { text-decoration: none; }
+  .thumb { position: relative; display: block; }
+  .thumb img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .dur { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.85); color: #fff; font-size: .8rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+  .vbody { padding: 14px 16px 16px; }
+  .vbody h3 { font-size: 1rem; line-height: 1.45; }
+  .vmeta { margin-top: 8px; color: var(--muted); font-size: .85rem; display: flex; gap: 14px; flex-wrap: wrap; }
+  .new-tag { display: inline-block; background: var(--red); color: #fff; font-size: .72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; letter-spacing: 1px; }
+
+  /* Popular */
+  .pop-list { display: flex; flex-direction: column; gap: 12px; }
+  .pop { display: flex; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; }
+  .pop .rank { font-size: 1.8rem; font-weight: 900; color: var(--yellow); min-width: 40px; text-align: center; }
+  .pop h3 { font-size: 1rem; }
+  .pop .vmeta { margin-top: 4px; }
+
+  /* Archive table */
+  .archive { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .archive th, .archive td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .archive th { color: var(--green); font-size: .85rem; letter-spacing: 1px; }
+  .archive td.date { color: var(--muted); white-space: nowrap; }
+  .archive td.views { color: var(--muted); white-space: nowrap; }
+  .archive tr:hover td { background: var(--bg2); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .about-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  .about-card h3 { margin-bottom: 8px; }
+  .about-card p, .about-card li { color: var(--muted); }
+  .about-card ul { padding-left: 20px; }
+
+  .warning { margin-top: 56px; background: #2a1503; border: 1px solid #7a4a06; border-radius: 14px; padding: 20px 22px; }
+  .warning h3 { color: var(--yellow); margin-bottom: 6px; }
+  .warning p { color: #e8c88a; font-size: .95rem; }
+
+  footer { border-top: 1px solid var(--border); padding: 30px 20px 40px; text-align: center; color: var(--muted); }
+  footer .flinks { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+  @media (max-width: 600px) {
+    .pop { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .tagline { letter-spacing: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">DARK WORLD <span>| CYBER SECURITY</span></div>
+    <div class="nav-links">
+      <a href="#learn">কী শিখবে</a>
+      <a href="#latest">লেটেস্ট ভিডিও</a>
+      <a href="#popular">জনপ্রিয়</a>
+      <a href="#all">সব ভিডিও</a>
+      <a href="#about">সম্পর্কে</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="badge">🇧🇩 BANGLA CYBERSECURITY CHANNEL</div>
+  <h1>DARK WORLD <span class="cyber">| CYBER SECURITY</span></h1>
+  <div class="tagline">LEARN &nbsp;|&nbsp; EXPLORE &nbsp;|&nbsp; SECURE</div>
+  <p class="hero-sub">বাংলায় সাইবার সিকিউরিটি শেখো — Kali Linux, Ethical Hacking, Cyber Awareness — একদম শুরু থেকে, সহজ ভাষায়, নিজের ল্যাবে নিরাপদে প্র্যাকটিস করে।</p>
+  <div class="btn-row">
+    <a class="btn btn-red" href="https://youtube.com/@darkworld45" target="_blank" rel="noopener">▶ YouTube-এ Subscribe করো</a>
+    <a class="btn btn-ghost" href="https://github.com/rahadhasan666" target="_blank" rel="noopener">GitHub প্রোফাইল</a>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>70+</b><span>Subscribers</span></div>
+  <div class="stat"><b>25</b><span>ভিডিও</span></div>
+  <div class="stat"><b>10,800+</b><span>মোট Views</span></div>
+  <div class="stat"><b>2025</b><span>থেকে শুরু</span></div>
+</div>
+
+<main>
+
+  <!-- What you learn -->
+  <section id="learn">
+    <h2><span class="bar">▸</span> এখানে কী কী শিখবে</h2>
+    <p class="sec-sub">চ্যানেলে যেসব বিষয়ে শিক্ষামূলক ভিডিও দেওয়া হয় — সবই বাংলায়, একদম প্র্যাকটিক্যাল।</p>
+    <div class="cats">
+      <div class="cat">
+        <div class="icon">🐉</div>
+        <h3>Kali Linux — Zero to Hero</h3>
+        <p>ইনস্টল, বুট, বেসিক কমান্ড থেকে অ্যাডভান্সড টুল পর্যন্ত — ধাপে ধাপে পুরো কোর্স। নতুনদের জন্য Class 01, 02 সিরিজ চলছে।</p>
+        <span class="count">▶ Class 01 দেখো — Basic Commands</span>
+      </div>
+      <div class="cat">
+        <div class="icon">🛡️</div>
+        <h3>Ethical Hacking</h3>
+        <p>Metasploit, Burp Suite, SQL Injection, POST Data Injection — শুধু নিজের ল্যাবে, শেখার জন্য। কীভাবে আক্রমণ হয়, আর কীভাবে বাঁচবে।</p>
+        <span class="count">▶ Metasploit Full Course</span>
+      </div>
+      <div class="cat">
+        <div class="icon">🔍</div>
+        <h3>Website Security Testing</h3>
+        <p>OWASP ZAP দিয়ে ওয়েবসাইটের দুর্বলতা খুঁজে বের করা — Vulnerability Scanning হাতে-কলমে শেখো।</p>
+        <span class="count">▶ OWASP ZAP #01 &amp; #02</span>
+      </div>
+      <div class="cat">
+        <div class="icon">🎭</div>
+        <h3>Social Engineering Awareness</h3>
+        <p>সোশ্যাল ইঞ্জিনিয়ারিং কী, কীভাবে কাজ করে, আর কীভাবে নিজেকে বাঁচাবে — সচেতনতামূলক ভিডিও, নিরাপদ ল্যাব ডেমোসহ।</p>
+        <span class="count">▶ শীঘ্রই আসছে — Safe Lab Demo</span>
+      </div>
+      <div class="cat">
+        <div class="icon">🕵️</div>
+        <h3>OSINT &amp; Recon</h3>
+        <p>Spiderfoot, Bettercap, MITM Attack — তথ্য সংগ্রহ আর নেটওয়ার্ক অ্যানালাইসিসের টুলগুলো বাংলায়।</p>
+        <span class="count">▶ Spiderfoot OSINT Guide</span>
+      </div>
+      <div class="cat">
+        <div class="icon">📱</div>
+        <h3>Android &amp; Flutter Development</h3>
+        <p>Kali Linux-এ Android Studio + Flutter সেটআপ থেকে অ্যাপ বানানো পর্যন্ত — ডেভেলপমেন্ট শেখার ভিডিও।</p>
+        <span class="count">▶ 1,078+ views — সবচেয়ে জনপ্রিয়</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest videos -->
+  <section id="latest">
+    <h2><span class="bar">▸</span> লেটেস্ট ভিডিও</h2>
+    <p class="sec-sub">সবচেয়ে নতুন আপলোডগুলো — থাম্বনেইলে ক্লিক করলেই YouTube-এ দেখতে পারবে।</p>
+    <div class="videos">
+      <div class="video">
+        <a href="https://www.youtube.com/watch?v=auRXWXE-I0w" target="_blank" rel="noopener">
+          <span class="thumb"><img src="https://i.ytimg.com/vi/auRXWXE-I0w/hqdefault.jpg" alt="Localhost এ Free Domain সেটআপ!"><span class="dur">1:43</span></span>
+          <span class="vbody"><span class="new-tag">NEW</span><h3>Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial</h3><span class="vmeta"><span>📅 24 Nov 2026</span><span>👁 215 views</span><span>👍 5</span></span></span>
+        </a>
+      </div>
+      <div class="video">
+        <a href="https://www.youtube.com/watch?v=NrUbzKRH6Is" target="_blank" rel="noopener">
+          <span class="thumb"><img src="https://i.ytimg.com/vi/NrUbzKRH6Is/hqdefault.jpg" alt="OWASP ZAP Tutorial Bangla #02"><span class="dur">2:56</span></span>
+          <span class="vbody"><span class="new-tag">NEW</span><h3>OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #02</h3><span class="vmeta"><span>📅 28 Oct 2026</span><span>👁 82 views</span><span>👍 0</span></span></span>
+        </a>
+      </div>
+      <div class="video">
+        <a href="https://www.youtube.com/watch?v=4_p2rzNMCZ4" target="_blank" rel="noopener">
+          <span class="thumb"><img src="https://i.ytimg.com/vi/4_p2rzNMCZ4/hqdefault.jpg" alt="OWASP ZAP Tutorial Bangla #01"><span class="dur">3:26</span></span>
+          <span class="vbody"><h3>OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01</h3><span class="vmeta"><span>📅 21 Oct 2026</span><span>👁 112 views</span><span>👍 2</span></span></span>
+        </a>
+      </div>
+      <div class="video">
+        <a href="https://www.youtube.com/watch?v=qC54vxV8CrI" target="_blank" rel="noopener">
+          <span class="thumb"><img src="https://i.ytimg.com/vi/qC54vxV8CrI/hqdefault.jpg" alt="Kali Linux Zero to Hero Class 01"><span class="dur">8:34</span></span>
+          <span class="vbody"><h3>Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla</h3><span class="vmeta"><span>📅 14 Oct 2026</span><span>👁 227 views</span><span>👍 4</span></span></span>
+        </a>
+      </div>
+      <div class="video">
+        <a href="https://www.youtube.com/watch?v=Xn2T8p_dpHQ" target="_blank" rel="noopener">
+          <span class="thumb"><img src="https://i.ytimg.com/vi/Xn2T8p_dpHQ/hqdefault.jpg" alt="How hackers gain remote access"><span class="dur">2:34</span></span>
+          <span class="vbody"><h3>This is how hackers gain remote access to a system. Let's break it down</h3><span class="vmeta"><span>📅 2 Oct 2026</span><span>👁 53 views</span><span>👍 2</span></span></span>
+        </a>
+      </div>
+      <div class="video">
+        <a href="https://www.youtube.com/watch?v=KqG14j7clJQ" target="_blank" rel="noopener">
+          <span class="thumb"><img src="https://i.ytimg.com/vi/KqG14j7clJQ/hqdefault.jpg" alt="POST Data Injection Testing"><span class="dur">5:11</span></span>
+          <span class="vbody"><h3>🔐 POST Data Injection Testing Explained | Kali Linux &amp; Android Termux</h3><span class="vmeta"><span>📅 16 Sep 2026</span><span>👁 113 views</span><span>👍 3</span></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Most popular -->
+  <section id="popular">
+    <h2><span class="bar">▸</span> সবচেয়ে জনপ্রিয় ভিডিও</h2>
+    <p class="sec-sub">দর্শকরা সবচেয়ে বেশি দেখেছে যেগুলো।</p>
+    <div class="pop-list">
+      <div class="pop">
+        <div class="rank">1</div>
+        <div>
+          <h3><a href="https://www.youtube.com/watch?v=_SVJlg0w-_I" target="_blank" rel="noopener">🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)</a></h3>
+          <div class="vmeta"><span>📅 5 Jun 2026</span><span>👁 1,078 views</span><span>👍 10</span><span>⏱ 19:44</span></div>
+        </div>
+      </div>
+      <div class="pop">
+        <div class="rank">2</div>
+        <div>
+          <h3><a href="https://www.youtube.com/watch?v=3XAoADG9pLk" target="_blank" rel="noopener">🔥 Kali Linux Boot Tutorial Bangla 2026 | How to Boot Kali Linux from USB with Rufus (100% Working)</a></h3>
+          <div class="vmeta"><span>📅 23 Apr 2026</span><span>👁 600 views</span><span>👍 17</span><span>⏱ 15:05</span></div>
+        </div>
+      </div>
+      <div class="pop">
+        <div class="rank">3</div>
+        <div>
+          <h3><a href="https://www.youtube.com/watch?v=8EOMV2w1zAY" target="_blank" rel="noopener">Canva Premium Free | No Payment Required Method 🔥 Get Canva Pro Assets FREE (2026)</a></h3>
+          <div class="vmeta"><span>📅 10 Apr 2026</span><span>👁 475 views</span><span>👍 1</span><span>⏱ 2:00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All videos -->
+  <section id="all">
+    <h2><span class="bar">▸</span> সব ভিডিও</h2>
+    <p class="sec-sub">চ্যানেলের সব লং ভিডিও — নতুন থেকে পুরনো।</p>
+    <div class="table-wrap">
+      <table class="archive">
+        <thead><tr><th>ভিডিও</th><th>তারিখ</th><th>Views</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.youtube.com/watch?v=auRXWXE-I0w" target="_blank" rel="noopener">Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial</a></td><td class="date">24 Nov 2026</td><td class="views">215</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=NrUbzKRH6Is" target="_blank" rel="noopener">OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #02</a></td><td class="date">28 Oct 2026</td><td class="views">82</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=4_p2rzNMCZ4" target="_blank" rel="noopener">OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01</a></td><td class="date">21 Oct 2026</td><td class="views">112</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=qC54vxV8CrI" target="_blank" rel="noopener">Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla</a></td><td class="date">14 Oct 2026</td><td class="views">227</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=Xn2T8p_dpHQ" target="_blank" rel="noopener">This is how hackers gain remote access to a system. Let's break it down</a></td><td class="date">2 Oct 2026</td><td class="views">53</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=KqG14j7clJQ" target="_blank" rel="noopener">🔐 POST Data Injection Testing Explained | Kali Linux &amp; Android Termux</a></td><td class="date">16 Sep 2026</td><td class="views">113</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=_SVJlg0w-_I" target="_blank" rel="noopener">🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)</a></td><td class="date">5 Jun 2026</td><td class="views">1,078</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=3XAoADG9pLk" target="_blank" rel="noopener">🔥 Kali Linux Boot Tutorial Bangla 2026 | How to Boot Kali Linux from USB with Rufus (100% Working)</a></td><td class="date">23 Apr 2026</td><td class="views">600</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=8EOMV2w1zAY" target="_blank" rel="noopener">Canva Premium Free | No Payment Required Method 🔥 Get Canva Pro Assets FREE (2026)</a></td><td class="date">10 Apr 2026</td><td class="views">475</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=B4gYTHxDqiM" target="_blank" rel="noopener">Metasploit Full Course in Bangla #metasploitframework</a></td><td class="date">18 Mar 2026</td><td class="views">337</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=l-Kh0_tfVKw" target="_blank" rel="noopener">Social Engineering Toolkit Tutorial</a></td><td class="date">20 Feb 2026</td><td class="views">28</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=nRj87CUIG3A" target="_blank" rel="noopener">Post Data SQLi Advance Tutorial | Web Hacking | DARK WORLD</a></td><td class="date">23 Dec 2025</td><td class="views">60</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=jCR3LQyhKd4" target="_blank" rel="noopener">Find SMS Sending API Using BurpSuite &amp; DeepSeek Ai</a></td><td class="date">28 Oct 2025</td><td class="views">76</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=9aSLjD-RAug" target="_blank" rel="noopener">Cyber Attack থেকে নিজেকে রক্ষা করুন</a></td><td class="date">26 Aug 2025</td><td class="views">61</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=Y8NJw0QXAnU" target="_blank" rel="noopener">StromBreaker Complete Tutorial</a></td><td class="date">10 Jun 2025</td><td class="views">45</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=9j9IKvg2Mm8" target="_blank" rel="noopener">How To Jam wifi Network Full Tutorial</a></td><td class="date">27 May 2025</td><td class="views">146</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=dI6Z4ZNqGA4" target="_blank" rel="noopener">Kali Linux WiFi Hacking #hackingguide</a></td><td class="date">23 May 2025</td><td class="views">128</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=Q1a2HMMLUcQ" target="_blank" rel="noopener">How to install ngrok on Kali Linux 2025 | ngrok installation Kali Linux 2025 | Updated in 2025</a></td><td class="date">20 May 2025</td><td class="views">194</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=7jwAbTOeSOw" target="_blank" rel="noopener">Spiderfoot Guide | OSINT &amp; Recon | Kali Linux</a></td><td class="date">29 Apr 2025</td><td class="views">123</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=VUQIiUkTSA8" target="_blank" rel="noopener">Bettercap Kali Linux Full Tutorial #cybersecurity</a></td><td class="date">22 Apr 2025</td><td class="views">188</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=8AOu_uGxgGM" target="_blank" rel="noopener">MITM Attack Kali Linux Bettercap</a></td><td class="date">18 Apr 2025</td><td class="views">173</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px;color:var(--muted);font-size:.92rem;">+ আরও Shorts ভিডিও আছে চ্যানেলে। সব দেখতে <a href="https://youtube.com/@darkworld45" target="_blank" rel="noopener">YouTube চ্যানেল</a> ঘুরে আসো।</p>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2><span class="bar">▸</span> চ্যানেল সম্পর্কে</h2>
+    <p class="sec-sub">কে বানায় এই ভিডিওগুলো, আর কেন।</p>
+    <div class="about">
+      <div class="about-card">
+        <h3>👨‍💻 Rahad Hasan</h3>
+        <p>Diploma in Computer Science (6th Semester), TMSS Polytechnic, Joypurhat, Bangladesh। Flutter Android Developer ও Cybersecurity শিক্ষার্থী — নিজে শিখে, নিজের ল্যাবে প্র্যাকটিস করে, তারপর বাংলায় শেখায়।</p>
+      </div>
+      <div class="about-card">
+        <h3>🎯 চ্যানেলের লক্ষ্য</h3>
+        <ul>
+          <li>বাংলাদেশি দর্শকদের জন্য বাংলায় সাইবার সিকিউরিটি শেখানো</li>
+          <li>যেসব টপিক বাংলাদেশি ক্রিয়েটররা কম বানায়, সেগুলো বানানো</li>
+          <li>সচেতনতা — কীভাবে আক্রমণ হয়, আর কীভাবে বাঁচবে</li>
+          <li>শুধু নিজের ল্যাবে নিরাপদ প্র্যাকটিস</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h3>🔗 আরও দেখো</h3>
+        <p>
+          🌐 পোর্টফোলিও: <a href="https://rahadhasan.iam.bd" target="_blank" rel="noopener">rahadhasan.iam.bd</a><br>
+          💻 GitHub: <a href="https://github.com/rahadhasan666" target="_blank" rel="noopener">github.com/rahadhasan666</a><br>
+          ▶️ YouTube: <a href="https://youtube.com/@darkworld45" target="_blank" rel="noopener">youtube.com/@darkworld45</a><br>
+          📧 Email: rahad.mondal@vbd.com.bd
+        </p>
+      </div>
+    </div>
+
+    <div class="warning">
+      <h3>⚠️ সতর্কতা</h3>
+      <p>এই চ্যানেলের সব ভিডিও শুধুমাত্র শিক্ষামূলক ও সচেতনতার জন্য। ভিডিওতে দেখানো টেকনিকগুলো শুধু নিজের ল্যাবে বা লিখিত অনুমতি নেওয়া সিস্টেমে প্র্যাকটিস করবে। অন্য কারো সিস্টেমে অনুমতি ছাড়া পরীক্ষা করা অবৈধ।</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="flinks">
+    <a href="https://youtube.com/@darkworld45" target="_blank" rel="noopener">▶ YouTube</a>
+    <a href="https://github.com/rahadhasan666" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://rahadhasan.iam.bd" target="_blank" rel="noopener">Portfolio</a>
+  </div>
+  <p>© 2026 DARK WORLD | CYBER SECURITY — LEARN | EXPLORE | SECURE</p>
+  <p style="margin-top:6px;font-size:.85rem;">Made with ❤️ in Joypurhat, Bangladesh</p>
+</footer>
+
+</body>
+</html>
