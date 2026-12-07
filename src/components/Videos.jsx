@@ -83,7 +83,7 @@ export function AllVideos() {
       <div className="section-head reveal">
         <span className="kicker">ARCHIVE</span>
         <h2>সব ভিডিও — আর্কাইভ</h2>
-        <p>চ্যানেলের ২১টি লং ভিডিওর পুরো তালিকা। নতুন ভিডিও আসলে এখানে যোগ হবে।</p>
+        <p>চ্যানেলের {VIDEOS.length}টি লং ভিডিওর পুরো তালিকা। নতুন ভিডিও আসলে এখানে যোগ হবে।</p>
       </div>
       <div className="table-wrap reveal">
         <table className="archive-table">

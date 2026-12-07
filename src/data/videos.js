@@ -11,10 +11,11 @@ export const CHANNEL = {
   email: 'rahad.mondal@vbd.com.bd',
 }
 
-// All long-form videos, newest first. Source: vidIQ channel data, 2026-12-04.
+// All long-form videos, newest first. Source: YouTube channel, auto-synced 7 Dec 2026.
 export const VIDEOS = [
+  { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 22, likes: 1, duration: '4:42' },
   { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 215, likes: 5, duration: '1:43' },
-  { id: 'NrUbzKRH6Is', title: 'OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #02', date: '28 Oct 2026', views: 82, likes: 0, duration: '2:56' },
+  { id: 'NrUbzKRH6Is', title: 'Nuclei Vulnerability Scanner in Kali Linux 🔥 | Website Security Testing Hindi #02', date: '28 Oct 2026', views: 82, likes: 0, duration: '2:56' },
   { id: '4_p2rzNMCZ4', title: 'OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01', date: '21 Oct 2026', views: 112, likes: 2, duration: '3:26' },
   { id: 'qC54vxV8CrI', title: 'Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla', date: '14 Oct 2026', views: 227, likes: 4, duration: '8:34' },
   { id: 'Xn2T8p_dpHQ', title: 'This is how hackers gain remote access to a system. Let\'s break it down', date: '2 Oct 2026', views: 53, likes: 2, duration: '2:34' },
