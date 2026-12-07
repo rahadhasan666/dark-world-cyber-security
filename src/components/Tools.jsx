@@ -82,7 +82,14 @@ export default function Tools() {
 
       {filtered.length === 0 ? (
         <div className="tools-empty reveal visible">
-          <p>এই নামে কোনো টুল পাওয়া যায়নি। অন্য কিছু লিখে খুঁজে দেখো।</p>
+          {query.trim() ? (
+            <p>এই নামে কোনো টুল পাওয়া যায়নি। অন্য কিছু লিখে খুঁজে দেখো।</p>
+          ) : (
+            <p>
+              এখনো কোনো {type} ফাইল নেই। GitHub-এ নতুন {type} ফাইল আপলোড
+              হলেই সেটা এখানে নিজে থেকে চলে আসবে।
+            </p>
+          )}
         </div>
       ) : (
         <div className="tool-grid">

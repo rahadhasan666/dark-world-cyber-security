@@ -72,4 +72,4 @@ export const TOOLS = [
   },
 ]
 
-export const TOOL_TYPES = ['সবগুলো', 'APK', 'ISO']
+export const TOOL_TYPES = ['সবগুলো', 'APK', 'ISO', 'ZIP']

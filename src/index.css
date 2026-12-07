@@ -1266,6 +1266,12 @@ main {
   border-color: #c3d0e4;
 }
 
+.tool-badge-zip {
+  background: #e6f4ea;
+  color: #1e7d46;
+  border-color: #bfe3c8;
+}
+
 .tool-card h3 {
   margin: 14px 0 6px;
   font-size: 20px;
