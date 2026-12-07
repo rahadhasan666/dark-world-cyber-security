@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { GithubIcon, YoutubeIcon } from './icons.jsx'
-import { CHANNEL } from '../data/videos.js'
+import { CHANNEL, LATEST_VIDEOS, watchUrl } from '../data/videos.js'
 
 const PHRASES = [
   'LEARN  |  EXPLORE  |  SECURE',
@@ -91,12 +91,61 @@ function Counter({ target, suffix = '' }) {
 
 export default function Hero() {
   const typed = useTypewriter()
+  const latest = LATEST_VIDEOS[0]
   return (
     <header className="hero" id="top">
       <div className="badge">🇧🇩 BANGLA CYBERSECURITY CHANNEL</div>
-      <h1>
-        DARK WORLD <span className="cyber">| CYBER SECURITY</span>
+      <h1 className="wordmark">
+        DARK WORLD<span className="wordmark-dot">.</span>
       </h1>
+
+      <div className="hero-stage">
+        <div className="hero-side hero-side-left">
+          <div className="hero-users">
+            <span className="avatar-stack" aria-hidden="true">
+              <span>R</span>
+              <span>DW</span>
+              <span>K</span>
+            </span>
+            <b>{CHANNEL.subscribers}+</b>
+            <small>Subscribers on YouTube</small>
+          </div>
+          <p className="hero-intro">
+            The cybersecurity channel that keeps your learning in flow — Kali Linux, ethical
+            hacking and cyber awareness, in Bangla.
+          </p>
+        </div>
+
+        <div className="sphere-wrap" aria-hidden="true">
+          <div className="sphere-glow" />
+          <div className="sphere" />
+          <div className="orbit orbit-1" />
+          <div className="orbit orbit-2" />
+        </div>
+
+        <div className="hero-side hero-side-right">
+          <ul className="hero-list">
+            <li>
+              Kali Linux <span>/01</span>
+            </li>
+            <li>
+              Free Tools <span>/02</span>
+            </li>
+            <li>
+              Bangla Tutorials <span>/03</span>
+            </li>
+          </ul>
+          <a
+            className="how-btn"
+            href={watchUrl(latest.id)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ▶ How it works?
+          </a>
+        </div>
+      </div>
+
       <div className="tagline" aria-live="polite">
         <span>{typed}</span>
         <span className="caret" />

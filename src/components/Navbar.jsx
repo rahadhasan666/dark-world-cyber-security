@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CloseIcon, MenuIcon, ShieldIcon } from './icons.jsx'
 
-export default function Navbar({ onSection }) {
+export default function Navbar({ onSection, onNavigate }) {
   const [open, setOpen] = useState(false)
 
   function section(id) {
@@ -12,20 +12,24 @@ export default function Navbar({ onSection }) {
     }
   }
 
+  function go(path) {
+    return (e) => {
+      e.preventDefault()
+      setOpen(false)
+      onNavigate(path)
+    }
+  }
+
   return (
     <nav className="nav">
       <div className="nav-inner">
         <a
           className="logo"
-          href="#/"
+          href="/"
           onClick={(e) => {
             e.preventDefault()
             setOpen(false)
-            if (window.location.hash !== '#/' && window.location.hash !== '') {
-              window.location.hash = '#/'
-            } else {
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-            }
+            onNavigate('/')
           }}
         >
           <span className="logo-mark">
@@ -46,10 +50,10 @@ export default function Navbar({ onSection }) {
           <a href="#learn" onClick={section('learn')}>
             কী শিখবে
           </a>
-          <a href="#/learn" onClick={() => setOpen(false)} className="nav-learn">
+          <a href="/learn" onClick={go('/learn')} className="nav-learn">
             Learning
           </a>
-          <a href="#/tools" onClick={() => setOpen(false)} className="nav-learn">
+          <a href="/tools" onClick={go('/tools')} className="nav-learn">
             Free Tools
           </a>
           <a href="#latest" onClick={section('latest')}>

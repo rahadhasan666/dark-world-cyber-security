@@ -184,7 +184,7 @@ export default function Learning() {
           </div>
         </div>
         <div className="center" style={{ marginTop: 40 }}>
-          <a className="btn btn-primary" href="#/">
+          <a className="btn btn-primary" href="/">
             <BookIcon /> হোমে ফিরে ভিডিও দেখো
           </a>
         </div>

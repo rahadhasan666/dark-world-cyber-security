@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 
-// Light-theme gravity particle field.
+// Lime + black particle field (matches the new black/white/lime design).
 // Particles drift, fall gently under gravity, bounce off the floor,
 // link with faint lines when close, and scatter away from the mouse.
-const COLORS = ['184,138,29', '20,33,61', '14,116,144', '201,162,39']
+const COLORS = ['198,241,53', '11,11,11', '150,150,150', '156,203,29']
 const LINK_DIST = 130
 const GRAVITY = 0.012
 
@@ -83,7 +83,7 @@ export default function GravityCanvas() {
             ctx.beginPath()
             ctx.moveTo(p.x, p.y)
             ctx.lineTo(q.x, q.y)
-            ctx.strokeStyle = `rgba(184,138,29,${0.08 * (1 - d2 / (LINK_DIST * LINK_DIST))})`
+            ctx.strokeStyle = `rgba(156,203,29,${0.1 * (1 - d2 / (LINK_DIST * LINK_DIST))})`
             ctx.lineWidth = 1
             ctx.stroke()
           }

@@ -7,14 +7,120 @@ import Learning from './components/Learning.jsx'
 import Tools from './components/Tools.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
 import { About, Footer } from './components/About.jsx'
+import { LATEST_VIDEOS, watchUrl } from './data/videos.js'
+import { TOOLS } from './data/tools.js'
+
+const SITE = 'https://dark-world-cyber-security.vercel.app'
+
+const ROUTE_SEO = {
+  home: {
+    title: 'DARK WORLD Cyber Security | বাংলায় সাইবার সিকিউরিটি, Kali Linux টিউটোরিয়াল ও ফ্রি টুলস',
+    description:
+      'DARK WORLD Cyber Security — বাংলায় সাইবার সিকিউরিটি শেখো: Kali Linux, Ethical Hacking, Cyber Awareness টিউটোরিয়াল, আর ফ্রি টুলস (APK, ISO, ZIP) ডাউনলোড। LEARN | EXPLORE | SECURE — রাহাদ হাসান।',
+    canonical: `${SITE}/`,
+  },
+  tools: {
+    title: 'Free Tools — APK, ISO, ZIP ফ্রি ডাউনলোড | DARK WORLD Cyber Security',
+    description:
+      'DARK WORLD-এর ফ্রি টুলস স্টোর — DARK TOOLS, SEO Analyzer, Win10 Lite ISO সহ APK, ISO, ZIP ফাইল এক ক্লিকে ডাউনলোড করো, সম্পূর্ণ ফ্রি। সব ফাইল সরাসরি GitHub থেকে।',
+    canonical: `${SITE}/tools`,
+  },
+  learn: {
+    title: 'Cyber Security Learning — Kali Linux বেসিক কমান্ড ও টুল গাইড (বাংলায়) | DARK WORLD',
+    description:
+      'একদম শুরু থেকে সাইবার সিকিউরিটি শেখো — Kali Linux বেসিক কমান্ড, Nmap, Metasploit, SQLMap সহ গুরুত্বপূর্ণ টুলের ব্যবহার, বাংলায়, কপি করার মতো কমান্ডসহ।',
+    canonical: `${SITE}/learn`,
+  },
+}
 
 function getRoute() {
+  // Legacy hash routes (#/tools, #/learn) still resolve, then redirect.
   if (window.location.hash === '#/learn') return 'learn'
   if (window.location.hash === '#/tools') return 'tools'
+  const path = window.location.pathname.replace(/\/$/, '') || '/'
+  if (path === '/learn') return 'learn'
+  if (path === '/tools') return 'tools'
   return 'home'
 }
 
-function ToolsBanner() {
+function setMeta(attr, key, value) {
+  const selector = `meta[${attr}="${key}"]`
+  let el = document.querySelector(selector)
+  if (!el) {
+    el = document.createElement('meta')
+    el.setAttribute(attr, key)
+    document.head.appendChild(el)
+  }
+  el.setAttribute('content', value)
+}
+
+function applySeo(route) {
+  const seo = ROUTE_SEO[route] || ROUTE_SEO.home
+  document.title = seo.title
+  setMeta('name', 'description', seo.description)
+  setMeta('property', 'og:title', seo.title)
+  setMeta('property', 'og:description', seo.description)
+  setMeta('property', 'og:url', seo.canonical)
+  setMeta('name', 'twitter:title', seo.title)
+  setMeta('name', 'twitter:description', seo.description)
+  let link = document.querySelector('link[rel="canonical"]')
+  if (!link) {
+    link = document.createElement('link')
+    link.setAttribute('rel', 'canonical')
+    document.head.appendChild(link)
+  }
+  link.setAttribute('href', seo.canonical)
+
+  // Route-specific structured data (replaces the previous route's block).
+  const old = document.getElementById('seo-ldjson')
+  if (old) old.remove()
+  let data = null
+  if (route === 'tools') {
+    data = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'DARK WORLD Free Tools',
+      itemListElement: TOOLS.map((t, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'SoftwareApplication',
+          name: t.name,
+          applicationCategory: t.type === 'ISO' ? 'OperatingSystem' : 'MobileApplication',
+          operatingSystem: t.type === 'ISO' ? 'Windows' : 'Android',
+          downloadUrl: t.url,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'BDT' },
+        },
+      })),
+    }
+  } else if (route === 'home') {
+    data = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'DARK WORLD Latest Videos',
+      itemListElement: LATEST_VIDEOS.map((v, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'VideoObject',
+          name: v.title,
+          thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+          contentUrl: watchUrl(v.id),
+          embedUrl: `https://www.youtube.com/embed/${v.id}`,
+        },
+      })),
+    }
+  }
+  if (data) {
+    const script = document.createElement('script')
+    script.id = 'seo-ldjson'
+    script.type = 'application/ld+json'
+    script.textContent = JSON.stringify(data)
+    document.head.appendChild(script)
+  }
+}
+
+function ToolsBanner({ onNavigate }) {
   return (
     <section className="section">
       <div className="learn-banner reveal">
@@ -22,11 +128,18 @@ function ToolsBanner() {
           <span className="kicker">NEW • FREE TOOLS STORE</span>
           <h2>ফ্রি টুলস — এক ক্লিকে ডাউনলোড</h2>
           <p>
-            DARK WORLD-এর তৈরি অ্যাপ আর টুল — DARK TOOLS, SEO Analyzer, Win10
-            Lite ISO সহ সবকিছু সম্পূর্ণ ফ্রি, সরাসরি GitHub থেকে।
+            DARK WORLD-এর তৈরি অ্যাপ আর টুল — DARK TOOLS, SEO Analyzer, Win10 Lite ISO সহ সবকিছু
+            সম্পূর্ণ ফ্রি, সরাসরি GitHub থেকে।
           </p>
         </div>
-        <a className="btn btn-primary" href="#/tools">
+        <a
+          className="btn btn-primary"
+          href="/tools"
+          onClick={(e) => {
+            e.preventDefault()
+            onNavigate('/tools')
+          }}
+        >
           টুলস দেখো
         </a>
       </div>
@@ -34,7 +147,7 @@ function ToolsBanner() {
   )
 }
 
-function LearnBanner() {
+function LearnBanner({ onNavigate }) {
   return (
     <section className="section">
       <div className="learn-banner reveal">
@@ -42,11 +155,18 @@ function LearnBanner() {
           <span className="kicker">NEW • CYBER SECURITY LEARNING</span>
           <h2>একদম শুরু থেকে শেখো — বেসিক গাইড</h2>
           <p>
-            Kali Linux-এর বেসিক কমান্ড থেকে Nmap, Metasploit, SQLMap-এর মতো গুরুত্বপূর্ণ
-            টুলগুলোর ব্যবহার — বাংলায়, ধাপে ধাপে, কপি করার মতো কমান্ডসহ।
+            Kali Linux-এর বেসিক কমান্ড থেকে Nmap, Metasploit, SQLMap-এর মতো গুরুত্বপূর্ণ টুলগুলোর
+            ব্যবহার — বাংলায়, ধাপে ধাপে, কপি করার মতো কমান্ডসহ।
           </p>
         </div>
-        <a className="btn btn-primary" href="#/learn">
+        <a
+          className="btn btn-primary"
+          href="/learn"
+          onClick={(e) => {
+            e.preventDefault()
+            onNavigate('/learn')
+          }}
+        >
           শেখা শুরু করো
         </a>
       </div>
@@ -57,14 +177,33 @@ function LearnBanner() {
 export default function App() {
   const [route, setRoute] = useState(getRoute)
 
+  // Legacy hash URLs (#/tools, #/learn) -> real paths, no reload.
   useEffect(() => {
-    const onHash = () => {
+    const hash = window.location.hash
+    if (hash === '#/tools' || hash === '#/learn' || hash === '#/') {
+      const path = hash === '#/' ? '/' : hash.slice(1)
+      window.history.replaceState(null, '', path)
       setRoute(getRoute())
-      window.scrollTo(0, 0)
     }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
   }, [])
+
+  function navigate(path) {
+    if (window.location.pathname !== path) {
+      window.history.pushState(null, '', path)
+    }
+    setRoute(getRoute())
+    window.scrollTo(0, 0)
+  }
+
+  useEffect(() => {
+    const onPop = () => setRoute(getRoute())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  useEffect(() => {
+    applySeo(route)
+  }, [route])
 
   useEffect(() => {
     let io
@@ -89,7 +228,7 @@ export default function App() {
   }, [route])
 
   function goSection(id) {
-    if (route !== 'home') window.location.hash = '#/'
+    if (route !== 'home') navigate('/')
     window.setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
     }, 120)
@@ -100,7 +239,7 @@ export default function App() {
       <GravityCanvas />
       <div className="orb orb-a" aria-hidden="true" />
       <div className="orb orb-b" aria-hidden="true" />
-      <Navbar onSection={goSection} />
+      <Navbar onSection={goSection} onNavigate={navigate} />
       <main>
         {route === 'learn' ? (
           <Learning />
@@ -109,9 +248,11 @@ export default function App() {
         ) : (
           <>
             <Hero />
-            <Categories />
-            <LearnBanner />
-            <ToolsBanner />
+            <div className="dark-band">
+              <Categories />
+            </div>
+            <LearnBanner onNavigate={navigate} />
+            <ToolsBanner onNavigate={navigate} />
             <LatestVideos />
             <PopularVideos />
             <AllVideos />
