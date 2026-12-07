@@ -116,11 +116,14 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="sphere-wrap" aria-hidden="true">
-          <div className="sphere-glow" />
-          <div className="sphere" />
-          <div className="orbit orbit-1" />
-          <div className="orbit orbit-2" />
+        <div className="hero-photo-wrap">
+          <div className="hero-photo-glow" aria-hidden="true" />
+          <img
+            className="hero-photo"
+            src="/rahad.jpg"
+            alt="Rahad Hasan — DARK WORLD"
+            loading="eager"
+          />
         </div>
 
         <div className="hero-side hero-side-right">
