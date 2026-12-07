@@ -5,7 +5,7 @@ import Hero from './components/Hero.jsx'
 import Categories from './components/Categories.jsx'
 import Learning from './components/Learning.jsx'
 import Tools from './components/Tools.jsx'
-import { MessengerIcon } from './components/icons.jsx'
+import { FacebookIcon, MessengerIcon } from './components/icons.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
 import { About, Footer } from './components/About.jsx'
 import { LATEST_VIDEOS, watchUrl } from './data/videos.js'
@@ -15,6 +15,8 @@ const SITE = 'https://dark-world-cyber-security.vercel.app'
 
 const MESSENGER_GROUP_URL =
   'https://m.me/cm/JgjfNIkmivh-lOHs/?send_source=cm%3Acopy_invite_link'
+
+const FACEBOOK_PROFILE_URL = 'https://www.facebook.com/h4x007'
 
 const ROUTE_SEO = {
   home: {
@@ -173,6 +175,23 @@ function MessengerBanner() {
           rel="noopener noreferrer"
         >
           <MessengerIcon /> Messenger গ্রুপে জয়েন করুন
+        </a>
+      </div>
+      <div className="facebook-card reveal">
+        <span className="facebook-avatar" aria-hidden="true">
+          h
+        </span>
+        <div className="facebook-card-text">
+          <strong>h4x007</strong>
+          <span>Facebook-এ ফলো করুন</span>
+        </div>
+        <a
+          className="btn btn-primary"
+          href={FACEBOOK_PROFILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FacebookIcon /> Follow
         </a>
       </div>
     </section>

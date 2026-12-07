@@ -101,6 +101,12 @@ export const MessengerIcon = () => (
   </Icon>
 )
 
+export const FacebookIcon = () => (
+  <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M13.5 21.5v-7.2h2.5l.4-3h-2.9V9.4c0-.9.3-1.6 1.6-1.6h1.4V5.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.5H8v3h2.6v7.2z" />
+  </svg>
+)
+
 export const CalendarIcon = () => (
   <Icon>
     <rect x="3" y="4" width="18" height="18" rx="2" />
