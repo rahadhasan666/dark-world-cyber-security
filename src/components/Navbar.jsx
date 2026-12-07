@@ -49,6 +49,9 @@ export default function Navbar({ onSection }) {
           <a href="#/learn" onClick={() => setOpen(false)} className="nav-learn">
             Learning
           </a>
+          <a href="#/tools" onClick={() => setOpen(false)} className="nav-learn">
+            Free Tools
+          </a>
           <a href="#latest" onClick={section('latest')}>
             লেটেস্ট ভিডিও
           </a>

@@ -1153,3 +1153,180 @@ main {
     padding: 20px;
   }
 }
+
+/* ---------- Free Tools store ---------- */
+.tools-page {
+  padding-top: 110px;
+}
+
+.tool-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+
+.tool-search {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-family: var(--bengali);
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+  box-shadow: var(--shadow);
+}
+
+.tool-search:focus {
+  border-color: var(--gold);
+}
+
+.filter-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-pill {
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-family: var(--bengali);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--gold);
+}
+
+.filter-pill.active {
+  background: linear-gradient(135deg, var(--navy), #2c4a7a);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tool-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold-soft);
+}
+
+.tool-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.tool-chip {
+  margin-bottom: 0;
+}
+
+.tool-badge {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid var(--gold-soft);
+}
+
+.tool-badge-iso {
+  background: #e8eef7;
+  color: var(--navy);
+  border-color: #c3d0e4;
+}
+
+.tool-card h3 {
+  margin: 14px 0 6px;
+  font-size: 20px;
+  color: var(--navy);
+}
+
+.tool-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  flex: 1;
+}
+
+.tool-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 16px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tool-download {
+  justify-content: center;
+  width: 100%;
+}
+
+.tools-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+}
+
+.tools-note {
+  max-width: 720px;
+  margin: 44px auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+}
+
+.tools-note b {
+  color: var(--navy);
+}
+
+@media (max-width: 900px) {
+  .tool-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .tools-page {
+    padding-top: 80px;
+  }
+}

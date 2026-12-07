@@ -4,11 +4,34 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import Categories from './components/Categories.jsx'
 import Learning from './components/Learning.jsx'
+import Tools from './components/Tools.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
 import { About, Footer } from './components/About.jsx'
 
 function getRoute() {
-  return window.location.hash === '#/learn' ? 'learn' : 'home'
+  if (window.location.hash === '#/learn') return 'learn'
+  if (window.location.hash === '#/tools') return 'tools'
+  return 'home'
+}
+
+function ToolsBanner() {
+  return (
+    <section className="section">
+      <div className="learn-banner reveal">
+        <div className="learn-banner-text">
+          <span className="kicker">NEW • FREE TOOLS STORE</span>
+          <h2>ফ্রি টুলস — এক ক্লিকে ডাউনলোড</h2>
+          <p>
+            DARK WORLD-এর তৈরি অ্যাপ আর টুল — DARK TOOLS, SEO Analyzer, Win10
+            Lite ISO সহ সবকিছু সম্পূর্ণ ফ্রি, সরাসরি GitHub থেকে।
+          </p>
+        </div>
+        <a className="btn btn-primary" href="#/tools">
+          টুলস দেখো
+        </a>
+      </div>
+    </section>
+  )
 }
 
 function LearnBanner() {
@@ -81,11 +104,14 @@ export default function App() {
       <main>
         {route === 'learn' ? (
           <Learning />
+        ) : route === 'tools' ? (
+          <Tools />
         ) : (
           <>
             <Hero />
             <Categories />
             <LearnBanner />
+            <ToolsBanner />
             <LatestVideos />
             <PopularVideos />
             <AllVideos />

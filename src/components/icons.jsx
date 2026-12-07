@@ -124,6 +124,20 @@ export const MenuIcon = () => (
   </Icon>
 )
 
+export const DownloadIcon = () => (
+  <Icon>
+    <path d="M12 3v12" />
+    <polyline points="6 11 12 17 18 11" />
+    <path d="M4 21h16" />
+  </Icon>
+)
+
+export const WrenchIcon = () => (
+  <Icon>
+    <path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4z" />
+  </Icon>
+)
+
 export const CloseIcon = () => (
   <Icon>
     <line x1="18" y1="6" x2="6" y2="18" />
