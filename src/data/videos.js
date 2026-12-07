@@ -5,25 +5,45 @@ export const CHANNEL = {
   tagline: 'LEARN | EXPLORE | SECURE',
   subscribers: 70,
   totalVideos: 25,
-  totalViews: 10800,
+  totalViews: 11001,
   github: 'https://github.com/rahadhasan666',
   portfolio: 'https://rahadhasan.iam.bd',
   email: 'rahad.mondal@vbd.com.bd',
 }
 
+// Last time the view/like counts below were refreshed from YouTube
+// (hourly auto-sync, scripts/sync_views.py). Shown under each video
+// section so visitors know how fresh the numbers are.
+export const VIEWS_UPDATED = '2026-12-07T18:01:41Z'
+
+export function viewsUpdatedLabel() {
+  try {
+    return new Date(VIEWS_UPDATED).toLocaleString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'Asia/Dhaka',
+    })
+  } catch {
+    return VIEWS_UPDATED
+  }
+}
+
 // All long-form videos, newest first. Source: YouTube channel, auto-synced 7 Dec 2026.
 export const VIDEOS = [
-  { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 22, likes: 1, duration: '4:42' },
-  { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 215, likes: 5, duration: '1:43' },
+  { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 38, likes: 1, duration: '4:42' },
+  { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 221, likes: 5, duration: '1:43' },
   { id: 'NrUbzKRH6Is', title: 'Nuclei Vulnerability Scanner in Kali Linux 🔥 | Website Security Testing Hindi #02', date: '28 Oct 2026', views: 82, likes: 0, duration: '2:56' },
-  { id: '4_p2rzNMCZ4', title: 'OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01', date: '21 Oct 2026', views: 112, likes: 2, duration: '3:26' },
-  { id: 'qC54vxV8CrI', title: 'Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla', date: '14 Oct 2026', views: 227, likes: 4, duration: '8:34' },
+  { id: '4_p2rzNMCZ4', title: 'OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01', date: '21 Oct 2026', views: 116, likes: 2, duration: '3:26' },
+  { id: 'qC54vxV8CrI', title: 'Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla', date: '14 Oct 2026', views: 228, likes: 4, duration: '8:34' },
   { id: 'Xn2T8p_dpHQ', title: 'This is how hackers gain remote access to a system. Let\'s break it down', date: '2 Oct 2026', views: 53, likes: 2, duration: '2:34' },
   { id: 'KqG14j7clJQ', title: '🔐 POST Data Injection Testing Explained | Kali Linux & Android Termux', date: '16 Sep 2026', views: 113, likes: 3, duration: '5:11' },
-  { id: '_SVJlg0w-_I', title: '🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)', date: '5 Jun 2026', views: 1078, likes: 10, duration: '19:44' },
-  { id: '3XAoADG9pLk', title: '🔥 Kali Linux Boot Tutorial Bangla 2026 | How to Boot Kali Linux from USB with Rufus (100% Working)', date: '23 Apr 2026', views: 600, likes: 17, duration: '15:05' },
+  { id: '_SVJlg0w-_I', title: '🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)', date: '5 Jun 2026', views: 1085, likes: 10, duration: '19:44' },
+  { id: '3XAoADG9pLk', title: '🔥 Kali Linux Boot Tutorial Bangla 2026 | How to Boot Kali Linux from USB with Rufus (100% Working)', date: '23 Apr 2026', views: 601, likes: 17, duration: '15:05' },
   { id: '8EOMV2w1zAY', title: 'Canva Premium Free | No Payment Required Method 🔥 Get Canva Pro Assets FREE (2026)', date: '10 Apr 2026', views: 475, likes: 1, duration: '2:00' },
-  { id: 'B4gYTHxDqiM', title: 'Metasploit Full Course in Bangla #metasploitframework', date: '18 Mar 2026', views: 337, likes: 10, duration: '25:21' },
+  { id: 'B4gYTHxDqiM', title: 'Metasploit Full Course in Bangla #metasploitframework', date: '18 Mar 2026', views: 339, likes: 10, duration: '25:21' },
   { id: 'l-Kh0_tfVKw', title: 'Social Engineering Toolkit Tutorial', date: '20 Feb 2026', views: 28, likes: 2, duration: '7:37' },
   { id: 'nRj87CUIG3A', title: 'Post Data SQLi Advance Tutorial | Web Hacking | DARK WORLD', date: '23 Dec 2025', views: 60, likes: 5, duration: '3:59' },
   { id: 'jCR3LQyhKd4', title: 'Find SMS Sending API Using BurpSuite & DeepSeek Ai', date: '28 Oct 2025', views: 76, likes: 5, duration: '5:51' },

@@ -1,5 +1,24 @@
 import { CalendarIcon, ClockIcon, EyeIcon, PlayIcon } from './icons.jsx'
-import { LATEST_VIDEOS, POPULAR_VIDEOS, VIDEOS, thumb, watchUrl } from '../data/videos.js'
+import {
+  LATEST_VIDEOS,
+  POPULAR_VIDEOS,
+  VIDEOS,
+  thumb,
+  viewsUpdatedLabel,
+  watchUrl,
+} from '../data/videos.js'
+
+function LiveDot() {
+  return <span className="live-dot" title="লাইভ ভিউ" aria-label="লাইভ ভিউ" />
+}
+
+function ViewsUpdatedNote() {
+  return (
+    <p className="views-updated">
+      <LiveDot /> লাইভ ভিউ • আপডেট: {viewsUpdatedLabel()}
+    </p>
+  )
+}
 
 function VideoCard({ v, rank, delay = 0 }) {
   return (
@@ -24,7 +43,8 @@ function VideoCard({ v, rank, delay = 0 }) {
           <span>
             <CalendarIcon /> {v.date}
           </span>
-          <span>
+          <span className="live-views">
+            <LiveDot />
             <EyeIcon /> {v.views.toLocaleString('en-US')} views
           </span>
         </div>
@@ -40,6 +60,7 @@ export function LatestVideos() {
         <span className="kicker">EXPLORE</span>
         <h2>লেটেস্ট ভিডিও</h2>
         <p>চ্যানেলের সবচেয়ে নতুন টিউটোরিয়ালগুলো — এখনই দেখো।</p>
+        <ViewsUpdatedNote />
       </div>
       <div className="video-grid">
         {LATEST_VIDEOS.map((v, i) => (
@@ -67,6 +88,7 @@ export function PopularVideos() {
         <span className="kicker">MOST WATCHED</span>
         <h2>সবচেয়ে জনপ্রিয়</h2>
         <p>দর্শকরা সবচেয়ে বেশি দেখেছে যে ভিডিওগুলো।</p>
+        <ViewsUpdatedNote />
       </div>
       <div className="video-grid three">
         {POPULAR_VIDEOS.map((v, i) => (
@@ -84,6 +106,7 @@ export function AllVideos() {
         <span className="kicker">ARCHIVE</span>
         <h2>সব ভিডিও — আর্কাইভ</h2>
         <p>চ্যানেলের {VIDEOS.length}টি লং ভিডিওর পুরো তালিকা। নতুন ভিডিও আসলে এখানে যোগ হবে।</p>
+        <ViewsUpdatedNote />
       </div>
       <div className="table-wrap reveal">
         <table className="archive-table">
@@ -106,7 +129,12 @@ export function AllVideos() {
                   </a>
                 </td>
                 <td>{v.date}</td>
-                <td>{v.views.toLocaleString('en-US')}</td>
+                <td>
+                  <span className="live-views">
+                    <LiveDot />
+                    {v.views.toLocaleString('en-US')}
+                  </span>
+                </td>
                 <td>{v.duration}</td>
               </tr>
             ))}
