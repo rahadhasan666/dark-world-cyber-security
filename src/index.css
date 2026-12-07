@@ -861,6 +861,79 @@ main {
   margin-top: 36px;
 }
 
+/* ---------- Achievements ---------- */
+.achieve-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.achieve-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.achieve-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--lime-deep);
+  transform: translateY(-3px);
+}
+
+.achieve-img {
+  background: #f6f6f6;
+  border-bottom: 1px solid var(--border);
+}
+
+.achieve-img img {
+  width: 100%;
+  height: auto;
+}
+
+.achieve-body {
+  padding: 22px 24px 24px;
+}
+
+.achieve-date {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.achieve-body h3 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.achieve-body p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.achieve-source {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* ---------- Archive table ---------- */
 .table-wrap {
   background: var(--surface);
@@ -1600,7 +1673,8 @@ main {
   .grid,
   .grid.three,
   .video-grid,
-  .video-grid.three {
+  .video-grid.three,
+  .achieve-grid {
     grid-template-columns: 1fr;
   }
   .stats {

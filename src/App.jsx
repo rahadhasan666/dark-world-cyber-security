@@ -7,6 +7,7 @@ import Learning from './components/Learning.jsx'
 import Tools from './components/Tools.jsx'
 import { FacebookIcon, MessengerIcon } from './components/icons.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
+import Achievements from './components/Achievements.jsx'
 import { About, Footer } from './components/About.jsx'
 import { LATEST_VIDEOS, watchUrl } from './data/videos.js'
 import { TOOLS } from './data/tools.js'
@@ -307,6 +308,7 @@ export default function App() {
             <LatestVideos />
             <PopularVideos />
             <AllVideos />
+            <Achievements />
             <MessengerBanner />
             <About />
           </>

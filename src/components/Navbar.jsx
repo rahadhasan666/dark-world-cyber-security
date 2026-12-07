@@ -65,6 +65,9 @@ export default function Navbar({ onSection, onNavigate }) {
           <a href="#all" onClick={section('all')}>
             সব ভিডিও
           </a>
+          <a href="#achievements" onClick={section('achievements')}>
+            অর্জন
+          </a>
           <a href="#about" onClick={section('about')}>
             সম্পর্কে
           </a>
