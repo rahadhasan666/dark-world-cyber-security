@@ -5,12 +5,16 @@ import Hero from './components/Hero.jsx'
 import Categories from './components/Categories.jsx'
 import Learning from './components/Learning.jsx'
 import Tools from './components/Tools.jsx'
+import { MessengerIcon } from './components/icons.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
 import { About, Footer } from './components/About.jsx'
 import { LATEST_VIDEOS, watchUrl } from './data/videos.js'
 import { TOOLS } from './data/tools.js'
 
 const SITE = 'https://dark-world-cyber-security.vercel.app'
+
+const MESSENGER_GROUP_URL =
+  'https://m.me/cm/JgjfNIkmivh-lOHs/?send_source=cm%3Acopy_invite_link'
 
 const ROUTE_SEO = {
   home: {
@@ -147,6 +151,34 @@ function ToolsBanner({ onNavigate }) {
   )
 }
 
+function MessengerBanner() {
+  return (
+    <section className="section">
+      <div className="messenger-banner reveal">
+        <span className="messenger-icon-chip">
+          <MessengerIcon />
+        </span>
+        <div className="messenger-banner-text">
+          <span className="kicker">JOIN THE COMMUNITY • MESSENGER</span>
+          <h2>আমাদের Messenger গ্রুপে জয়েন করুন</h2>
+          <p>
+            সাইবার সিকিউরিটি শিখুন এবং আমাদের সঙ্গে সরাসরি কানেক্টেড থাকুন — নতুন ভিডিও,
+            টিপস আর প্রশ্নোত্তর, সব এক জায়গায়।
+          </p>
+        </div>
+        <a
+          className="btn btn-primary"
+          href={MESSENGER_GROUP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MessengerIcon /> Messenger গ্রুপে জয়েন করুন
+        </a>
+      </div>
+    </section>
+  )
+}
+
 function LearnBanner({ onNavigate }) {
   return (
     <section className="section">
@@ -256,6 +288,7 @@ export default function App() {
             <LatestVideos />
             <PopularVideos />
             <AllVideos />
+            <MessengerBanner />
             <About />
           </>
         )}

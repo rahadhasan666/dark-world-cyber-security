@@ -1103,6 +1103,70 @@ main {
   color: var(--ink);
 }
 
+/* ---------- Messenger community banner (home) ---------- */
+.messenger-banner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--dark);
+  border: 1.5px solid var(--lime-deep);
+  border-radius: 22px;
+  padding: 36px 38px;
+  box-shadow: 0 18px 44px rgba(11, 11, 11, 0.35);
+}
+
+.messenger-icon-chip {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  box-shadow: 0 0 0 6px rgba(198, 241, 53, 0.18);
+}
+
+.messenger-banner-text {
+  flex: 1;
+}
+
+.messenger-banner-text h2 {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-size: clamp(24px, 3.4vw, 32px);
+  margin: 10px 0 8px;
+  color: #fff;
+}
+
+.messenger-banner-text p {
+  margin: 0;
+  color: var(--muted-dark);
+  max-width: 560px;
+}
+
+.messenger-banner .kicker {
+  color: var(--lime);
+}
+
+.messenger-banner .btn {
+  flex: none;
+}
+
+.messenger-banner .btn-primary {
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.messenger-banner .btn-primary:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
 .nav-learn {
   color: var(--ink) !important;
   font-weight: 800;
@@ -1393,7 +1457,8 @@ main {
 }
 
 @media (max-width: 640px) {
-  .learn-banner {
+  .learn-banner,
+  .messenger-banner {
     flex-direction: column;
     align-items: flex-start;
     padding: 26px 22px;
