@@ -723,6 +723,36 @@ main {
   aspect-ratio: 16 / 9;
 }
 
+/* The thumbnail is a <button> now: clicking it swaps in the inline
+   YouTube player instead of leaving the site. */
+button.thumb {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+button.thumb:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
+/* Inline YouTube player: fills the same 16:9 thumb box, created only
+   on click (lazy) so the page never loads 22 iframes up front. */
+.inline-player {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.thumb-playing {
+  background: #000;
+}
+
 .thumb img {
   width: 100%;
   height: 100%;
@@ -755,13 +785,16 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.12);
-  opacity: 0;
+  /* Always visible: the lime play button tells visitors the video
+     plays right here on the site. */
+  background: transparent;
+  opacity: 1;
   transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
-.video-card:hover .play {
-  opacity: 1;
+.video-card:hover .play svg {
+  transform: scale(1.1);
 }
 
 .play svg {
@@ -772,6 +805,7 @@ main {
   border-radius: 50%;
   padding: 14px;
   box-shadow: 0 10px 26px rgba(11, 11, 11, 0.35);
+  transition: transform 0.25s ease;
 }
 
 .rank {
@@ -980,6 +1014,59 @@ main {
 .archive-table td a:hover {
   color: var(--lime-deep);
   text-decoration: underline;
+}
+
+/* Inline play in the archive: the ▶ button expands a player row
+   under the video, playing on the site instead of opening YouTube. */
+.archive-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  cursor: pointer;
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.archive-play-btn:hover {
+  transform: scale(1.12);
+}
+
+.archive-play-btn:focus-visible {
+  outline: 3px solid var(--lime-deep);
+  outline-offset: 2px;
+}
+
+.archive-play-btn svg {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+}
+
+.archive-player-row:hover {
+  background: transparent;
+}
+
+.archive-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 720px;
+  margin: 8px auto;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.archive-player .inline-player {
+  position: absolute;
+  inset: 0;
 }
 
 /* ---------- Warning ---------- */

@@ -1,3 +1,4 @@
+import { Fragment, useState } from 'react'
 import { CalendarIcon, ClockIcon, EyeIcon, PlayIcon } from './icons.jsx'
 import {
   LATEST_VIDEOS,
@@ -20,19 +21,51 @@ function ViewsUpdatedNote() {
   )
 }
 
+// YouTube embed for a video id. The iframe is created only when the
+// visitor clicks a card (lazy, on demand) — no iframes on page load.
+function embedUrl(id) {
+  return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`
+}
+
+function InlinePlayer({ id, title }) {
+  return (
+    <iframe
+      className="inline-player"
+      src={embedUrl(id)}
+      title={title}
+      frameBorder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allowFullScreen
+    />
+  )
+}
+
 function VideoCard({ v, rank, delay = 0 }) {
+  const [playing, setPlaying] = useState(false)
   return (
     <article className={`video-card reveal reveal-d${delay}`}>
-      <a href={watchUrl(v.id)} target="_blank" rel="noopener noreferrer" className="thumb">
-        <img src={thumb(v.id)} alt={v.title} loading="lazy" />
-        <span className="dur">
-          <ClockIcon /> {v.duration}
-        </span>
-        <span className="play">
-          <PlayIcon />
-        </span>
-        {rank ? <span className="rank">#{rank}</span> : null}
-      </a>
+      {playing ? (
+        <div className="thumb thumb-playing">
+          <InlinePlayer id={v.id} title={v.title} />
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="thumb"
+          onClick={() => setPlaying(true)}
+          aria-label={`ভিডিও চালাও: ${v.title}`}
+        >
+          <img src={thumb(v.id)} alt={v.title} loading="lazy" />
+          <span className="dur">
+            <ClockIcon /> {v.duration}
+          </span>
+          <span className="play">
+            <PlayIcon />
+          </span>
+          {rank ? <span className="rank">#{rank}</span> : null}
+        </button>
+      )}
       <div className="video-body">
         <h3>
           <a href={watchUrl(v.id)} target="_blank" rel="noopener noreferrer">
@@ -100,6 +133,7 @@ export function PopularVideos() {
 }
 
 export function AllVideos() {
+  const [playingId, setPlayingId] = useState(null)
   return (
     <section className="section" id="all">
       <div className="section-head reveal">
@@ -121,22 +155,42 @@ export function AllVideos() {
           </thead>
           <tbody>
             {VIDEOS.map((v, i) => (
-              <tr key={v.id}>
-                <td>{i + 1}</td>
-                <td>
-                  <a href={watchUrl(v.id)} target="_blank" rel="noopener noreferrer">
-                    {v.title}
-                  </a>
-                </td>
-                <td>{v.date}</td>
-                <td>
-                  <span className="live-views">
-                    <LiveDot />
-                    {v.views.toLocaleString('en-US')}
-                  </span>
-                </td>
-                <td>{v.duration}</td>
-              </tr>
+              <Fragment key={v.id}>
+                <tr>
+                  <td>{i + 1}</td>
+                  <td>
+                    <button
+                      type="button"
+                      className="archive-play-btn"
+                      onClick={() => setPlayingId(playingId === v.id ? null : v.id)}
+                      aria-label={`ভিডিও চালাও: ${v.title}`}
+                      aria-expanded={playingId === v.id}
+                    >
+                      <PlayIcon />
+                    </button>
+                    <a href={watchUrl(v.id)} target="_blank" rel="noopener noreferrer">
+                      {v.title}
+                    </a>
+                  </td>
+                  <td>{v.date}</td>
+                  <td>
+                    <span className="live-views">
+                      <LiveDot />
+                      {v.views.toLocaleString('en-US')}
+                    </span>
+                  </td>
+                  <td>{v.duration}</td>
+                </tr>
+                {playingId === v.id ? (
+                  <tr className="archive-player-row">
+                    <td colSpan={5}>
+                      <div className="archive-player">
+                        <InlinePlayer id={v.id} title={v.title} />
+                      </div>
+                    </td>
+                  </tr>
+                ) : null}
+              </Fragment>
             ))}
           </tbody>
         </table>
