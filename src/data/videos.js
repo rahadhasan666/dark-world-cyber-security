@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-08T07:44:49Z'
+export const VIEWS_UPDATED = '2026-12-08T08:44:36Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -39,7 +39,7 @@ export const VIDEOS = [
   { id: '4_p2rzNMCZ4', title: 'OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01', date: '21 Oct 2026', views: 117, likes: 3, duration: '3:26' },
   { id: 'qC54vxV8CrI', title: 'Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla', date: '14 Oct 2026', views: 228, likes: 4, duration: '8:34' },
   { id: 'Xn2T8p_dpHQ', title: 'This is how hackers gain remote access to a system. Let\'s break it down', date: '2 Oct 2026', views: 53, likes: 2, duration: '2:34' },
-  { id: 'KqG14j7clJQ', title: '🔐 POST Data Injection Testing Explained | Kali Linux & Android Termux', date: '16 Sep 2026', views: 115, likes: 4, duration: '5:11' },
+  { id: 'KqG14j7clJQ', title: '🔐 POST Data Injection Testing Explained | Kali Linux & Android Termux', date: '16 Sep 2026', views: 113, likes: 4, duration: '5:11' },
   { id: '_SVJlg0w-_I', title: '🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)', date: '5 Jun 2026', views: 1086, likes: 10, duration: '19:44' },
   { id: '3XAoADG9pLk', title: '🔥 Kali Linux Boot Tutorial Bangla 2026 | How to Boot Kali Linux from USB with Rufus (100% Working)', date: '23 Apr 2026', views: 601, likes: 17, duration: '15:05' },
   { id: '8EOMV2w1zAY', title: 'Canva Premium Free | No Payment Required Method 🔥 Get Canva Pro Assets FREE (2026)', date: '10 Apr 2026', views: 476, likes: 1, duration: '2:00' },
@@ -53,7 +53,7 @@ export const VIDEOS = [
   { id: 'dI6Z4ZNqGA4', title: 'Kali Linux WiFi Hacking #hackingguide', date: '23 May 2025', views: 128, likes: 2, duration: '2:52' },
   { id: 'Q1a2HMMLUcQ', title: 'How to install ngrok on Kali Linux 2025 | ngrok installation Kali Linux 2025 | Updated in 2025', date: '20 May 2025', views: 194, likes: 4, duration: '4:41' },
   { id: '7jwAbTOeSOw', title: 'Spiderfoot Guide | OSINT & Recon | Kali Linux', date: '29 Apr 2025', views: 123, likes: 3, duration: '9:25' },
-  { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 188, likes: 10, duration: '5:23' },
+  { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 189, likes: 10, duration: '5:23' },
   { id: '8AOu_uGxgGM', title: 'MITM Attack Kali Linux Bettercap', date: '18 Apr 2025', views: 173, likes: 7, duration: '3:23' },
 ]
 
