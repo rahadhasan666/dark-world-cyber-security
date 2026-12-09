@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-09T15:44:32Z'
+export const VIEWS_UPDATED = '2026-12-09T16:44:46Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -40,8 +40,8 @@ export const VIDEOS = [
   { id: 'qC54vxV8CrI', title: 'Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla', date: '14 Oct 2026', views: 228, likes: 4, duration: '8:34' },
   { id: 'Xn2T8p_dpHQ', title: 'This is how hackers gain remote access to a system. Let\'s break it down', date: '2 Oct 2026', views: 53, likes: 2, duration: '2:34' },
   { id: 'KqG14j7clJQ', title: '🔐 POST Data Injection Testing Explained | Kali Linux & Android Termux', date: '16 Sep 2026', views: 116, likes: 4, duration: '5:11' },
-  { id: '_SVJlg0w-_I', title: '🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)', date: '5 Jun 2026', views: 1091, likes: 10, duration: '19:44' },
-  { id: '3XAoADG9pLk', title: '🔥 Kali Linux Boot Tutorial Bangla 2026 | How to Boot Kali Linux from USB with Rufus (100% Working)', date: '23 Apr 2026', views: 601, likes: 17, duration: '15:05' },
+  { id: '_SVJlg0w-_I', title: '🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)', date: '5 Jun 2026', views: 1093, likes: 10, duration: '19:44' },
+  { id: '3XAoADG9pLk', title: '🔥 Kali Linux Boot Tutorial Bangla 2026 | How to Boot Kali Linux from USB with Rufus (100% Working)', date: '23 Apr 2026', views: 602, likes: 17, duration: '15:05' },
   { id: '8EOMV2w1zAY', title: 'Canva Premium Free | No Payment Required Method 🔥 Get Canva Pro Assets FREE (2026)', date: '10 Apr 2026', views: 480, likes: 1, duration: '2:00' },
   { id: 'B4gYTHxDqiM', title: 'Metasploit Full Course in Bangla #metasploitframework', date: '18 Mar 2026', views: 339, likes: 10, duration: '25:21' },
   { id: 'l-Kh0_tfVKw', title: 'Social Engineering Toolkit Tutorial', date: '20 Feb 2026', views: 28, likes: 2, duration: '7:37' },
