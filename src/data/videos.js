@@ -5,7 +5,7 @@ export const CHANNEL = {
   tagline: 'LEARN | EXPLORE | SECURE',
   subscribers: 70,
   totalVideos: 25,
-  totalViews: 11062,
+  totalViews: 11085,
   github: 'https://github.com/rahadhasan666',
   portfolio: 'https://rahadhasan.iam.bd',
   email: 'rahad.mondal@vbd.com.bd',
@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-08T21:44:31Z'
+export const VIEWS_UPDATED = '2026-12-09T06:44:38Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -31,7 +31,7 @@ export function viewsUpdatedLabel() {
   }
 }
 
-// All long-form videos, newest first. Source: YouTube channel, auto-synced 8 Dec 2026.
+// All long-form videos, newest first. Source: YouTube channel, auto-synced 9 Dec 2026.
 export const VIDEOS = [
   { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 62, likes: 1, duration: '4:42' },
   { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 225, likes: 5, duration: '1:43' },
