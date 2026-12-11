@@ -5,7 +5,7 @@ export const CHANNEL = {
   tagline: 'LEARN | EXPLORE | SECURE',
   subscribers: 70,
   totalVideos: 25,
-  totalViews: 11113,
+  totalViews: 11126,
   github: 'https://github.com/rahadhasan666',
   portfolio: 'https://rahadhasan.iam.bd',
   email: 'rahad.mondal@vbd.com.bd',
@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-11T05:44:50Z'
+export const VIEWS_UPDATED = '2026-12-11T06:44:54Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -54,7 +54,7 @@ export const VIDEOS = [
   { id: 'Q1a2HMMLUcQ', title: 'How to install ngrok on Kali Linux 2025 | ngrok installation Kali Linux 2025 | Updated in 2025', date: '20 May 2025', views: 194, likes: 4, duration: '4:41' },
   { id: '7jwAbTOeSOw', title: 'Spiderfoot Guide | OSINT & Recon | Kali Linux', date: '29 Apr 2025', views: 123, likes: 3, duration: '9:25' },
   { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 189, likes: 10, duration: '5:23' },
-  { id: '8AOu_uGxgGM', title: 'MITM Attack Kali Linux Bettercap', date: '18 Apr 2025', views: 173, likes: 7, duration: '3:23' },
+  { id: '8AOu_uGxgGM', title: 'MITM Attack Kali Linux Bettercap', date: '18 Apr 2025', views: 174, likes: 7, duration: '3:23' },
 ]
 
 export const LATEST_VIDEOS = VIDEOS.slice(0, 6)
