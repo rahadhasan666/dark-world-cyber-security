@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-16T02:44:56Z'
+export const VIEWS_UPDATED = '2026-12-16T03:44:50Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -48,7 +48,7 @@ export const VIDEOS = [
   { id: 'nRj87CUIG3A', title: 'Post Data SQLi Advance Tutorial | Web Hacking | DARK WORLD', date: '23 Dec 2025', views: 62, likes: 5, duration: '3:59' },
   { id: 'jCR3LQyhKd4', title: 'Find SMS Sending API Using BurpSuite & DeepSeek Ai', date: '28 Oct 2025', views: 76, likes: 5, duration: '5:51' },
   { id: '9aSLjD-RAug', title: 'Cyber Attack থেকে নিজেকে রক্ষা করুন', date: '26 Aug 2025', views: 62, likes: 3, duration: '2:50' },
-  { id: 'Y8NJw0QXAnU', title: 'StromBreaker Complete Tutorial', date: '10 Jun 2025', views: 45, likes: 0, duration: '5:25' },
+  { id: 'Y8NJw0QXAnU', title: 'StromBreaker Complete Tutorial', date: '10 Jun 2025', views: 46, likes: 0, duration: '5:25' },
   { id: '9j9IKvg2Mm8', title: 'How To Jam wifi Network Full Tutorial', date: '27 May 2025', views: 148, likes: 5, duration: '3:53' },
   { id: 'dI6Z4ZNqGA4', title: 'Kali Linux WiFi Hacking #hackingguide', date: '23 May 2025', views: 128, likes: 2, duration: '2:52' },
   { id: 'Q1a2HMMLUcQ', title: 'How to install ngrok on Kali Linux 2025 | ngrok installation Kali Linux 2025 | Updated in 2025', date: '20 May 2025', views: 194, likes: 4, duration: '4:41' },
