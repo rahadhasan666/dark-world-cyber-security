@@ -5,7 +5,7 @@ export const CHANNEL = {
   tagline: 'LEARN | EXPLORE | SECURE',
   subscribers: 72,
   totalVideos: 25,
-  totalViews: 11238,
+  totalViews: 11246,
   github: 'https://github.com/rahadhasan666',
   portfolio: 'https://rahadhasan.iam.bd',
   email: 'rahad.mondal@vbd.com.bd',
@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-18T06:44:48Z'
+export const VIEWS_UPDATED = '2026-12-18T07:44:37Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -43,7 +43,7 @@ export const VIDEOS = [
   { id: '_SVJlg0w-_I', title: '🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)', date: '5 Jun 2026', views: 1109, likes: 10, duration: '19:44' },
   { id: '3XAoADG9pLk', title: '🔥 Kali Linux Boot Tutorial Bangla 2026 | How to Boot Kali Linux from USB with Rufus (100% Working)', date: '23 Apr 2026', views: 614, likes: 18, duration: '15:05' },
   { id: '8EOMV2w1zAY', title: 'Canva Premium Free | No Payment Required Method 🔥 Get Canva Pro Assets FREE (2026)', date: '10 Apr 2026', views: 481, likes: 1, duration: '2:00' },
-  { id: 'B4gYTHxDqiM', title: 'Metasploit Full Course in Bangla #metasploitframework', date: '18 Mar 2026', views: 345, likes: 10, duration: '25:21' },
+  { id: 'B4gYTHxDqiM', title: 'Metasploit Full Course in Bangla #metasploitframework', date: '18 Mar 2026', views: 346, likes: 10, duration: '25:21' },
   { id: 'l-Kh0_tfVKw', title: 'Social Engineering Toolkit Tutorial', date: '20 Feb 2026', views: 29, likes: 2, duration: '7:37' },
   { id: 'nRj87CUIG3A', title: 'Post Data SQLi Advance Tutorial | Web Hacking | DARK WORLD', date: '23 Dec 2025', views: 62, likes: 5, duration: '3:59' },
   { id: 'jCR3LQyhKd4', title: 'Find SMS Sending API Using BurpSuite & DeepSeek Ai', date: '28 Oct 2025', views: 76, likes: 5, duration: '5:51' },
