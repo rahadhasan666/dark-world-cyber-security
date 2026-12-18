@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-18T03:44:55Z'
+export const VIEWS_UPDATED = '2026-12-18T04:44:54Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -34,7 +34,7 @@ export function viewsUpdatedLabel() {
 // All long-form videos, newest first. Source: YouTube channel, auto-synced 18 Dec 2026.
 export const VIDEOS = [
   { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 92, likes: 1, duration: '4:42' },
-  { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 231, likes: 5, duration: '1:43' },
+  { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 232, likes: 5, duration: '1:43' },
   { id: 'NrUbzKRH6Is', title: 'Nuclei Vulnerability Scanner in Kali Linux 🔥 | Website Security Testing Hindi #02', date: '28 Oct 2026', views: 83, likes: 0, duration: '2:56' },
   { id: '4_p2rzNMCZ4', title: 'OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01', date: '21 Oct 2026', views: 120, likes: 4, duration: '3:26' },
   { id: 'qC54vxV8CrI', title: 'Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla', date: '14 Oct 2026', views: 232, likes: 4, duration: '8:34' },
