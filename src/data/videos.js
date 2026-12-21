@@ -3,7 +3,7 @@ export const CHANNEL = {
   handle: '@darkworld45',
   url: 'https://youtube.com/@darkworld45',
   tagline: 'LEARN | EXPLORE | SECURE',
-  subscribers: 72,
+  subscribers: 73,
   totalVideos: 25,
   totalViews: 11284,
   github: 'https://github.com/rahadhasan666',
@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-21T18:44:37Z'
+export const VIEWS_UPDATED = '2026-12-21T19:44:43Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -33,7 +33,7 @@ export function viewsUpdatedLabel() {
 
 // All long-form videos, newest first. Source: YouTube channel, auto-synced 21 Dec 2026.
 export const VIDEOS = [
-  { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 95, likes: 1, duration: '4:42' },
+  { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 96, likes: 1, duration: '4:42' },
   { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 232, likes: 5, duration: '1:43' },
   { id: 'NrUbzKRH6Is', title: 'Nuclei Vulnerability Scanner in Kali Linux 🔥 | Website Security Testing Hindi #02', date: '28 Oct 2026', views: 84, likes: 0, duration: '2:56' },
   { id: '4_p2rzNMCZ4', title: 'OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01', date: '21 Oct 2026', views: 120, likes: 4, duration: '3:26' },
@@ -53,7 +53,7 @@ export const VIDEOS = [
   { id: 'dI6Z4ZNqGA4', title: 'Kali Linux WiFi Hacking #hackingguide', date: '23 May 2025', views: 128, likes: 2, duration: '2:52' },
   { id: 'Q1a2HMMLUcQ', title: 'How to install ngrok on Kali Linux 2025 | ngrok installation Kali Linux 2025 | Updated in 2025', date: '20 May 2025', views: 194, likes: 4, duration: '4:41' },
   { id: '7jwAbTOeSOw', title: 'Spiderfoot Guide | OSINT & Recon | Kali Linux', date: '29 Apr 2025', views: 123, likes: 3, duration: '9:25' },
-  { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 191, likes: 10, duration: '5:23' },
+  { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 190, likes: 10, duration: '5:23' },
   { id: '8AOu_uGxgGM', title: 'MITM Attack Kali Linux Bettercap', date: '18 Apr 2025', views: 178, likes: 7, duration: '3:23' },
 ]
 
