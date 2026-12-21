@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-21T19:44:43Z'
+export const VIEWS_UPDATED = '2026-12-21T20:44:42Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -53,7 +53,7 @@ export const VIDEOS = [
   { id: 'dI6Z4ZNqGA4', title: 'Kali Linux WiFi Hacking #hackingguide', date: '23 May 2025', views: 128, likes: 2, duration: '2:52' },
   { id: 'Q1a2HMMLUcQ', title: 'How to install ngrok on Kali Linux 2025 | ngrok installation Kali Linux 2025 | Updated in 2025', date: '20 May 2025', views: 194, likes: 4, duration: '4:41' },
   { id: '7jwAbTOeSOw', title: 'Spiderfoot Guide | OSINT & Recon | Kali Linux', date: '29 Apr 2025', views: 123, likes: 3, duration: '9:25' },
-  { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 190, likes: 10, duration: '5:23' },
+  { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 191, likes: 10, duration: '5:23' },
   { id: '8AOu_uGxgGM', title: 'MITM Attack Kali Linux Bettercap', date: '18 Apr 2025', views: 178, likes: 7, duration: '3:23' },
 ]
 
