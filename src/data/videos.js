@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-22T15:44:36Z'
+export const VIEWS_UPDATED = '2026-12-22T16:44:41Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -33,12 +33,12 @@ export function viewsUpdatedLabel() {
 
 // All long-form videos, newest first. Source: YouTube channel, auto-synced 22 Dec 2026.
 export const VIDEOS = [
-  { id: 'FeS53Dsy-X4', title: 'SVG File দিয়ে কি সত্যিই Browser Hack করা সম্ভব? 😱 | Cyber Security Bangla', date: '21 Dec 2026', views: 9, likes: 0, duration: '2:46' },
+  { id: 'FeS53Dsy-X4', title: 'SVG File দিয়ে কি সত্যিই Browser Hack করা সম্ভব? 😱 | Cyber Security Bangla', date: '21 Dec 2026', views: 10, likes: 0, duration: '2:46' },
   { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 98, likes: 1, duration: '4:42' },
   { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 233, likes: 5, duration: '1:43' },
   { id: 'NrUbzKRH6Is', title: 'Nuclei Vulnerability Scanner in Kali Linux 🔥 | Website Security Testing Hindi #02', date: '28 Oct 2026', views: 84, likes: 0, duration: '2:56' },
   { id: '4_p2rzNMCZ4', title: 'OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01', date: '21 Oct 2026', views: 122, likes: 4, duration: '3:26' },
-  { id: 'qC54vxV8CrI', title: 'Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla', date: '14 Oct 2026', views: 236, likes: 4, duration: '8:34' },
+  { id: 'qC54vxV8CrI', title: 'Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla', date: '14 Oct 2026', views: 238, likes: 4, duration: '8:34' },
   { id: 'Xn2T8p_dpHQ', title: 'This is how hackers gain remote access to a system. Let\'s break it down', date: '2 Oct 2026', views: 54, likes: 2, duration: '2:34' },
   { id: 'KqG14j7clJQ', title: '🔐 POST Data Injection Testing Explained | Kali Linux & Android Termux', date: '16 Sep 2026', views: 117, likes: 4, duration: '5:11' },
   { id: '_SVJlg0w-_I', title: '🚀 🔥 HOW TO INSTALL ANDROID STUDIO + FLUTTER ON KALI LINUX (FULL SETUP 2026)', date: '5 Jun 2026', views: 1112, likes: 10, duration: '19:44' },
