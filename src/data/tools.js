@@ -3,7 +3,7 @@
 //   { id: 'slug', name: 'Tool Name', desc: 'ছোট বর্ণনা', type: 'APK',
 //     size: '49.2 MB', repo: 'repo-name',
 //     url: 'https://github.com/rahadhasan666/<repo>/releases/download/...' }
-// Source: rahadhasan666-এর GitHub releases থেকে যাচাই করা (7 Dec 2026)।
+// Source: rahadhasan666-এর GitHub, auto-synced 23 Dec 2026। শুধু .apk / .iso / .zip।
 // শুধু .apk / .iso আর আসল ডাউনলোডযোগ্য টুলই এখানে থাকে — সোর্স কোড নয়।
 
 export const TOOLS = [
@@ -69,6 +69,15 @@ export const TOOLS = [
     size: '102.5 MB',
     repo: 'livekhela',
     url: 'https://github.com/rahadhasan666/livekhela/releases/download/FiFA/FiFA.LIve.apk',
+  },
+  {
+    id: 'rsss-app-apk',
+    name: 'RSSS APP',
+    desc: 'GitHub-এ নতুন যোগ হওয়া APK ফাইল — rsssap রিপো থেকে।',
+    type: 'APK',
+    size: '139.3 MB',
+    repo: 'rsssap',
+    url: 'https://github.com/rahadhasan666/rsssap/releases/download/V1/RSSS.APP.apk',
   },
 ]
 
