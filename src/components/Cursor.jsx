@@ -1,55 +1,36 @@
 import { useEffect, useRef } from 'react'
 
 // Premium modern sword cursor (2026-12-24): sleek glowing blade in the
-// per-refresh theme colour + smooth trailing ring (lerp). States:
-//  - default: slim sword, small ring trailing
-//  - hover link/button: sword tilts/brighens, ring expands into a
-//    glowing pointer halo with a centre dot (finger-pointer morph)
-//  - mousedown: press shrink
-//  - copy button click: burst of sparks + checkmark pop
-// Desktop pointer:fine only; text inputs/terminal keep native text
-// cursor (custom cursor hides there); reduced-motion = native cursor.
+// per-refresh theme colour — blade only, no trailing circle.
+//  - hover link/button: sword tilts, grows, brightens (pointer morph)
+//  - mousedown: press shrink; copy click: spark burst + checkmark
+// Desktop pointer:fine only; text areas keep native text cursor.
 export default function Cursor() {
   const bladeRef = useRef(null)
-  const ringRef = useRef(null)
 
   useEffect(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const blade = bladeRef.current
-    const ring = ringRef.current
-    if (!blade || !ring) return undefined
+    if (!blade) return undefined
     document.documentElement.classList.add('dw-cursor-on')
 
-    let mx = -100; let my = -100; let rx = -100; let ry = -100
-    let raf = 0; let visible = false
+    let visible = false
     const INTERACTIVE = 'a,button,[role="button"],summary,label,select,.btn,.card,.video-card,.chip'
     const TEXTY = 'input,textarea,[contenteditable="true"],.term-body,.term-input,.nano-body'
 
-    const loop = () => {
-      rx += (mx - rx) * 0.18
-      ry += (my - ry) * 0.18
-      ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`
-      if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) raf = requestAnimationFrame(loop)
-      else raf = 0
-    }
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop) }
 
     const onMove = (e) => {
-      mx = e.clientX; my = e.clientY
-      blade.style.transform = `translate(${mx}px,${my}px)`
-      if (!visible) { visible = true; blade.classList.add('show'); ring.classList.add('show'); rx = mx; ry = my }
-      kick()
+      blade.style.transform = `translate(${e.clientX}px,${e.clientY}px)`
+      if (!visible) { visible = true; blade.classList.add('show') }
       const texty = e.target.closest?.(TEXTY)
       blade.classList.toggle('hide', !!texty)
-      ring.classList.toggle('hide', !!texty)
       const hot = !texty && e.target.closest?.(INTERACTIVE)
       blade.classList.toggle('hot', !!hot)
-      ring.classList.toggle('hot', !!hot)
     }
-    const onDown = () => { blade.classList.add('press'); ring.classList.add('press') }
-    const onUp = () => { blade.classList.remove('press'); ring.classList.remove('press') }
-    const onLeave = () => { visible = false; blade.classList.remove('show'); ring.classList.remove('show') }
+    const onDown = () => blade.classList.add('press')
+    const onUp = () => blade.classList.remove('press')
+    const onLeave = () => { visible = false; blade.classList.remove('show') }
 
     const onClick = (e) => {
       const copyBtn = e.target.closest?.('.copy-btn,.builder-copy')
@@ -74,7 +55,6 @@ export default function Cursor() {
     document.documentElement.addEventListener('mouseleave', onLeave)
     window.addEventListener('click', onClick, { passive: true })
     return () => {
-      cancelAnimationFrame(raf)
       document.documentElement.classList.remove('dw-cursor-on')
       window.removeEventListener('mousemove', onMove)
       window.removeEventListener('mousedown', onDown)
@@ -86,7 +66,6 @@ export default function Cursor() {
 
   return (
     <>
-      <div ref={ringRef} className="dw-cursor-ring" aria-hidden="true"><span className="dw-cursor-dot" /></div>
       <div ref={bladeRef} className="dw-cursor" aria-hidden="true">
         <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
           <defs>

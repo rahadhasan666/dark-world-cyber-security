@@ -2579,3 +2579,20 @@ a:hover{color:var(--accent-deep)}
   text-shadow:0 0 24px var(--accent-glow);margin:0 0 16px}
 .trap-sub{font-family:var(--bengali);color:#b9d9b9;margin:0 auto 26px;max-width:520px}
 .trap-btn{background:linear-gradient(120deg,var(--accent-a),var(--accent-b));color:var(--ink)}
+
+/* Page-open + title animation, text spotlight, ringless cursor (2026-12-24) */
+.page-transition{animation:page-in2 .55s cubic-bezier(.22,.9,.3,1)}
+@keyframes page-in2{from{opacity:0;transform:translateY(22px) scale(.995);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.title-anim{perspective:700px}
+.title-anim .title-word{display:inline-block;opacity:0;transform:translateY(.55em) rotateX(72deg);transform-origin:50% 100%}
+.title-anim.title-in .title-word{animation:title-word-in .65s cubic-bezier(.2,1.25,.35,1) forwards;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes title-word-in{0%{opacity:0;transform:translateY(.55em) rotateX(72deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@media (hover:hover) and (pointer:fine){
+  .text-spot{border-radius:8px;background-image:radial-gradient(circle 130px at var(--tx,50%) var(--ty,50%),var(--accent-glow-soft),transparent 72%);background-repeat:no-repeat}
+}
+.dw-cursor-ring,.dw-cursor-dot{display:none!important}
+.dw-cursor.hot{filter:drop-shadow(0 0 18px var(--accent-glow)) brightness(1.18)}
+@media (prefers-reduced-motion:reduce){
+  .page-transition{animation:none}
+  .title-anim .title-word{opacity:1;transform:none;animation:none}
+}

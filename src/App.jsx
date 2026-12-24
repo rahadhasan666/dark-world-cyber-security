@@ -564,8 +564,8 @@ function TrapPage({ onNavigate }) {
       <div className="trap-term" role="alert">
         <div className="trap-term-bar"><span /><span /><span /><em>ai-agent@darkworld: ~/trap</em></div>
         <p className="trap-line">$ probe detected → access denied</p>
-        <h1>এই ওয়েবসাইট AI এজেন্ট দ্বারা নিয়ন্ত্রিত, কোনো হিউম্যান দ্বারা না 🤖</h1>
-        <p className="trap-big">তোর রাস্তা মাপ, এখান থেকে চলে যা!</p>
+        <h1>{L('এই ওয়েবসাইট AI এজেন্ট দ্বারা নিয়ন্ত্রিত, কোনো হিউম্যান দ্বারা না 🤖', 'This website is controlled by an AI agent, not a human 🤖')}</h1>
+        <p className="trap-big">{L('তোর রাস্তা মাপ, এখান থেকে চলে যা!', 'Get lost, go away from here!')}</p>
         <p className="trap-sub">{L('এখানে কোনো অ্যাডমিন প্যানেল নেই — শেখার জিনিস আছে। সাইবার সিকিউরিটি শিখতে চাইলে হোমপেজ থেকে শুরু করো।', 'There is no admin panel here — only things to learn. Want cybersecurity? Start from the homepage.')}</p>
         <a className="btn btn-primary trap-btn" href={lp('/')} onClick={(e) => { e.preventDefault(); onNavigate('/') }}>{L('🏠 হোমপেজে ফিরে যাও', '🏠 Back to Home')}</a>
       </div>
@@ -696,6 +696,82 @@ export default function App() {
     }
     window.addEventListener('click', onClick, { passive: true })
     return () => window.removeEventListener('click', onClick)
+  }, [])
+
+
+  // Page title animation (2026-12-24): every page/section title rises
+  // word-by-word with a 3D tilt, like the hero DARK WORLD letters.
+  // Titles below the fold animate when scrolled into view.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const titles = document.querySelectorAll(
+      'main .learn-hero h1, main .section-head h2, main .trap-term h1, main .notfound h1, main .term-hero h2',
+    )
+    const split = (el) => {
+      if (el.dataset.split) return
+      el.dataset.split = '1'
+      let i = 0
+      for (const node of [...el.childNodes]) {
+        if (node.nodeType === 3 && node.textContent.trim()) {
+          const frag = document.createDocumentFragment()
+          for (const part of node.textContent.split(/(\s+)/)) {
+            if (!part) continue
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); continue }
+            const w = document.createElement('span')
+            w.className = 'title-word'
+            w.style.setProperty('--i', i); i += 1
+            w.textContent = part
+            frag.appendChild(w)
+          }
+          node.replaceWith(frag)
+        } else if (node.nodeType === 1) {
+          node.classList.add('title-word')
+          node.style.setProperty('--i', i); i += 1
+        }
+      }
+      el.classList.add('title-anim')
+    }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { split(e.target); e.target.classList.add('title-in'); io.unobserve(e.target) }
+      }
+    }, { threshold: 0.35 })
+    titles.forEach((t) => io.observe(t))
+    return () => io.disconnect()
+  }, [route, lang])
+
+  // Text hover highlight (2026-12-24): a theme-colour spotlight follows
+  // the cursor over readable text. Desktop only; selection/copy untouched.
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const SEL = 'main p, main h1, main h2, main h3, main h4, main li, main summary, main td, footer p, footer li'
+    let current = null; let raf = 0; let last = null
+    const apply = () => {
+      raf = 0
+      if (!last) return
+      const el = last.target.closest?.(SEL)
+      if (el !== current) {
+        current?.classList.remove('text-spot')
+        current = el || null
+        current?.classList.add('text-spot')
+      }
+      if (current) {
+        const r = current.getBoundingClientRect()
+        current.style.setProperty('--tx', `${last.clientX - r.left}px`)
+        current.style.setProperty('--ty', `${last.clientY - r.top}px`)
+      }
+    }
+    const onMove = (e) => { last = e; if (!raf) raf = requestAnimationFrame(apply) }
+    const onLeave = () => { current?.classList.remove('text-spot'); current = null }
+    window.addEventListener('mousemove', onMove, { passive: true })
+    document.documentElement.addEventListener('mouseleave', onLeave)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('mousemove', onMove)
+      document.documentElement.removeEventListener('mouseleave', onLeave)
+      onLeave()
+    }
   }, [])
 
   function goSection(id) {
