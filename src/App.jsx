@@ -8,6 +8,7 @@ import Tools from './components/Tools.jsx'
 import { FacebookIcon, MessengerIcon } from './components/icons.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
 import Achievements from './components/Achievements.jsx'
+import { LeaderboardAd, MidPageAds, NativeAd, SideAds } from './components/Ads.jsx'
 import { About, Footer } from './components/About.jsx'
 import { LATEST_VIDEOS, watchUrl } from './data/videos.js'
 import { TOOLS } from './data/tools.js'
@@ -300,17 +301,27 @@ export default function App() {
         ) : (
           <>
             <Hero />
+            <LeaderboardAd />
             <div className="dark-band">
               <Categories />
             </div>
             <LearnBanner onNavigate={navigate} />
+            <NativeAd />
             <ToolsBanner onNavigate={navigate} />
             <LatestVideos />
+            <MidPageAds />
             <PopularVideos />
             <AllVideos />
             <Achievements />
             <MessengerBanner />
+            <SideAds />
             <About />
+          </>
+        )}
+        {route !== 'home' && (
+          <>
+            <LeaderboardAd />
+            <NativeAd />
           </>
         )}
       </main>
