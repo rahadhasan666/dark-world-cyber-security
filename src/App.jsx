@@ -24,6 +24,7 @@ import { TOOLS } from './data/tools.js'
 import { ARTICLES } from './data/blog.js'
 import { BLOG_EN } from './data/en.js'
 import { LangContext, langFromPath, stripLang, useLang } from './i18n.jsx'
+import { BackToTop, GlobalSearch, ScrollProgress, useCardTilt } from './components/Polish.jsx'
 
 const SITE = 'https://www.darkworld.cv'
 
@@ -571,6 +572,7 @@ function NotFound({ onNavigate }) {
 
 export default function App() {
   const [route, setRoute] = useState(getRoute)
+  useCardTilt()
   const [lang, setLang] = useState(() => langFromPath(window.location.pathname))
 
   // Legacy hash URLs (#/tools, #/learn) -> real paths, no reload.
@@ -685,11 +687,13 @@ export default function App() {
   return (
     <LangContext.Provider value={lang}>
     <div className="app">
+      <ScrollProgress />
       <GravityCanvas />
       <div className="orb orb-a" aria-hidden="true" />
       <div className="orb orb-b" aria-hidden="true" />
       <Navbar onSection={goSection} onNavigate={navigate} lang={lang} onSwitchLang={switchLang} />
       <main>
+        <div className="page-transition" key={`${route}-${blogSlug() || toolSlug() || glossarySlug() || videoId() || ''}-${lang}`}>
         {route === 'notfound' || (route === 'learn-tool' && !toolNameBySlug(toolSlug())) || (route === 'glossary-term' && !GLOSSARY.some((g) => g.slug === glossarySlug())) || (route === 'video' && !VIDEOS.some((v) => v.id === videoId())) ? (
           <NotFound onNavigate={navigate} />
         ) : route === 'learn-tool' && toolNameBySlug(toolSlug()) ? (
@@ -743,8 +747,11 @@ export default function App() {
             <NativeAd />
           </>
         )}
+        </div>
       </main>
       <Footer onNavigate={navigate} />
+      <BackToTop />
+      <GlobalSearch onNavigate={navigate} />
     </div>
     </LangContext.Provider>
   )

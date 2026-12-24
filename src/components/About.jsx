@@ -65,32 +65,42 @@ export function Footer({ onNavigate }) {
           <strong>DARK WORLD | CYBER SECURITY</strong>
           <span className="footer-tag">LEARN | EXPLORE | SECURE</span>
         </div>
-        <div className="footer-links">
-          <a href={CHANNEL.url} target="_blank" rel="noopener noreferrer">
-            <YoutubeIcon /> YouTube
-          </a>
-          <a href={CHANNEL.github} target="_blank" rel="noopener noreferrer">
-            <GithubIcon /> GitHub
-          </a>
-          <a href={CHANNEL.portfolio} target="_blank" rel="noopener noreferrer">
-            <GlobeIcon /> Portfolio
-          </a>
-          <a href={`mailto:${CHANNEL.email}`}>
-            <MailIcon /> Email
-          </a>
+        <div className="footer-cols">
+          <nav className="footer-col" aria-label={L('পেজ', 'Pages')}>
+            <h3>{L('পেজ', 'Pages')}</h3>
+            <a href={lp('/')} onClick={go('/')}>{L('হোম', 'Home')}</a>
+            <a href={lp('/tools')} onClick={go('/tools')}>Free Tools</a>
+            <a href={lp('/utilities')} onClick={go('/utilities')}>{L('ইউটিলিটি', 'Utilities')}</a>
+            <a href={lp('/terminal')} onClick={go('/terminal')}>{L('টার্মিনাল সিমুলেটর', 'Terminal Simulator')}</a>
+            <a href={lp('/roadmap')} onClick={go('/roadmap')}>{L('রোডম্যাপ', 'Roadmap')}</a>
+            <a href={lp('/glossary')} onClick={go('/glossary')}>{L('গ্লোসারি', 'Glossary')}</a>
+          </nav>
+          <nav className="footer-col" aria-label={L('শেখা', 'Learning')}>
+            <h3>{L('শেখা', 'Learning')}</h3>
+            <a href={lp('/learn')} onClick={go('/learn')}>Learning</a>
+            <a href={lp('/learn/nmap')} onClick={go('/learn/nmap')}>Nmap</a>
+            <a href={lp('/learn/sqlmap')} onClick={go('/learn/sqlmap')}>SQLMap</a>
+            <a href={lp('/learn/metasploit')} onClick={go('/learn/metasploit')}>Metasploit</a>
+            <a href={lp('/learn/nuclei')} onClick={go('/learn/nuclei')}>Nuclei</a>
+            <a href={lp('/learn/hashcat')} onClick={go('/learn/hashcat')}>Hashcat</a>
+          </nav>
+          <nav className="footer-col" aria-label={L('ব্লগ', 'Blog')}>
+            <h3>{L('ব্লগ', 'Blog')}</h3>
+            <a href={lp('/blog')} onClick={go('/blog')}>{L('সব আর্টিকেল', 'All Articles')}</a>
+            <a href={lp('/blog/kali-basic-commands')} onClick={go('/blog/kali-basic-commands')}>Kali Linux {L('বেসিক কমান্ড', 'Basic Commands')}</a>
+            <a href={lp('/blog/phishing-awareness')} onClick={go('/blog/phishing-awareness')}>{L('ফিশিং সচেতনতা', 'Phishing Awareness')}</a>
+            <a href={lp('/blog/password-security')} onClick={go('/blog/password-security')}>{L('পাসওয়ার্ড সিকিউরিটি', 'Password Security')}</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/sitemap.xml">Sitemap</a>
+          </nav>
+          <nav className="footer-col" aria-label={L('সোশ্যাল', 'Social')}>
+            <h3>{L('সোশ্যাল', 'Social')}</h3>
+            <a href={CHANNEL.url} target="_blank" rel="noopener noreferrer"><YoutubeIcon /> YouTube</a>
+            <a href={CHANNEL.github} target="_blank" rel="noopener noreferrer"><GithubIcon /> GitHub</a>
+            <a href={CHANNEL.portfolio} target="_blank" rel="noopener noreferrer"><GlobeIcon /> Portfolio</a>
+            <a href={`mailto:${CHANNEL.email}`}><MailIcon /> Email</a>
+          </nav>
         </div>
-        <nav className="footer-sitemap" aria-label={L('সাইটের সব পেজ', 'All pages')}>
-          <a href={lp('/')} onClick={go('/')}>{L('হোম', 'Home')}</a>
-          <a href={lp('/learn')} onClick={go('/learn')}>Learning</a>
-          <a href={lp('/tools')} onClick={go('/tools')}>Free Tools</a>
-          <a href={lp('/blog')} onClick={go('/blog')}>{L('ব্লগ', 'Blog')}</a>
-          <a href={lp('/utilities')} onClick={go('/utilities')}>{L('ইউটিলিটি', 'Utilities')}</a>
-          <a href={lp('/terminal')} onClick={go('/terminal')}>{L('টার্মিনাল', 'Terminal')}</a>
-          <a href={lp('/roadmap')} onClick={go('/roadmap')}>{L('রোডম্যাপ', 'Roadmap')}</a>
-          <a href={lp('/glossary')} onClick={go('/glossary')}>{L('গ্লোসারি', 'Glossary')}</a>
-          <a href="/sitemap.xml">Sitemap</a>
-          <a href="/rss.xml">RSS</a>
-        </nav>
         <p className="footer-note">
           {L('© 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. সব ভিডিও শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে।', '© 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. All videos are for educational purposes only.')}
         </p>

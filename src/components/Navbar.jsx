@@ -1,10 +1,17 @@
-import { useState } from 'react'
-import { CloseIcon, MenuIcon, ShieldIcon } from './icons.jsx'
+import { useEffect, useState } from 'react'
+import { CloseIcon, MenuIcon, SearchIcon, ShieldIcon } from './icons.jsx'
 import { useLang } from '../i18n.jsx'
 
 export default function Navbar({ onSection, onNavigate, lang, onSwitchLang }) {
   const { L, lp } = useLang()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   function section(id) {
     return (e) => {
@@ -23,7 +30,7 @@ export default function Navbar({ onSection, onNavigate, lang, onSwitchLang }) {
   }
 
   return (
-    <nav className="nav">
+    <nav className={`nav${scrolled ? ' nav-scrolled' : ''}`}>
       <div className="nav-inner">
         <a
           className="logo"
@@ -39,6 +46,15 @@ export default function Navbar({ onSection, onNavigate, lang, onSwitchLang }) {
           </span>
           DARK WORLD <span className="logo-accent">| CYBER SECURITY</span>
         </a>
+        <button
+          className="nav-search-btn"
+          type="button"
+          aria-label={L('সার্চ খোলো', 'Open search')}
+          title={L('সার্চ (Ctrl+K)', 'Search (Ctrl+K)')}
+          onClick={() => { setOpen(false); window.dispatchEvent(new Event('dw-search-open')) }}
+        >
+          <SearchIcon />
+        </button>
         <button
           className="nav-toggle"
           type="button"
