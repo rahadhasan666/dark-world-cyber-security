@@ -27,9 +27,9 @@ const FACEBOOK_PROFILE_URL = 'https://www.facebook.com/h4x007'
 
 const ROUTE_SEO = {
   home: {
-    title: 'DARK WORLD Cyber Security | বাংলায় সাইবার সিকিউরিটি, Kali Linux টিউটোরিয়াল ও ফ্রি টুলস',
+    title: 'DARK WORLD Cyber Security | Rahad Hasan — বাংলায় সাইবার সিকিউরিটি শেখো',
     description:
-      'DARK WORLD Cyber Security — বাংলায় সাইবার সিকিউরিটি শেখো: Kali Linux, Ethical Hacking, Cyber Awareness টিউটোরিয়াল, আর ফ্রি টুলস (APK, ISO, ZIP) ডাউনলোড। LEARN | EXPLORE | SECURE — রাহাদ হাসান।',
+      'DARK WORLD Cyber Security — বাংলায় সাইবার সিকিউরিটি শেখো: Kali Linux, Ethical Hacking, Cyber Awareness টিউটোরিয়াল, আর ফ্রি টুলস (APK, ISO, ZIP) ডাউনলোড। LEARN | EXPLORE | SECURE — Mohammad Rahad Hasan (রাহাদ হাসান)।',
     canonical: `${SITE}/`,
   },
   tools: {
@@ -84,7 +84,7 @@ function setMeta(attr, key, value) {
 }
 
 const ROUTE_SEO_EN = {
-  home: { title: 'DARK WORLD Cyber Security | Kali Linux Tutorials, Ethical Hacking & Free Tools', description: 'DARK WORLD Cyber Security — learn cybersecurity: Kali Linux, ethical hacking and cyber awareness tutorials, plus free tools (APK, ISO, ZIP) to download. LEARN | EXPLORE | SECURE — Rahad Hasan.', path: '/en' },
+  home: { title: 'DARK WORLD Cyber Security | Rahad Hasan — Kali Linux & Ethical Hacking', description: 'DARK WORLD Cyber Security — learn cybersecurity: Kali Linux, ethical hacking and cyber awareness tutorials, plus free tools (APK, ISO, ZIP) to download. LEARN | EXPLORE | SECURE — Rahad Hasan.', path: '/en' },
   tools: { title: 'Free Tools — APK, ISO, ZIP Free Download | DARK WORLD Cyber Security', description: 'The DARK WORLD free tools store — DARK TOOLS, SEO Analyzer, Win10 Lite ISO and more APK, ISO, ZIP files, one-click free download straight from GitHub.', path: '/en/tools' },
   blog: { title: 'Blog — Cybersecurity Guides | DARK WORLD', description: 'Written guides on Kali Linux, SQLMap, Scapy, Wi-Fi security, phishing awareness and password security — the DARK WORLD blog.', path: '/en/blog' },
   utilities: { title: 'Utility Tools — Password Checker, Hash, Base64, IP Checker | DARK WORLD', description: 'Free in-browser utilities: password strength checker, SHA hash generator, Base64 encode/decode, IP and DNS checker.', path: '/en/utilities' },
