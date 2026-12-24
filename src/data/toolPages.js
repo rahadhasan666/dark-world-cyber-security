@@ -166,6 +166,72 @@ export const TOOL_PAGES = {
       en: ['Find public emails and subdomains of your own domain', 'Discover subdomains from certificate records (crt.sh)', 'Audit your own digital footprint', 'Learn how OSINT works hands-on'],
     },
   },
+  'Nuclei': {
+    slug: 'nuclei', related: ['nikto', 'zap', 'gobuster'], blog: 'sqlmap-lab-guide',
+    intro: {
+      bn: 'Nuclei হলো ProjectDiscovery-র তৈরি টেমপ্লেট-ভিত্তিক দুর্বলতা স্ক্যানার। এর শক্তি হলো কমিউনিটির বানানো হাজার হাজার YAML টেমপ্লেট — প্রতিটা টেমপ্লেট একটি নির্দিষ্ট দুর্বলতা বা ভুল কনফিগারেশন পরীক্ষা করে। নতুন কোনো CVE প্রকাশ পেলেই কয়েক ঘণ্টার মধ্যে টেমপ্লেট এসে যায়, তাই বাগ বাউন্টি হান্টার আর সিকিউরিটি টিমদের কাছে Nuclei এখন অপরিহার্য। নিজের টেস্ট সাইটে (localhost) চালিয়ে শেখো, অন্যের সাইটে অনুমতি ছাড়া কখনো নয়।',
+      en: 'Nuclei is ProjectDiscovery’s template-based vulnerability scanner. Its power comes from thousands of community YAML templates — each template tests one specific flaw or misconfiguration. When a new CVE drops, a template often appears within hours, which is why bug bounty hunters and security teams rely on Nuclei. Learn on your own test site (localhost), never on others’ sites without permission.',
+    },
+    can: {
+      bn: ['নিজের টেস্ট সাইটে পরিচিত CVE ও দুর্বলতা স্ক্যান', 'ভুল কনফিগারেশন ও এক্সপোজড অ্যাডমিন প্যানেল খোঁজা', 'severity/tag দিয়ে শুধু দরকারি টেমপ্লেট চালানো', 'রেজাল্ট ফাইলে সেভ করে রিপোর্ট বানানো'],
+      en: ['Scan your test site for known CVEs and flaws', 'Find misconfigurations and exposed admin panels', 'Run only the templates you need by severity/tag', 'Save results to a file for reporting'],
+    },
+  },
+  'ffuf': {
+    slug: 'ffuf', related: ['gobuster', 'dirsearch', 'nikto'], blog: 'sqlmap-lab-guide',
+    intro: {
+      bn: 'ffuf মানে Fuzz Faster U Fool — Go ভাষায় লেখা অতি দ্রুত ওয়েব ফাজার। ওয়ার্ডলিস্টের প্রতিটা শব্দ URL-এর FUZZ জায়গায় বসিয়ে রিকোয়েস্ট পাঠায়, আর স্ট্যাটাস কোড ও সাইজ দেখে বোঝে কোন পেজ সত্যিই আছে। ডিরেক্টরি ছাড়াও প্যারামিটার, হেডার, এমনকি সাবডোমেইন ফাজ করা যায়। শিক্ষা একই: লুকানো পেজের নাম গোপন রাখলেই নিরাপত্তা হয় না। শুধু নিজের টেস্ট সাইটে চালাও।',
+      en: 'ffuf stands for Fuzz Faster U Fool — a very fast web fuzzer written in Go. It places each wordlist word where FUZZ sits in the URL and uses status codes and response sizes to tell which pages really exist. Beyond directories, it can fuzz parameters, headers and even subdomains. The lesson: hiding a page name is not security. Run it only on your own test site.',
+    },
+    can: {
+      bn: ['নিজের লোকাল সাইটের লুকানো ডিরেক্টরি ও ফাইল খোঁজা', 'URL প্যারামিটারের নাম আবিষ্কার', 'স্ট্যাটাস কোড/সাইজ ফিল্টার দিয়ে ভুয়া ফলাফল বাদ দেওয়া', 'JSON/CSV রিপোর্ট সেভ করা'],
+      en: ['Find hidden directories and files on your local site', 'Discover URL parameter names', 'Filter false positives by status code/size', 'Save JSON/CSV reports'],
+    },
+  },
+  'Subfinder': {
+    slug: 'subfinder', related: ['amass', 'theharvester', 'gobuster'], blog: 'phishing-awareness',
+    intro: {
+      bn: 'Subfinder হলো ProjectDiscovery-র প্যাসিভ সাবডোমেইন ডিসকভারি টুল। এটি টার্গেট সার্ভারে সরাসরি রিকোয়েস্ট না পাঠিয়ে সার্টিফিকেট ট্রান্সপারেন্সি লগ, সার্চ ইঞ্জিন ও অন্যান্য পাবলিক ডেটাবেস থেকে সাবডোমেইন জোগাড় করে — তাই এটি দ্রুত ও নীরব। রিকনের প্রথম ধাপ হিসেবে বাগ বাউন্টিতে এটি সবার আগে চলে। নিজের ডোমেইনে চালিয়ে নিজের অ্যাটাক সারফেস নিজে দেখো।',
+      en: 'Subfinder is ProjectDiscovery’s passive subdomain discovery tool. Instead of sending requests to the target server, it collects subdomains from certificate transparency logs, search engines and other public databases — fast and quiet. It is usually the first recon step in bug bounty. Run it on your own domain to see your own attack surface.',
+    },
+    can: {
+      bn: ['নিজের ডোমেইনের সব পাবলিক সাবডোমেইন খোঁজা', 'ভুলে যাওয়া পুরনো সাবডোমেইন (ঝুঁকি) শনাক্ত করা', 'ফলাফল ফাইলে সেভ করে অন্য টুলে ব্যবহার', 'নিজের অ্যাটাক সারফেস অডিট করা'],
+      en: ['Find all public subdomains of your domain', 'Spot forgotten old subdomains (a risk)', 'Save results for use in other tools', 'Audit your own attack surface'],
+    },
+  },
+  'Hashcat': {
+    slug: 'hashcat', related: ['john-the-ripper', 'hydra', 'aircrack-ng'], blog: 'password-security',
+    intro: {
+      bn: 'Hashcat হলো GPU-ভিত্তিক পাসওয়ার্ড রিকভারি টুল, নিজেকে বলে "বিশ্বের দ্রুততম পাসওয়ার্ড ক্র্যাকার"। John the Ripper যেখানে CPU দিয়ে কাজ করে, Hashcat গ্রাফিক্স কার্ডের হাজার হাজার কোর ব্যবহার করে প্রতি সেকেন্ডে কোটি কোটি হ্যাশ পরীক্ষা করে। ৩০০-র বেশি হ্যাশ টাইপ সাপোর্ট করে — MD5, NTLM, WPA হ্যান্ডশেক, ZIP, PDF সবই। নিজের বানানো হ্যাশে প্র্যাকটিস করলেই বুঝবে কেন লম্বা পাসফ্রেজ আর bcrypt/Argon2-এর মতো ধীর হ্যাশিং জরুরি।',
+      en: 'Hashcat is a GPU-based password recovery tool that calls itself the world’s fastest password cracker. Where John the Ripper uses the CPU, Hashcat uses thousands of graphics-card cores to test billions of hashes per second. It supports 300+ hash types — MD5, NTLM, WPA handshakes, ZIP, PDF and more. Practice on hashes you create and you will understand why long passphrases and slow hashing like bcrypt/Argon2 matter.',
+    },
+    can: {
+      bn: ['নিজের বানানো হ্যাশের শক্তি GPU দিয়ে যাচাই', 'ওয়ার্ডলিস্ট, মাস্ক ও রুল-ভিত্তিক অ্যাটাক শেখা', 'নিজের Wi-Fi হ্যান্ডশেকের পাসওয়ার্ড শক্তি টেস্ট', 'কোন হ্যাশ অ্যালগরিদম নিরাপদ তা বেঞ্চমার্কে দেখা'],
+      en: ['Test your own hash strength with the GPU', 'Learn wordlist, mask and rule-based attacks', 'Test your own Wi-Fi handshake password strength', 'See which hash algorithms are safe via benchmarks'],
+    },
+  },
+  'Dirsearch': {
+    slug: 'dirsearch', related: ['gobuster', 'ffuf', 'nikto'], blog: 'sqlmap-lab-guide',
+    intro: {
+      bn: 'Dirsearch হলো Python-ভিত্তিক ওয়েব পাথ স্ক্যানার, যেটি ওয়ার্ডলিস্ট ধরে ওয়েবসাইটের লুকানো ডিরেক্টরি ও ফাইল খুঁজে বের করে। Gobuster ও ffuf-এর মতোই কাজ, তবে Dirsearch-এর নিজস্ব সাজানো ওয়ার্ডলিস্ট আর সহজ রিপোর্ট বিগিনারদের জন্য সুবিধাজনক। ভুলে আপলোড হওয়া backup.zip বা .git ফোল্ডার পাবলিক থাকলে সেটাই বড় ঝুঁকি — নিজের সাইটে চালিয়ে যাচাই করো।',
+      en: 'Dirsearch is a Python-based web path scanner that walks a wordlist to find hidden directories and files on a website. It does the same job as Gobuster and ffuf, but its curated built-in wordlist and simple reports make it beginner-friendly. A publicly reachable backup.zip or .git folder is a serious risk — run it on your own site to check.',
+    },
+    can: {
+      bn: ['নিজের লোকাল সাইটের লুকানো ডিরেক্টরি/ফাইল খোঁজা', 'backup, .git-এর মতো বিপজ্জনক ফাইল পাবলিক আছে কি না যাচাই', 'এক্সটেনশন ও স্ট্যাটাস কোড ফিল্টার', 'রিপোর্ট সেভ করে পরে মিলিয়ে দেখা'],
+      en: ['Find hidden directories/files on your local site', 'Check whether dangerous files like backup or .git are public', 'Filter by extension and status code', 'Save reports to compare later'],
+    },
+  },
+  'Amass': {
+    slug: 'amass', related: ['subfinder', 'theharvester', 'nmap'], blog: 'phishing-awareness',
+    intro: {
+      bn: 'Amass হলো OWASP ফাউন্ডেশনের অ্যাটাক সারফেস ম্যাপিং ও অ্যাসেট ডিসকভারি টুল। শুধু সাবডোমেইন নয় — DNS রেকর্ড, সার্টিফিকেট, ASN, IP রেঞ্জসহ একটি সংগঠনের পুরো বাইরের ডিজিটাল চেহারা এটি সাজিয়ে দেয় এবং গ্রাফ আকারে দেখায় কোনটা কার সঙ্গে যুক্ত। গভীর রিকনের জন্য এটি Subfinder-এর পরের ধাপ। নিজের ডোমেইনে প্যাসিভ মোডে চালিয়ে শুরু করো।',
+      en: 'Amass is the OWASP Foundation’s attack surface mapping and asset discovery tool. Beyond subdomains, it maps DNS records, certificates, ASNs and IP ranges — the whole external digital footprint of an organisation — and can show how everything connects as a graph. For deep recon it is the step after Subfinder. Start with passive mode on your own domain.',
+    },
+    can: {
+      bn: ['নিজের ডোমেইনের সাবডোমেইন ও DNS রেকর্ড ম্যাপ করা', 'সংগঠনের ASN ও IP রেঞ্জ শনাক্ত করা', 'ভুলে যাওয়া পুরনো অ্যাসেট (ঝুঁকি) খুঁজে বের করা', 'স্ক্যানের ফলাফল ডাটাবেসে রেখে পরে তুলনা করা'],
+      en: ['Map subdomains and DNS records of your domain', 'Identify organisation ASNs and IP ranges', 'Find forgotten old assets (a risk)', 'Store scan results in a database to compare later'],
+    },
+  },
 }
 
 export const slugOf = (name) => TOOL_PAGES[name]?.slug

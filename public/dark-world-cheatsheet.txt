@@ -210,6 +210,72 @@ theHarvester -d example.com -b crtsh  —  সার্টিফিকেট র
 theHarvester -d example.com -b duckduckgo -f report  —  ফলাফল report ফাইলে সেভ করবে
 theHarvester -h  —  সব সোর্স আর অপশনের সাহায্য দেখাবে
 
+## Nuclei (Template-Based Vulnerability Scanner)
+Nuclei হলো ProjectDiscovery-র টেমপ্লেট-ভিত্তিক দুর্বলতা স্ক্যানার — হাজার হাজার তৈরি টেমপ্লেট দিয়ে পরিচিত দুর্বলতা, ভুল কনফিগারেশন আর এক্সপোজড প্যানেল খুঁজে বের করে। বাগ বাউন্টি আর সিকিউরিটি টেস্টিংয়ে এখন সবচেয়ে জনপ্রিয় টুলগুলোর একটি। শুধু নিজের টেস্ট সাইট (localhost) বা লিখিত অনুমতি থাকা সিস্টেমে চালাও।
+ইনস্টল: sudo apt install nuclei
+nuclei -version  —  Nuclei-র ভার্সন দেখাবে — টুল আপডেট আছে কি না যাচাই
+nuclei -update-templates  —  সর্বশেষ টেমপ্লেট ডাউনলোড/আপডেট করবে
+nuclei -u http://localhost  —  নিজের লোকাল টেস্ট সাইটে সব টেমপ্লেট দিয়ে স্ক্যান করবে
+nuclei -u http://localhost -severity critical,high  —  শুধু গুরুতর (critical/high) দুর্বলতার টেমপ্লেট চালাবে
+nuclei -u http://localhost -tags cve,misconfig  —  নির্দিষ্ট ট্যাগের টেমপ্লেট (CVE, ভুল কনফিগ) চালাবে
+nuclei -l targets.txt -o result.txt  —  targets.txt-র নিজের টেস্ট সাইটগুলো স্ক্যান করে ফলাফল ফাইলে সেভ করবে
+nuclei -u http://localhost -rl 10  —  প্রতি সেকেন্ডে সর্বোচ্চ ১০ রিকোয়েস্ট — সার্ভারে চাপ কম রাখতে
+
+## ffuf (Fast Web Fuzzer)
+ffuf (Fuzz Faster U Fool) হলো Go দিয়ে তৈরি অতি দ্রুত ওয়েব ফাজার — লুকানো ডিরেক্টরি, ফাইল, প্যারামিটার আর সাবডোমেইন খুঁজে বের করে। Gobuster-এর চেয়ে বেশি ফ্লেক্সিবল, কারণ URL-এর যেকোনো জায়গায় FUZZ শব্দ বসিয়ে ফাজ করা যায়। শুধু নিজের টেস্ট সাইটে (localhost) চালাও।
+ইনস্টল: sudo apt install ffuf
+ffuf -u http://localhost/FUZZ -w /usr/share/wordlists/dirb/common.txt  —  নিজের লোকাল সাইটের লুকানো ডিরেক্টরি/পেজ খুঁজবে
+ffuf -u http://localhost/FUZZ -w wordlist.txt -e .php,.txt,.html  —  নির্দিষ্ট এক্সটেনশনের ফাইলও খুঁজবে
+ffuf -u "http://localhost/page.php?FUZZ=test" -w params.txt  —  URL প্যারামিটারের নাম ফাজ করে খুঁজবে
+ffuf -u http://localhost/FUZZ -w wordlist.txt -mc 200,301,403  —  শুধু নির্দিষ্ট স্ট্যাটাস কোডের ফলাফল দেখাবে
+ffuf -u http://localhost/FUZZ -w wordlist.txt -fc 404  —  404 ফলাফল লুকিয়ে আসল পেজগুলো দেখাবে
+ffuf -u http://localhost/FUZZ -w wordlist.txt -t 20 -rate 50  —  থ্রেড ও রেট সীমিত রেখে ধীরে স্ক্যান — সার্ভারে চাপ কম
+ffuf -u http://localhost/FUZZ -w wordlist.txt -o result.json -of json  —  ফলাফল JSON ফাইলে সেভ করবে
+
+## Subfinder (Subdomain Discovery)
+Subfinder হলো ProjectDiscovery-র প্যাসিভ সাবডোমেইন খোঁজার টুল — সার্টিফিকেট রেকর্ড, সার্চ ইঞ্জিনসহ নানা পাবলিক সোর্স থেকে সাবডোমেইন জোগাড় করে, টার্গেট সার্ভারে সরাসরি আঘাত না করেই। নিজের ডোমেইনে চালিয়ে দেখো তোমার কতগুলো সাবডোমেইন পাবলিক দেখা যাচ্ছে।
+ইনস্টল: sudo apt install subfinder
+subfinder -d example.com  —  নিজের ডোমেইনের সাবডোমেইন পাবলিক সোর্স থেকে খুঁজবে
+subfinder -d example.com -silent  —  শুধু সাবডোমেইনের তালিকা দেখাবে, বাড়তি লেখা ছাড়া
+subfinder -d example.com -o subs.txt  —  ফলাফল ফাইলে সেভ করবে
+subfinder -dL domains.txt  —  ফাইলে থাকা নিজের ডোমেইনগুলোর সাবডোমেইন খুঁজবে
+subfinder -d example.com -all  —  সব সোর্স ব্যবহার করে গভীরভাবে খুঁজবে (সময় বেশি লাগে)
+subfinder -d example.com -recursive  —  পাওয়া সাবডোমেইনের ভেতরের সাবডোমেইনও খুঁজবে
+subfinder -version  —  ভার্সন দেখাবে — টুল আপডেট রাখো
+
+## Hashcat (GPU Password Recovery)
+Hashcat হলো বিশ্বের দ্রুততম পাসওয়ার্ড রিকভারি টুল — GPU ব্যবহার করে প্রতি সেকেন্ডে কোটি কোটি হ্যাশ টেস্ট করতে পারে। নিজের বানানো হ্যাশে প্র্যাকটিস করে দেখো দুর্বল পাসওয়ার্ড কত দ্রুত ভাঙে, আর শক্তিশালী পাসফ্রেজ কেন অপরিহার্য।
+ইনস্টল: sudo apt install hashcat
+hashcat --version  —  Hashcat-এর ভার্সন দেখাবে
+echo -n "password123" | md5sum  —  নিজের টেস্ট পাসওয়ার্ডের MD5 হ্যাশ বানাবে
+hashcat -m 0 hash.txt /usr/share/wordlists/rockyou.txt  —  MD5 হ্যাশ (-m 0) ওয়ার্ডলিস্ট দিয়ে টেস্ট করবে — নিজের হ্যাশ
+hashcat -m 1000 hash.txt rockyou.txt  —  NTLM হ্যাশ টেস্টের মোড (-m 1000)
+hashcat -m 0 hash.txt -a 3 ?l?l?l?l?d?d  —  মাস্ক অ্যাটাক: ৪টি ছোট হাতের অক্ষর + ২টি সংখ্যার প্যাটার্ন
+hashcat -m 0 hash.txt --show  —  ভাঙা হ্যাশের পাসওয়ার্ড দেখাবে
+hashcat -b  —  তোমার GPU/CPU-র বেঞ্চমার্ক — প্রতি সেকেন্ডে কত হ্যাশ টেস্ট হয়
+
+## Dirsearch (Web Path Scanner)
+Dirsearch হলো Python দিয়ে তৈরি ওয়েব পাথ স্ক্যানার — ওয়ার্ডলিস্ট দিয়ে ওয়েবসাইটের লুকানো ডিরেক্টরি ও ফাইল খুঁজে বের করে। সহজ ইন্টারফেস আর তৈরি ওয়ার্ডলিস্টের জন্য বিগিনারদের কাছে জনপ্রিয়। শুধু নিজের টেস্ট সাইটে (localhost) চালাও।
+ইনস্টল: sudo apt install dirsearch
+dirsearch -u http://localhost  —  নিজের লোকাল সাইটের লুকানো পাথ খুঁজবে (ডিফল্ট ওয়ার্ডলিস্ট)
+dirsearch -u http://localhost -e php,txt,html  —  নির্দিষ্ট এক্সটেনশনের ফাইল খুঁজবে
+dirsearch -u http://localhost -w wordlist.txt  —  নিজের ওয়ার্ডলিস্ট ব্যবহার করবে
+dirsearch -u http://localhost --exclude-status 404,403  —  নির্দিষ্ট স্ট্যাটাস কোডের ফলাফল বাদ দেবে
+dirsearch -u http://localhost -t 20  —  ২০টি থ্রেডে স্ক্যান করবে
+dirsearch -u http://localhost -o report.txt  —  রিপোর্ট ফাইলে সেভ করবে
+dirsearch --help  —  সব অপশনের সাহায্য দেখাবে
+
+## Amass (Attack Surface Mapping)
+Amass হলো OWASP-এর অ্যাটাক সারফেস ম্যাপিং টুল — সাবডোমেইন, DNS রেকর্ড, ASNসহ একটি ডোমেইনের পুরো বাইরের চেহারা বের করে আনে। Subfinder-এর চেয়ে গভীর ও বিস্তারিত রিকনের জন্য ব্যবহৃত হয়। নিজের ডোমেইনে চালিয়ে নিজের ঝুঁকি নিজে দেখো।
+ইনস্টল: sudo apt install amass
+amass enum -passive -d example.com  —  প্যাসিভ মোডে নিজের ডোমেইনের সাবডোমেইন খুঁজবে (সার্ভারে আঘাত ছাড়া)
+amass enum -d example.com  —  সক্রিয়সহ বিস্তারিত সাবডোমেইন অনুসন্ধান (নিজের ডোমেইনে)
+amass enum -passive -d example.com -o subs.txt  —  ফলাফল ফাইলে সেভ করবে
+amass intel -d example.com  —  ডোমেইনের সংগঠন/ASN সম্পর্কিত তথ্য খুঁজবে
+amass enum -passive -d example.com -timeout 5  —  ৫ মিনিটে থামবে — সময় বেঁধে স্ক্যান
+amass db -names -d example.com  —  আগের স্ক্যানে পাওয়া সাবডোমেইন ডাটাবেস থেকে দেখাবে
+amass -version  —  ভার্সন দেখাবে
+
 ## OSINT বেসিক — নিজের তথ্য নিজে যাচাই করো
 OSINT মানে Open Source Intelligence — পাবলিকভাবে ছড়িয়ে থাকা তথ্য জোগাড় করা। হ্যাকাররা আক্রমণের আগে এভাবেই তথ্য জোগাড় করে, তাই নিজের ডিজিটাল ফুটপ্রিন্ট নিজে যাচাই করা শেখো।
 - নিজের নাম গুগল করো: নিজের নাম, ফোন নম্বর, ইমেইল দিয়ে সার্চ করে দেখো কী কী পাবলিক দেখা যাচ্ছে। অপ্রয়োজনীয় তথ্য থাকলে প্রাইভেসি সেটিংসে গিয়ে লুকাও।

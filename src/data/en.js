@@ -207,6 +207,54 @@ export const CMD_DESC_EN = {
   'theHarvester -h': 'Shows all sources and options',
   'openssl rand -base64 18': 'Generates a strong random password in terminal',
   'pwgen -s 16 1': 'Generates a 16-character strong password (if pwgen installed)',
+  // Nuclei
+  'nuclei -version': 'Shows Nuclei version — check the tool is updated',
+  'nuclei -update-templates': 'Downloads/updates the latest templates',
+  'nuclei -u http://localhost': 'Scans your local test site with all templates',
+  'nuclei -u http://localhost -severity critical,high': 'Runs only critical/high severity templates',
+  'nuclei -u http://localhost -tags cve,misconfig': 'Runs templates with specific tags (CVE, misconfig)',
+  'nuclei -l targets.txt -o result.txt': 'Scans your test sites from a file and saves results',
+  'nuclei -u http://localhost -rl 10': 'Limits to 10 requests/second — gentler on the server',
+  // ffuf
+  'ffuf -u http://localhost/FUZZ -w /usr/share/wordlists/dirb/common.txt': 'Finds hidden directories/pages on your local site',
+  'ffuf -u http://localhost/FUZZ -w wordlist.txt -e .php,.txt,.html': 'Also searches those file extensions',
+  'ffuf -u "http://localhost/page.php?FUZZ=test" -w params.txt': 'Fuzzes URL parameter names',
+  'ffuf -u http://localhost/FUZZ -w wordlist.txt -mc 200,301,403': 'Shows only those status codes',
+  'ffuf -u http://localhost/FUZZ -w wordlist.txt -fc 404': 'Hides 404s so real pages stand out',
+  'ffuf -u http://localhost/FUZZ -w wordlist.txt -t 20 -rate 50': 'Slower scan with thread/rate limits — gentler on the server',
+  'ffuf -u http://localhost/FUZZ -w wordlist.txt -o result.json -of json': 'Saves results as JSON',
+  // Subfinder
+  'subfinder -d example.com': 'Finds subdomains of your domain from public sources',
+  'subfinder -d example.com -silent': 'Prints only the subdomain list',
+  'subfinder -d example.com -o subs.txt': 'Saves results to a file',
+  'subfinder -dL domains.txt': 'Finds subdomains for domains listed in a file',
+  'subfinder -d example.com -all': 'Uses all sources for deeper results (slower)',
+  'subfinder -d example.com -recursive': 'Also searches subdomains of found subdomains',
+  'subfinder -version': 'Shows version — keep the tool updated',
+  // Hashcat
+  'hashcat --version': 'Shows Hashcat version',
+  'echo -n "password123" | md5sum': 'Creates an MD5 hash of your test password',
+  'hashcat -m 0 hash.txt /usr/share/wordlists/rockyou.txt': 'Tests an MD5 hash (-m 0) with a wordlist — your own hash',
+  'hashcat -m 1000 hash.txt rockyou.txt': 'NTLM hash mode (-m 1000)',
+  'hashcat -m 0 hash.txt -a 3 ?l?l?l?l?d?d': 'Mask attack: 4 lowercase letters + 2 digits pattern',
+  'hashcat -m 0 hash.txt --show': 'Shows cracked passwords',
+  'hashcat -b': 'Benchmarks your GPU/CPU — hashes per second',
+  // Dirsearch
+  'dirsearch -u http://localhost': 'Finds hidden paths on your local site (default wordlist)',
+  'dirsearch -u http://localhost -e php,txt,html': 'Searches those file extensions',
+  'dirsearch -u http://localhost -w wordlist.txt': 'Uses your own wordlist',
+  'dirsearch -u http://localhost --exclude-status 404,403': 'Excludes those status codes from results',
+  'dirsearch -u http://localhost -t 20': 'Scans with 20 threads',
+  'dirsearch -u http://localhost -o report.txt': 'Saves the report to a file',
+  'dirsearch --help': 'Shows help for all options',
+  // Amass
+  'amass enum -passive -d example.com': 'Passive subdomain search for your domain (no direct hits)',
+  'amass enum -d example.com': 'Detailed enumeration including active methods (your domain)',
+  'amass enum -passive -d example.com -o subs.txt': 'Saves results to a file',
+  'amass intel -d example.com': 'Finds organisation/ASN intel for the domain',
+  'amass enum -passive -d example.com -timeout 5': 'Stops after 5 minutes — time-boxed scan',
+  'amass db -names -d example.com': 'Shows subdomains from previous scans in its database',
+  'amass -version': 'Shows version',
 }
 
 export const TOOL_DESC_EN = {
@@ -225,6 +273,12 @@ export const TOOL_DESC_EN = {
   Netcat: 'The network “Swiss Army knife” — connect to ports, chat, send files, grab banners. Practice between your own terminals/VMs.',
   Wifite: 'Automates the Aircrack-ng workflow — monitor mode, scanning and handshake capture arranged for you. Use it to audit your own Wi-Fi only, never others’.',
   theHarvester: 'OSINT tool that gathers emails, subdomains and hosts from public sources — check your own domain to see how much of your info is public.',
+  'Nuclei': 'Nuclei is ProjectDiscovery’s template-based vulnerability scanner — thousands of ready templates check for known flaws, misconfigurations and exposed panels. One of the most popular tools in bug bounty and security testing today. Run it only on your own test site (localhost) or systems with written permission.',
+  'ffuf': 'ffuf (Fuzz Faster U Fool) is a very fast Go web fuzzer — it finds hidden directories, files, parameters and subdomains. More flexible than Gobuster because you can put the FUZZ keyword anywhere in the URL. Run it only on your own test site (localhost).',
+  'Subfinder': 'Subfinder is ProjectDiscovery’s passive subdomain discovery tool — it gathers subdomains from public sources like certificate records and search engines without touching the target server directly. Run it on your own domain to see how many of your subdomains are public.',
+  'Hashcat': 'Hashcat is the world’s fastest password recovery tool — using the GPU it can test billions of hashes per second. Practice on hashes you create to see how fast weak passwords fall, and why strong passphrases are essential.',
+  'Dirsearch': 'Dirsearch is a Python web path scanner — it finds hidden directories and files of a website using wordlists. Popular with beginners for its simple interface and built-in wordlists. Run it only on your own test site (localhost).',
+  'Amass': 'Amass is OWASP’s attack surface mapping tool — it maps subdomains, DNS records, ASNs and the whole external footprint of a domain. Used for deeper, more detailed recon than Subfinder. Run it on your own domain to see your own risk.',
 }
 
 export const GUIDE_EN = {
