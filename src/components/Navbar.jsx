@@ -91,8 +91,8 @@ export default function Navbar({ onSection, onNavigate, lang, onSwitchLang }) {
           <a href={lp('/utilities')} onClick={go('/utilities')} className="nav-learn">
             {L('ইউটিলিটি', 'Utilities')}
           </a>
-          <a href={lp('/lab3d')} onClick={go('/lab3d')} className="nav-learn nav-lab">
-            🧪 {L('3D ল্যাব', '3D Lab')}
+          <a href={lp('/lab')} onClick={go('/lab')} className="nav-learn nav-lab">
+            🧪 {L('ল্যাব টেস্টিং', 'Lab Testing')}
           </a>
           <a href="#latest" onClick={section('latest')}>
             {L('লেটেস্ট ভিডিও', 'Latest')}

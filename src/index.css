@@ -2788,3 +2788,89 @@ a:hover{color:var(--accent-deep)}
 .lab3d-log p{margin:6px 0;opacity:.75}
 .lab3d-log p.now{opacity:1;font-weight:800;color:#fff}
 .lab3d-log p.done{opacity:1;color:#4ade80;font-weight:900}
+
+/* ===== Lab Testing hub / 2D simulation / MikroTik (2026-12-24) ===== */
+.lab-page{padding-top:130px}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}
+.lab-card{position:relative;display:block;background:#fff;border:2px solid #111;border-radius:20px;padding:26px 24px;color:#111;text-decoration:none;box-shadow:6px 6px 0 #111;transition:transform .18s,box-shadow .18s}
+.lab-card:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #111}
+.lab-card-icon{font-size:2.4rem;display:block;margin-bottom:10px}
+.lab-card-tag{position:absolute;top:16px;right:16px;background:var(--accent,#c6f135);border:2px solid #111;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:900;letter-spacing:.06em}
+.lab-card h2{margin:0 0 8px;font-size:1.35rem}
+.lab-card p{margin:0 0 14px;color:#444;line-height:1.55}
+.lab-card-go{font-weight:900}
+.sim-box{background:#0b1226;border:2px solid #111;border-radius:22px;padding:18px;box-shadow:8px 8px 0 #111;margin-top:26px;color:#e5eefc}
+.sim-box:fullscreen{overflow:auto;border-radius:0}
+.sim-toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sim-scen-row{display:flex;flex-wrap:wrap;gap:8px}
+.sim-chip{background:#16213f;color:#dbeafe;border:1.5px solid rgba(125,211,252,.45);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.sim-chip.active{background:var(--accent,#c6f135);color:#111;border-color:#111}
+.sim-chip:disabled{opacity:.55}
+.sim-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sim-start{font-size:1.02rem}
+.sim-stage{background:linear-gradient(180deg,#0e1834,#0a1122);border:1px solid rgba(125,211,252,.3);border-radius:16px;overflow-x:auto}
+.sim-svg{width:100%;min-width:760px;height:auto;display:block}
+.sim-zone{fill:rgba(48,164,108,.07);stroke:rgba(74,222,128,.4);stroke-dasharray:7 6}
+.sim-zone-label{fill:#8fb8dd;font-size:14px;font-weight:800}
+.sim-link{stroke:rgba(125,211,252,.55);stroke-width:2.5;stroke-dasharray:6 5}
+.sim-node{cursor:pointer}
+.sim-node rect{fill:#16213f;stroke:var(--nc,#7dd3fc);stroke-width:2.5;transition:filter .15s}
+.sim-node:hover rect{filter:brightness(1.5)}
+.sim-node.sel rect{stroke:#fff;stroke-width:3.5;filter:drop-shadow(0 0 10px var(--nc))}
+.sim-node.target rect{animation:simPulse 1s infinite alternate}
+@keyframes simPulse{from{filter:brightness(1)}to{filter:brightness(1.8) drop-shadow(0 0 12px #e5484d)}}
+.sim-node-icon{font-size:30px}
+.sim-node-label{fill:#e5eefc;font-size:13.5px;font-weight:800}
+.sim-packet{fill:#e5484d;stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 8px #e5484d)}
+.sim-blocked circle{fill:#e5484d;stroke:#fff;stroke-width:2.5}
+.sim-blocked text{fill:#fff;font-size:18px;font-weight:900}
+.sim-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:820px){.sim-bottom{grid-template-columns:1fr}}
+.sim-info,.sim-log{background:#101b38;border:1px solid rgba(125,211,252,.3);border-radius:16px;padding:16px 18px}
+.sim-info h3,.sim-log h3{margin:0 0 8px;color:#fff}
+.sim-info p{margin:0 0 8px;line-height:1.6;color:#c9d9f2}
+.sim-info-conn{color:#8fb8dd!important;font-weight:700}
+.sim-log ol{margin:0;padding-left:22px;line-height:1.75;color:#c9d9f2}
+.sim-log li.done{color:#4ade80;font-weight:800}
+.sim-log-empty{color:#8fb8dd;line-height:1.6;margin:0}
+.sim-note{text-align:center;color:#555;margin-top:16px;font-weight:600}
+.mt-login{max-width:430px;margin:30px auto 0;background:#fff;border:2px solid #111;border-radius:20px;box-shadow:7px 7px 0 #111;padding:28px;display:grid;gap:14px}
+.mt-login-head{font-weight:900;font-size:1.1rem;text-align:center}
+.mt-login label{display:grid;gap:6px;font-weight:700}
+.mt-login input,.mt-add input,.mt-ping-row input,.mt-field input{border:2px solid #111;border-radius:12px;padding:11px 13px;font-size:1rem;width:100%;box-sizing:border-box;background:#fff;color:#111}
+.mt-err{color:#c81e1e;font-weight:700;margin:0}
+.mt-login-note{text-align:center;color:#666;margin:0;font-weight:600}
+.mt-win{display:grid;grid-template-columns:230px 1fr;gap:0;margin-top:26px;border:2px solid #111;border-radius:20px;overflow:hidden;box-shadow:8px 8px 0 #111;background:#fff}
+@media(max-width:760px){.mt-win{grid-template-columns:1fr}}
+.mt-menu{background:#13203c;display:flex;flex-direction:column;padding:12px;gap:4px}
+@media(max-width:760px){.mt-menu{flex-direction:row;flex-wrap:wrap}}
+.mt-menu button{background:transparent;border:0;color:#c9d9f2;text-align:left;padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.95rem}
+.mt-menu button:hover{background:#1d2f55;color:#fff}
+.mt-menu button.active{background:var(--accent,#c6f135);color:#111}
+.mt-menu .mt-logout{margin-top:auto;color:#fda4af}
+.mt-main{padding:20px;min-width:0}
+.mt-panel h3{margin:0 0 14px}
+.mt-table-wrap{overflow-x:auto}
+.mt-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.mt-table th{background:#13203c;color:#fff;text-align:left;padding:10px 12px}
+.mt-table td{padding:10px 12px;border-bottom:1px solid #e5e7eb}
+.mt-table tr.off td{opacity:.45;text-decoration:line-through}
+.mt-row-actions{white-space:nowrap}
+.mt-row-actions button{border:1.5px solid #111;background:#fff;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;margin-right:6px}
+.mt-row-actions button.danger{background:#fee2e2}
+.mt-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mt-add input{flex:1 1 140px;width:auto}
+.mt-field{display:grid;gap:6px;font-weight:700;max-width:380px}
+.mt-note{color:#555;line-height:1.6}
+.mt-ping-row{display:flex;gap:8px;max-width:480px}
+.mt-term{background:#0b1226;color:#4ade80;border-radius:14px;padding:16px;font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap;line-height:1.6;min-height:150px}
+.mt-lessons{margin-top:34px;background:#fff;border:2px solid #111;border-radius:20px;box-shadow:7px 7px 0 #111;padding:24px}
+.mt-lessons h2{margin:0 0 10px}
+.mt-progress{background:var(--accent,#c6f135);border:2px solid #111;border-radius:999px;padding:2px 12px;font-size:.9rem}
+.mt-lesson-bar{height:14px;border:2px solid #111;border-radius:999px;overflow:hidden;margin-bottom:16px;background:#f3f4f6}
+.mt-lesson-bar span{display:block;height:100%;background:var(--accent,#c6f135);transition:width .4s}
+.mt-lesson{display:flex;gap:12px;align-items:flex-start;padding:13px 10px;border-bottom:1px solid #e5e7eb;cursor:pointer}
+.mt-lesson input{width:22px;height:22px;margin-top:2px;flex:none}
+.mt-lesson strong{display:block;margin-bottom:3px}
+.mt-lesson small{color:#555;line-height:1.55;display:block}
+.mt-lesson.done strong{text-decoration:line-through;opacity:.6}
