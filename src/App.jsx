@@ -612,7 +612,7 @@ export default function App() {
   const [route, setRoute] = useState(getRoute)
   useCardTilt()
   useMagneticSpotlight()
-  useScrollParallax(route)
+  useScrollParallax(`${route}-${lang}`)
   useClickSound()
 
   // Loading screen: fade the inline splash out once the app is up.
@@ -682,8 +682,15 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Scroll-reveal: MUST re-run on language switch too — the page-transition
+  // key includes lang, so switching remounts every .reveal element fresh
+  // (opacity:0) while route stays the same. Without lang here the new
+  // elements were never observed and stayed invisible (2026-12-24 bug).
+  // A MutationObserver also catches .reveal nodes added later in the same
+  // page (search filters, quiz/CTF re-renders).
   useEffect(() => {
     let io
+    let mo
     const t = window.setTimeout(() => {
       io = new IntersectionObserver(
         (entries) => {
@@ -696,13 +703,23 @@ export default function App() {
         },
         { threshold: 0.12 },
       )
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+      let queued = false
+      const observeAll = () => {
+        queued = false
+        document.querySelectorAll('.reveal:not(.visible)').forEach((el) => io.observe(el))
+      }
+      observeAll()
+      mo = new MutationObserver(() => {
+        if (!queued) { queued = true; window.requestAnimationFrame(observeAll) }
+      })
+      mo.observe(document.body, { childList: true, subtree: true })
     }, 60)
     return () => {
       window.clearTimeout(t)
+      if (mo) mo.disconnect()
       if (io) io.disconnect()
     }
-  }, [route])
+  }, [route, lang])
 
   // Click water-ripple effect (2026-12-24): rings spread from the click
   // point, pointer-events none, removed after the animation.
