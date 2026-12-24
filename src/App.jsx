@@ -27,6 +27,7 @@ import { BackToTop, GlobalSearch, MusicPlayer, ScrollProgress, useCardTilt } fro
 import Cursor from './components/Cursor.jsx'
 import Ctf from './components/Ctf.jsx'
 import Typing from './components/Typing.jsx'
+import { AboutPage, ContactPage, PrivacyPage, TermsPage } from './components/Legal.jsx'
 import { InstallPrompt, SoundToggle, useClickSound, useMagneticSpotlight, useScrollParallax } from './components/Fx.jsx'
 
 const SITE = 'https://www.darkworld.cv'
@@ -90,6 +91,26 @@ const ROUTE_SEO = {
       'একদম শুরু থেকে সাইবার সিকিউরিটি শেখো — Kali Linux বেসিক কমান্ড, Nmap, Metasploit, SQLMap সহ গুরুত্বপূর্ণ টুলের ব্যবহার, বাংলায়, কপি করার মতো কমান্ডসহ।',
     canonical: `${SITE}/learn`,
   },
+  privacy: {
+    title: 'গোপনীয়তা নীতি — Privacy Policy | DARK WORLD',
+    description: 'DARK WORLD (darkworld.cv)-এর গোপনীয়তা নীতি — কুকিজ, Google AdSense বিজ্ঞাপন, localStorage ও তোমার তথ্য কীভাবে ব্যবহার হয়।',
+    canonical: `${SITE}/privacy`,
+  },
+  about: {
+    title: 'DARK WORLD সম্পর্কে — About | Rahad Hasan',
+    description: 'DARK WORLD | CYBER SECURITY সম্পর্কে — বাংলাদেশ থেকে বাংলায় সাইবার সিকিউরিটি শেখার চ্যানেল ও ওয়েবসাইট, মোহাম্মদ রাহাদ হাসান। LEARN | EXPLORE | SECURE।',
+    canonical: `${SITE}/about`,
+  },
+  contact: {
+    title: 'যোগাযোগ — Contact | DARK WORLD',
+    description: 'DARK WORLD-এর সঙ্গে যোগাযোগ করো — ইমেইল, YouTube, Messenger গ্রুপ, Facebook ও GitHub।',
+    canonical: `${SITE}/contact`,
+  },
+  terms: {
+    title: 'ব্যবহারের শর্তাবলি — Terms of Use | DARK WORLD',
+    description: 'darkworld.cv ব্যবহারের শর্তাবলি — শিক্ষামূলক ব্যবহার, অনুমোদিত টেস্টিং, ডাউনলোড ও বিজ্ঞাপন সংক্রান্ত নিয়ম।',
+    canonical: `${SITE}/terms`,
+  },
 }
 
 function getRoute() {
@@ -107,6 +128,10 @@ function getRoute() {
   if (path === '/glossary') return 'glossary'
   if (path.startsWith('/glossary/')) return 'glossary-term'
   if (path.startsWith('/video/')) return 'video'
+  if (path === '/privacy') return 'privacy'
+  if (path === '/about') return 'about'
+  if (path === '/contact') return 'contact'
+  if (path === '/terms') return 'terms'
   if (path === '/') return 'home'
   // Fun trap (2026-12-24): admin/config probing gets a playful
   // AI-agent warning instead of the friendly 404.
@@ -157,6 +182,10 @@ const ROUTE_SEO_EN = {
   ctf: { title: 'Play CTF — Capture the Flag & Cyber Quiz | DARK WORLD', description: 'Beginner CTF challenges — Base64, Caesar, Hex, ROT13, Binary, Morse. Capture flags, earn points, download your score image. Plus a 15-question cyber quiz.', path: '/en/ctf' },
   typing: { title: 'Typing Speed Test — Bangla & English WPM | DARK WORLD', description: 'Terminal-style typing speed test — type Bangla and English for 60 seconds, see your WPM and accuracy, download your score image.', path: '/en/typing' },
   learn: { title: 'Cyber Security Learning — Kali Linux Commands & Tool Guides | DARK WORLD', description: 'Learn cybersecurity from zero — Kali Linux basic commands and guides to Nmap, Metasploit, SQLMap and more, with copyable commands.', path: '/en/learn' },
+  privacy: { title: 'Privacy Policy | DARK WORLD Cyber Security', description: 'Privacy policy of DARK WORLD (darkworld.cv) — cookies, Google AdSense advertising, localStorage and how your information is handled.', path: '/en/privacy' },
+  about: { title: 'About DARK WORLD | Rahad Hasan', description: 'About DARK WORLD | CYBER SECURITY — an educational cybersecurity channel and website from Bangladesh by Mohammad Rahad Hasan. LEARN | EXPLORE | SECURE.', path: '/en/about' },
+  contact: { title: 'Contact Us | DARK WORLD Cyber Security', description: 'Contact DARK WORLD — email, YouTube, Messenger group, Facebook and GitHub.', path: '/en/contact' },
+  terms: { title: 'Terms of Use | DARK WORLD Cyber Security', description: 'Terms of use for darkworld.cv — educational use, authorised testing, downloads and advertising.', path: '/en/terms' },
 }
 
 const FAQ = {
@@ -885,6 +914,14 @@ export default function App() {
           <GlossaryTerm slug={glossarySlug()} onNavigate={navigate} />
         ) : route === 'video' && VIDEOS.some((v) => v.id === videoId()) ? (
           <VideoPage id={videoId()} onNavigate={navigate} />
+        ) : route === 'privacy' ? (
+          <PrivacyPage />
+        ) : route === 'about' ? (
+          <AboutPage />
+        ) : route === 'contact' ? (
+          <ContactPage />
+        ) : route === 'terms' ? (
+          <TermsPage />
         ) : (
           <>
             <Hero onNavigate={navigate} />
