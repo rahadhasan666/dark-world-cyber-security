@@ -123,6 +123,9 @@ const nodeById = (id) => NODES.find((n) => n.id === id)
 export default function Lab3d() {
   const { L, lang } = useLang()
   const canvasRef = useRef(null)
+  const stageRef = useRef(null)
+  const [isFs, setIsFs] = useState(false)
+  const [expanded, setExpanded] = useState(false)
   const [selected, setSelected] = useState(null)
   const [scenarioId, setScenarioId] = useState(null)
   const [step, setStep] = useState(0)
@@ -138,7 +141,19 @@ export default function Lab3d() {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setAutoRotate(false)
+    const onFs = () => setIsFs(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', onFs)
+    return () => document.removeEventListener('fullscreenchange', onFs)
   }, [])
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) { await document.exitFullscreen(); return }
+      if (expanded) { setExpanded(false); return }
+      const el = stageRef.current
+      if (el?.requestFullscreen) await el.requestFullscreen()
+      else setExpanded(true)
+    } catch { setExpanded((v) => !v) }
+  }
 
   function pickNode(id) {
     setSelected(id)
@@ -166,12 +181,13 @@ export default function Lab3d() {
     const resize = () => {
       const r = canvas.parentElement.getBoundingClientRect()
       dpr = Math.min(2, window.devicePixelRatio || 1)
-      W = Math.max(300, r.width); H = Math.max(340, Math.min(620, W * 0.62))
+      W = Math.max(300, r.width); H = (document.fullscreenElement || r.height > 700) ? Math.max(340, r.height) : Math.max(340, Math.min(620, W * 0.62))
       canvas.width = W * dpr; canvas.height = H * dpr
       canvas.style.height = `${H}px`
     }
     resize()
     window.addEventListener('resize', resize)
+    document.addEventListener('fullscreenchange', resize)
 
     const project = (p, cam) => {
       const [fx, , fz] = cam.focus
@@ -216,6 +232,23 @@ export default function Lab3d() {
       }
 
       const P = (p) => project(p, cam)
+      // ---- premium room: back wall with panels/windows, reflective floor ----
+      const wallPts = [[-6.4,0,-3.7],[6.4,0,-3.7],[6.4,3.4,-3.7],[-6.4,3.4,-3.7]].map(P)
+      ctx.beginPath(); wallPts.forEach((q,i)=> i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)); ctx.closePath()
+      const wallG = ctx.createLinearGradient(0,wallPts[3].y,0,wallPts[0].y)
+      wallG.addColorStop(0,'#16233f'); wallG.addColorStop(.55,'#0e1830'); wallG.addColorStop(1,'#0a1122')
+      ctx.fillStyle = wallG; ctx.fill()
+      for (let i=0;i<7;i+=1){ const x=-6.4+i*2.13; const a=P([x,0,-3.69]), b=P([x,3.4,-3.69]);
+        ctx.strokeStyle='rgba(125,211,252,.13)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke() }
+      for (let i=0;i<5;i+=1){ const x=-5.4+i*2.7; const a=P([x,2.15,-3.68]), b=P([x+1.7,2.15,-3.68]), c=P([x+1.7,3.05,-3.68]), d=P([x,3.05,-3.68]);
+        ctx.beginPath(); [a,b,c,d].forEach((q,j)=> j?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)); ctx.closePath()
+        const wg2=ctx.createLinearGradient(0,d.y,0,a.y); wg2.addColorStop(0,'rgba(56,189,248,.34)'); wg2.addColorStop(1,'rgba(56,189,248,.05)')
+        ctx.fillStyle=wg2; ctx.fill(); ctx.strokeStyle='rgba(125,211,252,.4)'; ctx.stroke() }
+      const floorPts = [[-6.4,0,-3.7],[6.4,0,-3.7],[6.4,0,3.8],[-6.4,0,3.8]].map(P)
+      ctx.beginPath(); floorPts.forEach((q,i)=> i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)); ctx.closePath()
+      const floorG = ctx.createLinearGradient(0,floorPts[0].y,0,floorPts[2].y)
+      floorG.addColorStop(0,'#0d1830'); floorG.addColorStop(.5,'#12203f'); floorG.addColorStop(1,'#060b18')
+      ctx.fillStyle=floorG; ctx.fill()
       // floor grid
       ctx.lineWidth = 1
       for (let gx = -6; gx <= 6; gx += 1) {
@@ -265,14 +298,15 @@ export default function Lab3d() {
         ctx.strokeStyle = active ? THEME.b : 'rgba(125,211,252,.38)'
         ctx.lineWidth = active ? 2.6 : 1.4
         ctx.shadowColor = active ? THEME.b : 'transparent'; ctx.shadowBlur = active ? 10 : 0
-        ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke()
+        const mx=(pa.x+pb.x)/2, my=Math.max(pa.y,pb.y)+Math.abs(pb.x-pa.x)*0.10+14
+        ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.quadraticCurveTo(mx,my,pb.x,pb.y); ctx.stroke()
         ctx.shadowBlur = 0
         if (!reduced) {
           for (let k = 0; k < 2; k += 1) {
             const f = ((t * 0.22 + k * 0.5 + (aId.length + bId.length) * 0.07) % 1)
             ctx.fillStyle = active ? '#fff' : 'rgba(165,243,252,.9)'
             ctx.beginPath()
-            ctx.arc(pa.x + (pb.x - pa.x) * f, pa.y + (pb.y - pa.y) * f, active ? 3.4 : 2.2, 0, Math.PI * 2)
+            ctx.arc((1-f)*(1-f)*pa.x+2*(1-f)*f*((pa.x+pb.x)/2)+f*f*pb.x, (1-f)*(1-f)*pa.y+2*(1-f)*f*(Math.max(pa.y,pb.y)+Math.abs(pb.x-pa.x)*0.10+14)+f*f*pb.y, active ? 3.4 : 2.2, 0, Math.PI * 2)
             ctx.fill()
           }
         }
@@ -314,42 +348,129 @@ export default function Lab3d() {
         }
       }
 
-      // nodes (depth sorted, far first)
+      // ---- premium detailed objects (web-drawn 3D, depth sorted) ----
+      const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+      const poly=(pts,fill,stroke)=>{ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.2;ctx.stroke()}}
+      const isoBox=(x,y,w,h,d,front,top,side)=>{
+        poly([[x,y-h],[x+d,y-h-d*.55],[x+w+d,y-h-d*.55],[x+w,y-h]],top,'rgba(255,255,255,.18)')
+        poly([[x+w,y-h],[x+w+d,y-h-d*.55],[x+w+d,y-d*.55],[x+w,y]],side,'rgba(0,0,0,.35)')
+        const g=ctx.createLinearGradient(x,y-h,x,y);g.addColorStop(0,front);g.addColorStop(1,'#0a0f1e')
+        ctx.fillStyle=g;ctx.fillRect(x,y-h,w,h);ctx.strokeStyle='rgba(255,255,255,.22)';ctx.strokeRect(x,y-h,w,h)
+      }
+      const led=(x,y,c,on,r=1.8)=>{ctx.save();ctx.shadowColor=c;ctx.shadowBlur=on?7:0;ctx.fillStyle=on?c:'rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore()}
+      const screen=(x,y,w,h,c,seed)=>{
+        ctx.save();ctx.shadowColor=c;ctx.shadowBlur=14;rr(x,y,w,h,3);ctx.fillStyle='#06121f';ctx.fill();ctx.restore()
+        ctx.strokeStyle=c;ctx.lineWidth=1.4;rr(x,y,w,h,3);ctx.stroke()
+        for(let i=0;i<5;i+=1){const lw=w*(.35+((seed+i*37)%50)/90);ctx.fillStyle=i%2?c:'rgba(255,255,255,.75)';ctx.globalAlpha=.85;ctx.fillRect(x+4,y+5+i*(h-8)/5,lw,2)}
+        ctx.globalAlpha=1
+      }
+      const personDesk=(n,hood,shirt,monitors)=>{
+        // chair
+        ctx.fillStyle='#111827';rr(-13,-52,26,34,8);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.stroke()
+        ctx.fillStyle='#1f2937';ctx.fillRect(-2,-20,4,14);poly([[-14,-4],[14,-4],[8,-1],[-8,-1]],'#111827')
+        // person: hood/head, torso, arms to keyboard
+        ctx.save();ctx.shadowColor=n.color;ctx.shadowBlur=10
+        ctx.fillStyle=hood;ctx.beginPath();ctx.arc(0,-62,13,Math.PI*.95,Math.PI*2.05);ctx.lineTo(10,-46);ctx.lineTo(-10,-46);ctx.closePath();ctx.fill();ctx.restore()
+        ctx.fillStyle='#f2c49b';ctx.beginPath();ctx.arc(0,-58,8.5,0,Math.PI*2);ctx.fill()
+        ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(-8.5,-62,17,4) // visor/shadow
+        const tg=ctx.createLinearGradient(0,-48,0,-16);tg.addColorStop(0,shirt);tg.addColorStop(1,'#0b1120')
+        ctx.fillStyle=tg;rr(-14,-48,28,32,9);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.2)';ctx.stroke()
+        ctx.strokeStyle=shirt;ctx.lineWidth=6;ctx.lineCap='round'
+        ctx.beginPath();ctx.moveTo(-12,-38);ctx.quadraticCurveTo(-24,-28,-16,-20);ctx.stroke()
+        ctx.beginPath();ctx.moveTo(12,-38);ctx.quadraticCurveTo(24,-28,16,-20);ctx.stroke()
+        ctx.fillStyle='#f2c49b';ctx.beginPath();ctx.arc(-16,-20,3.4,0,Math.PI*2);ctx.arc(16,-20,3.4,0,Math.PI*2);ctx.fill()
+        // desk (in front, lower)
+        poly([[-42,-14],[42,-14],[52,-4],[-52,-4]],'#2b3a55','rgba(255,255,255,.25)')
+        ctx.fillStyle='#16233c';ctx.fillRect(-52,-4,104,7);ctx.fillRect(-48,3,6,12);ctx.fillRect(42,3,6,12)
+        // monitors on desk
+        const mw=monitors===3?30:36
+        for(let i=0;i<monitors;i+=1){const mx=(i-(monitors-1)/2)*(mw+5)-mw/2
+          ctx.fillStyle='#0f172a';ctx.fillRect(mx+mw/2-2,-20,4,7)
+          screen(mx,-52,mw,30,n.color,i*13+n.id.length)}
+        // keyboard + mug + tower
+        ctx.fillStyle='#0f172a';rr(-20,-12,40,6,2);ctx.fill()
+        ctx.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<8;i+=1)ctx.fillRect(-17+i*4.6,-10.5,3,2)
+        ctx.fillStyle='#f8fafc';rr(30,-13,7,8,2);ctx.fill();ctx.strokeStyle='#f8fafc';ctx.beginPath();ctx.arc(38,-9,3,-1.2,1.2);ctx.stroke()
+        isoBox(46,14,13,30,6,'#1e293b','#334155','#0f172a');led(52,-10,n.color,Math.sin(t*4)>0,2);led(52,-4,'#4ade80',Math.sin(t*4+2)>0,1.6)
+      }
+      const serverRack=(n,big)=>{
+        const w=big?44:38,h=big?92:80
+        isoBox(-w/2,8,w,h,13,'#1c2a44','#3b5175','#0d1626')
+        for(let i=0;i<6;i+=1){const y=-h+10+i*(h-16)/6
+          ctx.fillStyle=i%2?'rgba(255,255,255,.07)':'rgba(0,0,0,.28)';ctx.fillRect(-w/2+4,y,w-8,(h-16)/6-3)
+          for(let v=0;v<4;v+=1){ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(-w/2+7+v*5,y+3,3,(h-16)/6-9)}
+          led(w/2-8,y+6,n.color,Math.sin(t*3+i*1.7)>-0.2,2)
+          led(w/2-14,y+6,'#4ade80',Math.sin(t*5+i*2.3)>0,1.6)}
+        screen(-13,-h-16,26,15,n.color,n.id.length*7)
+        ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(w/2+8,-h+14);ctx.quadraticCurveTo(w/2+22,-30,w/2+12,8);ctx.stroke()
+        ctx.strokeStyle=n.color;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(w/2+8,-h+14);ctx.quadraticCurveTo(w/2+22,-30,w/2+12,8);ctx.stroke()
+      }
+      const drawObject=(n)=>{
+        if(n.id==='kali') personDesk(n,'#111827','#1f1030',3)
+        else if(n.id==='admin') personDesk(n,'#0ea5e9','#155e8a',2)
+        else if(n.id==='user') personDesk(n,'#16a34a','#14532d',1)
+        else if(n.id==='web'||n.id==='db') serverRack(n,n.id==='db')
+        else if(n.id==='mail'){serverRack(n,false);ctx.font='20px system-ui';ctx.fillText('✉️',0,-96)}
+        else if(n.id==='router'){
+          for(let i=-1;i<=1;i+=1){ctx.strokeStyle='#e2e8f0';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(i*18,-18);ctx.lineTo(i*26,-66);ctx.stroke();led(i*26,-68,'#fbbf24',Math.sin(t*4+i)>0,3)}
+          for(let i=0;i<3;i+=1){ctx.strokeStyle=`rgba(251,191,36,${.65-i*.18})`;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(0,-58,12+i*10+((t*14)%6),-2.25,-0.9);ctx.stroke()}
+          isoBox(-36,10,72,24,16,'#24344f','#475e82','#101c30')
+          for(let i=0;i<5;i+=1)led(-24+i*12,-4,i%2?'#4ade80':'#fbbf24',Math.sin(t*5+i*1.9)>-0.3,2.4)
+          ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='800 8px system-ui';ctx.fillText('Wi-Fi 6 • ROUTER',0,4)
+        }
+        else if(n.id==='cloud'){
+          const bob=reduced?0:Math.sin(t*1.4)*3
+          ctx.save();ctx.translate(0,-46+bob);ctx.shadowColor='#7dd3fc';ctx.shadowBlur=24
+          const cg=ctx.createLinearGradient(0,-34,0,22);cg.addColorStop(0,'#e0f2fe');cg.addColorStop(1,'#38bdf8')
+          ctx.fillStyle=cg;ctx.beginPath()
+          ctx.arc(-24,8,20,0,Math.PI*2);ctx.arc(0,-8,28,0,Math.PI*2);ctx.arc(26,8,21,0,Math.PI*2);ctx.arc(0,14,26,0,Math.PI*2);ctx.fill();ctx.restore()
+          ctx.font='24px system-ui';ctx.fillText('🌐',0,-38+bob)
+          for(let i=0;i<6;i+=1)led(-28+i*11,-8+((t*22+i*9)%22),'#bae6fd',true,1.8)
+        }
+        else if(n.id==='firewall'){
+          // brick shield wall + big shield
+          for(let rI=0;rI<5;rI+=1)for(let cI=0;cI<4;cI+=1){ctx.fillStyle=(rI+cI)%2?'rgba(251,146,60,.20)':'rgba(251,146,60,.10)';ctx.fillRect(-38+cI*19+(rI%2)*8,-78+rI*16,17,14)}
+          ctx.save();ctx.shadowColor='#fb923c';ctx.shadowBlur=24
+          poly([[0,-88],[30,-76],[30,-38],[0,-8],[-30,-38],[-30,-76]],'rgba(124,45,18,.92)','#fdba74');ctx.restore()
+          poly([[0,-80],[23,-71],[23,-40],[0,-16],[-23,-40],[-23,-71]],'rgba(251,146,60,.28)','#ffedd5')
+          ctx.strokeStyle='#fff7ed';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round'
+          ctx.beginPath();ctx.moveTo(-11,-50);ctx.lineTo(-3,-41);ctx.lineTo(13,-62);ctx.stroke()
+        }
+      }
       const projected = NODES.map((n) => ({ n, p: P([n.pos[0], 0, n.pos[2]]) }))
         .sort((a, b) => b.p.z - a.p.z)
       hitRef.current = []
       for (const { n, p } of projected) {
         const isSel = st.selected === n.id
         const isHl = hl.includes(n.id)
-        const wBox = Math.max(52, p.s * 1.55); const hBox = wBox * 0.82
-        const top = P([n.pos[0], 1.05, n.pos[2]])
-        // pedestal beam
-        ctx.strokeStyle = isSel || isHl ? n.color : 'rgba(255,255,255,.25)'
-        ctx.lineWidth = isSel ? 2.4 : 1.2
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(top.x, top.y + hBox / 2); ctx.stroke()
-        // floor ring
-        ctx.strokeStyle = n.color; ctx.globalAlpha = isSel || isHl ? 0.95 : 0.45
-        ctx.beginPath(); ctx.ellipse(p.x, p.y, wBox * 0.42, wBox * 0.14, 0, 0, Math.PI * 2); ctx.stroke()
-        ctx.globalAlpha = 1
-        // box
-        const bx = top.x - wBox / 2; const by = top.y - hBox / 2
-        ctx.shadowColor = n.color; ctx.shadowBlur = isSel || isHl ? 22 : 8
-        ctx.fillStyle = 'rgba(10,16,34,.92)'
-        ctx.strokeStyle = n.color; ctx.lineWidth = isSel ? 3 : 1.8
-        ctx.beginPath(); ctx.roundRect(bx, by, wBox, hBox, 10); ctx.fill(); ctx.stroke()
-        ctx.shadowBlur = 0
-        ctx.font = `${wBox * 0.34}px system-ui, sans-serif`
-        ctx.fillText(n.icon, top.x, top.y - hBox * 0.02)
-        ctx.font = `800 ${Math.max(9, Math.min(13, wBox * 0.15))}px system-ui, sans-serif`
-        ctx.fillStyle = '#fff'
+        const k = Math.max(.62, Math.min(1.35, p.s / 62))
+        // reflection + shadow on floor
+        const refl=ctx.createRadialGradient(p.x,p.y,2,p.x,p.y,58*k)
+        refl.addColorStop(0,n.color+'55');refl.addColorStop(1,'rgba(0,0,0,0)')
+        ctx.fillStyle=refl;ctx.beginPath();ctx.ellipse(p.x,p.y+4,58*k,15*k,0,0,Math.PI*2);ctx.fill()
+        ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(p.x,p.y+3,42*k,10*k,0,0,Math.PI*2);ctx.fill()
+        ctx.strokeStyle=n.color;ctx.globalAlpha=isSel||isHl?.95:.4;ctx.lineWidth=isSel?2.6:1.4
+        ctx.beginPath();ctx.ellipse(p.x,p.y+3,50*k,13*k,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1
+        ctx.save();ctx.translate(p.x,p.y);ctx.scale(k,k);ctx.textAlign='center'
+        if(isSel||isHl){ctx.save();ctx.shadowColor=n.color;ctx.shadowBlur=26;ctx.strokeStyle=n.color;ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(0,-42,58,52,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
+        drawObject(n)
+        ctx.restore()
+        // label pill
         const label = st.lang === 'en' ? n.name[1] : n.name[0]
-        ctx.fillText(label.length > 20 ? `${label.slice(0, 19)}…` : label, top.x, top.y + hBox * 0.34)
-        hitRef.current.push({ id: n.id, x: top.x, y: top.y, r: Math.max(wBox, hBox) * 0.62 })
+        ctx.font = `800 ${Math.max(10, Math.min(13, W / 88))}px system-ui, sans-serif`
+        const tw = ctx.measureText(label).width + 20
+        const ly = p.y + 20*k
+        ctx.fillStyle = isSel||isHl ? n.color : 'rgba(5,10,24,.88)'
+        rr(p.x-tw/2, ly-11, tw, 21, 10); ctx.fill()
+        ctx.strokeStyle=n.color;ctx.lineWidth=1.2;rr(p.x-tw/2, ly-11, tw, 21, 10);ctx.stroke()
+        ctx.fillStyle = isSel||isHl ? '#0b1120' : '#fff'
+        ctx.textAlign='center';ctx.fillText(label, p.x, ly+4)
+        hitRef.current.push({ id: n.id, x: p.x, y: p.y-42*k, r: 62*k })
       }
       raf = requestAnimationFrame(draw)
     }
     raf = requestAnimationFrame(draw)
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize) }
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); document.removeEventListener('fullscreenchange', resize) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -407,7 +528,7 @@ export default function Lab3d() {
           'Drag to rotate the room, scroll/pinch to zoom, and click any server or device to learn its role, connections and defence. Run the scenarios below to see how the firewall stops Nmap, SQLMap and Metasploit-style attacks — all a safe simulation for learning in your own lab.')}</p>
       </div>
 
-      <div className="lab3d-stage reveal visible">
+      <div ref={stageRef} className={`lab3d-stage reveal visible${expanded ? ' expanded' : ''}`}>
         <canvas ref={canvasRef} className="lab3d-canvas"
           onPointerDown={onPointerDown} onPointerMove={onPointerMove}
           onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onWheel={onWheel}
@@ -419,6 +540,9 @@ export default function Lab3d() {
             {autoRotate ? '⏸' : '▶'} {L('ঘূর্ণন', 'Rotate')}
           </button>
           <button type="button" onClick={resetView}>⟲ {L('রিসেট ভিউ', 'Reset view')}</button>
+          <button type="button" className={isFs || expanded ? 'on' : ''} onClick={toggleFullscreen}>
+            {isFs || expanded ? `⛶ ${L('ফুলস্ক্রিন বন্ধ', 'Exit fullscreen')}` : `⛶ ${L('ফুলস্ক্রিন', 'Fullscreen')}`}
+          </button>
         </div>
         <p className="lab3d-hint">{L('🖱️ ড্র্যাগ = ঘোরাও • স্ক্রল/পিঞ্চ = জুম • নোডে ক্লিক = বিস্তারিত', '🖱️ Drag = rotate • Scroll/pinch = zoom • Click a node = details')}</p>
       </div>

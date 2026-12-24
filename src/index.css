@@ -2776,3 +2776,7 @@ a:hover{color:var(--accent-deep)}
 @media (max-width:1450px) and (min-width:1025px){
   .nav-links a[href="#achievements"],.nav-links a[href="#about"]{display:none}
 }
+.lab3d-stage:fullscreen{max-width:none;width:100%;height:100%;border:none;border-radius:0}
+.lab3d-stage:fullscreen .lab3d-canvas{height:100%!important}
+.lab3d-stage.expanded{position:fixed;inset:0;z-index:9999;max-width:none;margin:0;border-radius:0}
+.lab3d-stage.expanded .lab3d-canvas{height:100vh!important}
