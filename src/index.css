@@ -2683,11 +2683,17 @@ a:hover{color:var(--accent-deep)}
 .legal-contact-grid{margin-top:36px;text-align:left}
 .legal-contact-grid .card-note a{font-weight:800;color:var(--ink);word-break:break-all}
 
-/* ---------- Google AdSense display unit (2026-12-24) ---------- */
-.adsense-wrap{max-width:970px;margin:28px auto;padding:0 16px;text-align:center}
+/* ---------- Google AdSense units (2026-12-24) ---------- */
+/* Empty slots collapse completely: no label, margin or reserved height
+   until AdSense actually fills the <ins> (see Ads.jsx state machine).
+   "pending" keeps full width so AdSense can measure/fill, but takes no
+   vertical space; "hidden" removes the wrapper entirely. */
+.adsense-wrap{max-width:970px;margin:0 auto;padding:0 16px;text-align:center}
+.adsense-filled{margin:28px auto}
+.adsense-hidden{display:none!important}
+.adsense-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}
 .adsense-label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   opacity:.55;margin-bottom:6px;font-weight:700}
-.adsense-wrap ins.adsbygoogle{display:block;min-height:90px}
-/* Multiplex (autorelaxed) grid needs more room than a display banner */
+.adsense-wrap ins.adsbygoogle{display:block;min-height:0}
+/* Multiplex (autorelaxed) grid is wider than a display banner */
 .adsense-multiplex{max-width:1100px}
-.adsense-multiplex ins.adsbygoogle{min-height:280px}
