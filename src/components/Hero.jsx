@@ -3,6 +3,7 @@ import { GithubIcon, YoutubeIcon } from './icons.jsx'
 import { CHANNEL, LATEST_VIDEOS, watchUrl } from '../data/videos.js'
 import { useLang } from '../i18n.jsx'
 import { THEME } from '../theme.js'
+import CyberGlobe from './CyberGlobe.jsx'
 
 const PHRASES = [
   'LEARN  |  EXPLORE  |  SECURE',
@@ -209,6 +210,7 @@ export default function Hero({ onNavigate }) {
         </div>
 
         <div className="hero-photo-wrap hero-anim ha-4">
+          <CyberGlobe />
           <div className="hero-photo-glow" aria-hidden="true" />
           <img
             className="hero-photo"

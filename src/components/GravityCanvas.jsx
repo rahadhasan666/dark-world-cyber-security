@@ -4,8 +4,6 @@ import { useEffect, useRef } from 'react'
 // Particles drift, fall gently under gravity, bounce off the floor,
 // link with faint lines when close, and scatter away from the mouse.
 const COLORS = ['198,241,53', '11,11,11', '150,150,150', '156,203,29']
-// Hologram Mode: particles become cyan hologram dust.
-const HOLO_COLORS = ['34,211,238', '165,243,252', '45,212,191', '103,232,249']
 const LINK_DIST = 130
 const GRAVITY = 0.012
 
@@ -43,7 +41,6 @@ export default function GravityCanvas() {
     }
 
     function tick() {
-      const holo = document.documentElement.classList.contains('hologram')
       ctx.clearRect(0, 0, W, H)
       for (const p of particles) {
         p.drift += 0.004
@@ -72,7 +69,7 @@ export default function GravityCanvas() {
         if (p.x > W + 10) p.x = -10
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${(holo ? HOLO_COLORS : COLORS)[p.ci]},${holo ? Math.min(1, p.a + 0.25) : p.a})`
+        ctx.fillStyle = `rgba(${COLORS[p.ci]},${p.a})`
         ctx.fill()
       }
       for (let i = 0; i < particles.length; i++) {
@@ -86,7 +83,7 @@ export default function GravityCanvas() {
             ctx.beginPath()
             ctx.moveTo(p.x, p.y)
             ctx.lineTo(q.x, q.y)
-            ctx.strokeStyle = `rgba(${holo ? '34,211,238' : '156,203,29'},${(holo ? 0.22 : 0.1) * (1 - d2 / (LINK_DIST * LINK_DIST))})`
+            ctx.strokeStyle = `rgba(156,203,29,${0.1 * (1 - d2 / (LINK_DIST * LINK_DIST))})`
             ctx.lineWidth = 1
             ctx.stroke()
           }
