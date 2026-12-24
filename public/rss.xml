@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>DARK WORLD ব্লগ — বাংলায় সাইবার সিকিউরিটি গাইড</title>
+    <link>https://www.darkworld.cv/blog</link>
+    <atom:link href="https://www.darkworld.cv/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Kali Linux, Ethical Hacking ও Cyber Awareness নিয়ে বাংলায় লিখিত গাইড — DARK WORLD | CYBER SECURITY (Rahad Hasan)</description>
+    <language>bn</language>
+    <item>
+      <title>Kali Linux বেসিক কমান্ড — নতুনদের সম্পূর্ণ গাইড</title>
+      <link>https://www.darkworld.cv/blog/kali-basic-commands</link>
+      <guid>https://www.darkworld.cv/blog/kali-basic-commands</guid>
+      <description>টার্মিনাল খুলে প্রথম কোন কমান্ডগুলো শিখবে — pwd, ls, cd থেকে chmod, sudo পর্যন্ত বাংলায় ধাপে ধাপে।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Kali Linux</category>
+    </item>
+    <item>
+      <title>SQLMap দিয়ে নিজের ল্যাবে SQL Injection টেস্ট — ধাপে ধাপে</title>
+      <link>https://www.darkworld.cv/blog/sqlmap-lab-guide</link>
+      <guid>https://www.darkworld.cv/blog/sqlmap-lab-guide</guid>
+      <description>SQL Injection কী, কেন বিপজ্জনক, আর নিজের টেস্ট সাইটে (localhost) SQLMap দিয়ে কীভাবে যাচাই করবে।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Web Security</category>
+    </item>
+    <item>
+      <title>Scapy কী? নেটওয়ার্ক প্যাকেট নিজে হাতে বানানোর টুল</title>
+      <link>https://www.darkworld.cv/blog/scapy-intro</link>
+      <guid>https://www.darkworld.cv/blog/scapy-intro</guid>
+      <description>Python-ভিত্তিক Scapy দিয়ে প্যাকেট বানানো, পাঠানো আর ধরা — কেন এটা শক্তিশালী, আবার কেন বিপজ্জনক।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Networking</category>
+    </item>
+    <item>
+      <title>তোমার Wi-Fi কতটা নিরাপদ? Aircrack-ng দিয়ে নিজের নেটওয়ার্ক যাচাই</title>
+      <link>https://www.darkworld.cv/blog/wifi-security-aircrack</link>
+      <guid>https://www.darkworld.cv/blog/wifi-security-aircrack</guid>
+      <description>দুর্বল Wi-Fi পাসওয়ার্ড কেন বিপজ্জনক, আর নিজের রাউটারে Aircrack-ng স্যুট দিয়ে কীভাবে শক্তি যাচাই করবে।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Wi-Fi Security</category>
+    </item>
+    <item>
+      <title>ফিশিং চিনবে কীভাবে? ভুয়া লিংক আর মেসেজের ৭টি লক্ষণ</title>
+      <link>https://www.darkworld.cv/blog/phishing-awareness</link>
+      <guid>https://www.darkworld.cv/blog/phishing-awareness</guid>
+      <description>বিকাশ, ব্যাংক, Facebook-এর নামে ভুয়া মেসেজে প্রতিদিন মানুষ টাকা হারাচ্ছে। এই লক্ষণগুলো জানলেই বাঁচবে।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Cyber Awareness</category>
+    </item>
+    <item>
+      <title>শক্তিশালী পাসওয়ার্ড আর 2FA — অ্যাকাউন্ট বাঁচানোর সহজ উপায়</title>
+      <link>https://www.darkworld.cv/blog/password-security</link>
+      <guid>https://www.darkworld.cv/blog/password-security</guid>
+      <description>একই পাসওয়ার্ড সব জায়গায় ব্যবহার করাই সবচেয়ে বড় ভুল। পাসফ্রেজ, পাসওয়ার্ড ম্যানেজার আর 2FA দিয়ে সুরক্ষিত থাকো।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Cyber Awareness</category>
+    </item>
+    <item>
+      <title>Kali Linux কীভাবে ইনস্টল করব — VirtualBox-এ ধাপে ধাপে (বাংলা গাইড)</title>
+      <link>https://www.darkworld.cv/blog/kali-linux-install-virtualbox</link>
+      <guid>https://www.darkworld.cv/blog/kali-linux-install-virtualbox</guid>
+      <description>Windows-এর পাশাপাশি নিরাপদে Kali Linux চালাও VirtualBox ভার্চুয়াল মেশিনে — ডাউনলোড থেকে প্রথম লগইন পর্যন্ত সম্পূর্ণ বাংলা গাইড।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Kali Linux</category>
+    </item>
+    <item>
+      <title>Kali Linux Basic Commands — সবচেয়ে জরুরি ২৫টি কমান্ড (বাংলা)</title>
+      <link>https://www.darkworld.cv/blog/kali-linux-basic-commands-guide</link>
+      <guid>https://www.darkworld.cv/blog/kali-linux-basic-commands-guide</guid>
+      <description>pwd, ls, cd, chmod, sudo, grep, ip a — Kali Linux-এর সবচেয়ে জরুরি বেসিক কমান্ডগুলো উদাহরণসহ বাংলায়।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Kali Linux</category>
+    </item>
+    <item>
+      <title>Ethical Hacking কীভাবে শুরু করব — নতুনদের সম্পূর্ণ রোডম্যাপ (বাংলা)</title>
+      <link>https://www.darkworld.cv/blog/ethical-hacking-start-roadmap</link>
+      <guid>https://www.darkworld.cv/blog/ethical-hacking-start-roadmap</guid>
+      <description>শূন্য থেকে Ethical Hacking শেখার সঠিক ক্রম — বেসিক, নেটওয়ার্কিং, Linux, টুলস, ল্যাব প্র্যাকটিস আর ক্যারিয়ার।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Ethical Hacking</category>
+    </item>
+    <item>
+      <title>Wi-Fi সিকিউরিটি — নিজের রাউটার সুরক্ষিত রাখার ১০টি উপায়</title>
+      <link>https://www.darkworld.cv/blog/wifi-security-tips</link>
+      <guid>https://www.darkworld.cv/blog/wifi-security-tips</guid>
+      <description>ডিফল্ট পাসওয়ার্ড বদলানো, WPA3, শক্তিশালী পাসফ্রেজ — নিজের Wi-Fi হ্যাকারদের হাত থেকে বাঁচানোর সহজ উপায়।</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Wi-Fi Security</category>
+    </item>
+  </channel>
+</rss>

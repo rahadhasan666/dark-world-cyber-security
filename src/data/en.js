@@ -332,4 +332,50 @@ export const BLOG_EN = {
       ['Turn on 2FA', 'With two-factor authentication, even knowing your password is not enough — the attacker also needs the code from your phone. Enable it today on Gmail, Facebook and banking. Test your password strength with the checker on our Utilities page.'],
     ],
   },
+  'kali-linux-install-virtualbox': {
+    title: 'How to Install Kali Linux in VirtualBox — Step by Step',
+    excerpt: 'Run Kali Linux safely alongside Windows in a VirtualBox virtual machine — the complete guide from download to first login.',
+    body: [
+      ['Step 1: Install VirtualBox', 'Download VirtualBox for Windows from virtualbox.org and install it. VirtualBox is virtual machine software — running Kali inside it cannot harm your real Windows, and mistakes are easy to delete and restart.'],
+      ['Step 2: Download the Kali Linux ISO', 'Get the 64-bit Installer ISO from kali.org/get-kali. Only download from the official site — ISOs from elsewhere may contain malware.'],
+      ['Step 3: Create a new virtual machine', 'In VirtualBox click New, name it Kali, Type: Linux, Version: Debian (64-bit). Give it at least 4 GB RAM, 2 CPU cores and a disk over 25 GB.'],
+      ['Step 4: Attach the ISO and install', 'In Settings → Storage attach the downloaded ISO, then Start. Choose Graphical Install, set language, username and password. For partitioning, Guided — use entire disk is fine (it is a virtual disk; your real data is safe).'],
+      ['Step 5: First login and update', 'Restart and log in. Open a terminal and run sudo apt update && sudo apt upgrade -y to update all packages. Then start learning basic commands from the Learning page.'],
+      ['Common problems', 'If VirtualBox complains about VT-x/AMD-V, enable virtualization in BIOS. If the screen is small, install Guest Additions. With low RAM, close other apps while running Kali.'],
+    ],
+  },
+  'kali-linux-basic-commands-guide': {
+    title: 'Kali Linux Basic Commands — The 25 Most Important Commands',
+    excerpt: 'pwd, ls, cd, chmod, sudo, grep, ip a — the most important Kali Linux basic commands with examples.',
+    body: [
+      ['Folders and files', 'pwd (where you are), ls (list files), ls -la (including hidden), cd folder (enter), cd .. (one level up), tree (folder tree).'],
+      ['Create and edit files', 'touch file.txt (empty file), mkdir folder, nano file.txt (edit), cat file.txt (read), cp a b (copy), mv a b (rename/move), rm file (delete — careful!).'],
+      ['Search and filter', 'grep "word" file.txt (search text), find / -name "*.txt" (find files), head/tail (first/last lines), wc -l (count lines).'],
+      ['Permissions and admin', 'chmod +x script.sh (make executable), chown (change owner), sudo command (as admin), whoami, id (user info).'],
+      ['Network and system', 'ip a (IP address), ping (check connection), ss -tulpn (open ports), ps aux (processes), top (resources), df -h (disk), free -h (RAM), uname -a (kernel info).'],
+      ['Package management', 'sudo apt update, sudo apt install nmap, sudo apt upgrade, apt search. Type commands daily to practice — try our terminal simulator and download the cheatsheet for offline study.'],
+    ],
+  },
+  'ethical-hacking-start-roadmap': {
+    title: 'How to Start Ethical Hacking — Complete Beginner Roadmap',
+    excerpt: 'The right order to learn ethical hacking from zero — basics, networking, Linux, tools, lab practice and career.',
+    body: [
+      ['Fix your mindset first', 'Ethical hacking means finding and fixing weaknesses with permission. Breaking into systems without permission is a crime — your career ends before it starts. Practice only in your own lab.'],
+      ['Steps 1–2: Basics and networking', 'Computer and internet basics, then IP, DNS, ports, HTTP/HTTPS. Learn the vocabulary from our glossary page.'],
+      ['Step 3: Learn Linux', 'Install Kali Linux in VirtualBox and master the basic commands. There is no way forward in this field without Linux.'],
+      ['Step 4: Tools one by one', 'Nmap, Wireshark, Burp Suite, SQLMap — one deeply at a time. The Learning page has guides for 15 tools.'],
+      ['Step 5: Lab practice', 'Practice hands-on with DVWA, TryHackMe and Hack The Box free labs. At least one hour daily — consistency is everything.'],
+      ['Step 6: Career', 'Security+ certification, bug bounty, SOC analyst roles — paths open once the foundation is strong. See the full roadmap page for details.'],
+    ],
+  },
+  'wifi-security-tips': {
+    title: 'Wi-Fi Security — 10 Ways to Protect Your Router',
+    excerpt: 'Change default passwords, use WPA3 and a strong passphrase — easy ways to keep hackers out of your Wi-Fi.',
+    body: [
+      ['Why Wi-Fi security matters', 'A weak Wi-Fi password lets strangers into your network to attack your devices — or even commit crimes using your IP address.'],
+      ['1–3: Passwords and encryption', 'One, change the router default admin password. Two, use a Wi-Fi passphrase of 12+ characters — not your name or phone number. Three, use WPA3 encryption (or WPA2-AES), and disable WEP/WPS.'],
+      ['4–6: Router settings', 'Four, keep router firmware updated. Five, disable remote management. Six, enable a separate Guest Network for visitors.'],
+      ['7–10: Extra caution', 'Seven, check who is connected now and then (you can learn to scan your own network with Nmap). Eight, never bank on public Wi-Fi; use a VPN. Nine, keep devices updated. Ten, if you shared the password, change it later.'],
+    ],
+  },
 }

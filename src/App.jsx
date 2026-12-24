@@ -10,6 +10,10 @@ import { toolFaq, toolNameBySlug, toolSeo } from './data/toolPages.js'
 import Tools from './components/Tools.jsx'
 import Blog, { BlogTeaser } from './components/Blog.jsx'
 import Utilities from './components/Utilities.jsx'
+import Terminal from './components/Terminal.jsx'
+import { Glossary, GlossaryTerm, Roadmap, VideoPage } from './components/Explore.jsx'
+import { GLOSSARY } from './data/glossary.js'
+import { VIDEOS } from './data/videos.js'
 import { FacebookIcon, MessengerIcon } from './components/icons.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
 import Achievements from './components/Achievements.jsx'
@@ -51,6 +55,21 @@ const ROUTE_SEO = {
     description: 'ব্রাউজারেই চলা ফ্রি ইউটিলিটি: পাসওয়ার্ড স্ট্রেংথ চেকার, SHA Hash জেনারেটর, Base64 এনকোড/ডিকোড, IP ও DNS চেকার।',
     canonical: `${SITE}/utilities`,
   },
+  terminal: {
+    title: 'Kali Linux Terminal Simulator Online — বাংলায় প্র্যাকটিস | DARK WORLD',
+    description: 'ব্রাউজারেই Kali Linux টার্মিনাল সিমুলেটর — nmap, sqlmap, ls, sudo কমান্ড টাইপ করে ডেমো আউটপুট দেখো, সঙ্গে Nmap ও SQLMap কমান্ড বিল্ডার। সম্পূর্ণ নিরাপদ ডেমো, বাংলায়।',
+    canonical: `${SITE}/terminal`,
+  },
+  roadmap: {
+    title: 'সাইবার সিকিউরিটি রোডম্যাপ — শূন্য থেকে হিরো (বাংলা) | DARK WORLD',
+    description: 'সাইবার সিকিউরিটি শেখার ৭ ধাপের রোডম্যাপ: বেসিক, নেটওয়ার্কিং, Kali Linux, টুলস, ওয়েব সিকিউরিটি, ল্যাব প্র্যাকটিস ও ক্যারিয়ার — বাংলায় ধাপে ধাপে।',
+    canonical: `${SITE}/roadmap`,
+  },
+  glossary: {
+    title: 'সাইবার সিকিউরিটি গ্লোসারি — ফিশিং কী, ম্যালওয়্যার কী? | DARK WORLD',
+    description: '৫০+ সাইবার সিকিউরিটি শব্দের সহজ বাংলা ব্যাখ্যা — ফিশিং কী, ম্যালওয়্যার কী, VPN কী, হ্যাশ কী, DDoS কী — সব এক পেজে, সার্চসহ।',
+    canonical: `${SITE}/glossary`,
+  },
   learn: {
     title: 'Cyber Security Learning — Kali Linux বেসিক কমান্ড ও টুল গাইড (বাংলায়) | DARK WORLD',
     description:
@@ -67,6 +86,11 @@ function getRoute() {
   if (path === '/blog') return 'blog'
   if (path.startsWith('/blog/')) return 'blog-article'
   if (path === '/utilities') return 'utilities'
+  if (path === '/terminal') return 'terminal'
+  if (path === '/roadmap') return 'roadmap'
+  if (path === '/glossary') return 'glossary'
+  if (path.startsWith('/glossary/')) return 'glossary-term'
+  if (path.startsWith('/video/')) return 'video'
   if (path === '/') return 'home'
   return 'notfound'
 }
@@ -74,6 +98,16 @@ function getRoute() {
 function toolSlug() {
   const path = stripLang(window.location.pathname).replace(/\/$/, '')
   return path.startsWith('/learn/') ? decodeURIComponent(path.slice(7)) : null
+}
+
+function glossarySlug() {
+  const path = stripLang(window.location.pathname).replace(/\/$/, '')
+  return path.startsWith('/glossary/') ? decodeURIComponent(path.slice(10)) : null
+}
+
+function videoId() {
+  const path = stripLang(window.location.pathname).replace(/\/$/, '')
+  return path.startsWith('/video/') ? decodeURIComponent(path.slice(7)) : null
 }
 
 function blogSlug() {
@@ -97,6 +131,9 @@ const ROUTE_SEO_EN = {
   tools: { title: 'Free Tools — APK, ISO, ZIP Free Download | DARK WORLD Cyber Security', description: 'The DARK WORLD free tools store — DARK TOOLS, SEO Analyzer, Win10 Lite ISO and more APK, ISO, ZIP files, one-click free download straight from GitHub.', path: '/en/tools' },
   blog: { title: 'Blog — Cybersecurity Guides | DARK WORLD', description: 'Written guides on Kali Linux, SQLMap, Scapy, Wi-Fi security, phishing awareness and password security — the DARK WORLD blog.', path: '/en/blog' },
   utilities: { title: 'Utility Tools — Password Checker, Hash, Base64, IP Checker | DARK WORLD', description: 'Free in-browser utilities: password strength checker, SHA hash generator, Base64 encode/decode, IP and DNS checker.', path: '/en/utilities' },
+  terminal: { title: 'Kali Linux Terminal Simulator Online — Practice Commands | DARK WORLD', description: 'A Kali Linux terminal simulator in your browser — type nmap, sqlmap, ls, sudo and see demo output, plus Nmap and SQLMap command builders. Safe demo, no install.', path: '/en/terminal' },
+  roadmap: { title: 'Cyber Security Roadmap — Zero to Hero | DARK WORLD', description: 'A 7-step cybersecurity learning roadmap: basics, networking, Kali Linux, tools, web security, lab practice and career — step by step.', path: '/en/roadmap' },
+  glossary: { title: 'Cyber Security Glossary — What Is Phishing, Malware, VPN? | DARK WORLD', description: 'Simple explanations of 50+ cybersecurity terms — what is phishing, malware, VPN, hash, DDoS — all on one page with search.', path: '/en/glossary' },
   learn: { title: 'Cyber Security Learning — Kali Linux Commands & Tool Guides | DARK WORLD', description: 'Learn cybersecurity from zero — Kali Linux basic commands and guides to Nmap, Metasploit, SQLMap and more, with copyable commands.', path: '/en/learn' },
 }
 
@@ -115,7 +152,7 @@ const FAQ = {
   ],
 }
 
-function applySeo(route, lang = 'bn', slug = null, tSlug = null) {
+function applySeo(route, lang = 'bn', slug = null, tSlug = null, gSlug = null, vId = null) {
   const base = ROUTE_SEO[route] || ROUTE_SEO.home
   let seo = lang === 'en'
     ? { ...(ROUTE_SEO_EN[route] || ROUTE_SEO_EN.home), canonical: SITE + (ROUTE_SEO_EN[route] || ROUTE_SEO_EN.home).path }
@@ -135,10 +172,26 @@ function applySeo(route, lang = 'bn', slug = null, tSlug = null) {
     seo.description = loc.excerpt
     seo.canonical = SITE + (lang === 'en' ? `/en/blog/${article.slug}` : `/blog/${article.slug}`)
   }
+  const gTerm = route === 'glossary-term' && gSlug ? GLOSSARY.find((g) => g.slug === gSlug) : null
+  if (route === 'glossary-term' && !gTerm) route = 'notfound'
+  if (gTerm) {
+    seo.title = lang === 'en' ? `What Is ${gTerm.term}? — Cyber Security Glossary | DARK WORLD` : `${gTerm.term} কী? সহজ বাংলায় ব্যাখ্যা | DARK WORLD`
+    seo.description = (lang === 'en' ? gTerm.en : gTerm.bn).slice(0, 160)
+    seo.canonical = SITE + (lang === 'en' ? `/en/glossary/${gTerm.slug}` : `/glossary/${gTerm.slug}`)
+  }
+  const video = route === 'video' && vId ? VIDEOS.find((v) => v.id === vId) : null
+  if (route === 'video' && !video) route = 'notfound'
+  if (video) {
+    seo.title = `${video.title} | DARK WORLD`
+    seo.description = lang === 'en'
+      ? `Watch: ${video.title} — a DARK WORLD | CYBER SECURITY tutorial (${video.duration}). Learn cybersecurity step by step.`
+      : `দেখো: ${video.title} — DARK WORLD | CYBER SECURITY টিউটোরিয়াল (${video.duration})। বাংলায় সাইবার সিকিউরিটি শেখো ধাপে ধাপে।`
+    seo.canonical = SITE + (lang === 'en' ? `/en/video/${video.id}` : `/video/${video.id}`)
+  }
   document.documentElement.lang = lang
   setMeta('property', 'og:locale', lang === 'en' ? 'en_US' : 'bn_BD')
   // hreflang alternates for this route
-  const bnPath = article ? `/blog/${article.slug}` : tool ? `/learn/${tSlug}` : base.canonical.replace(SITE, '') || '/'
+  const bnPath = article ? `/blog/${article.slug}` : tool ? `/learn/${tSlug}` : gTerm ? `/glossary/${gTerm.slug}` : video ? `/video/${video.id}` : (ROUTE_SEO[route]?.canonical || base.canonical).replace(SITE, '') || '/'
   const enPath = bnPath === '/' ? '/en' : `/en${bnPath}`
   for (const [hl, href] of [['bn', SITE + bnPath], ['en', SITE + enPath], ['x-default', SITE + bnPath]]) {
     let l = document.querySelector(`link[rel="alternate"][hreflang="${hl}"]`)
@@ -201,6 +254,8 @@ function applySeo(route, lang = 'bn', slug = null, tSlug = null) {
           author: { '@type': 'Person', name: 'Rahad Hasan', url: 'https://rahadhasan.iam.bd' },
           publisher: { '@id': `${SITE}/#org` },
         },
+        ...(article.howto ? [{ '@type': 'HowTo', name: loc.title, description: loc.excerpt, inLanguage: lang,
+          step: loc.body.map(([h, p], i) => ({ '@type': 'HowToStep', position: i + 1, name: h, text: p })) }] : []),
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
@@ -243,6 +298,30 @@ function applySeo(route, lang = 'bn', slug = null, tSlug = null) {
         },
       ],
     }
+  } else if (gTerm) {
+    data = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'DefinedTerm', name: gTerm.term, description: lang === 'en' ? gTerm.en : gTerm.bn, inLanguage: lang, url: seo.canonical, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'DARK WORLD Cyber Security Glossary', url: SITE + (lang === 'en' ? '/en/glossary' : '/glossary') } },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'DARK WORLD', item: SITE + (lang === 'en' ? '/en' : '/') },
+          { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Glossary' : 'গ্লোসারি', item: SITE + (lang === 'en' ? '/en/glossary' : '/glossary') },
+          { '@type': 'ListItem', position: 3, name: gTerm.term, item: seo.canonical },
+        ] },
+      ],
+    }
+  } else if (route === 'glossary') {
+    data = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'DARK WORLD Cyber Security Glossary', url: seo.canonical, inLanguage: lang,
+      hasDefinedTerm: GLOSSARY.map((g) => ({ '@type': 'DefinedTerm', name: g.term, url: SITE + (lang === 'en' ? `/en/glossary/${g.slug}` : `/glossary/${g.slug}`) })) }
+  } else if (video) {
+    data = { '@context': 'https://schema.org', '@type': 'VideoObject', name: video.title, description: seo.description,
+      thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`, contentUrl: watchUrl(video.id),
+      embedUrl: `https://www.youtube.com/embed/${video.id}`, uploadDate: new Date(video.date).toISOString().slice(0, 10),
+      duration: 'PT' + video.duration.split(':').map((p, i, a) => p + (i === a.length - 1 ? 'S' : a.length - i === 3 ? 'H' : 'M')).join(''),
+      publisher: { '@id': `${SITE}/#org` } }
+  } else if (route === 'roadmap') {
+    data = { '@context': 'https://schema.org', '@type': 'HowTo', name: seo.title, description: seo.description, inLanguage: lang,
+      step: ['Basics', 'Networking', 'Linux & Kali', 'Kali Tools', 'Web Security', 'Practice Labs', 'Career'].map((n, i) => ({ '@type': 'HowToStep', position: i + 1, name: n })) }
   } else if (route === 'learn') {
     data = {
       '@context': 'https://schema.org',
@@ -390,6 +469,27 @@ function LearnBanner({ onNavigate }) {
   )
 }
 
+function ExploreBanner({ onNavigate }) {
+  const { L, lp } = useLang()
+  const go = (p) => (e) => { e.preventDefault(); onNavigate(p) }
+  return (
+    <section className="section">
+      <div className="learn-banner reveal">
+        <div className="learn-banner-text">
+          <span className="kicker">INTERACTIVE • TERMINAL • ROADMAP • GLOSSARY</span>
+          <h2>{L('হাতে-কলমে প্র্যাকটিস করো', 'Practice Hands-On')}</h2>
+          <p>{L('Kali টার্মিনাল সিমুলেটরে কমান্ড চালাও, রোডম্যাপ ধরে ধাপে ধাপে শেখো, আর গ্লোসারিতে যেকোনো শব্দের মানে খুঁজে নাও।', 'Run commands in the Kali terminal simulator, follow the step-by-step roadmap, and look up any term in the glossary.')}</p>
+        </div>
+        <div className="btn-row">
+          <a className="btn btn-primary" href={lp('/terminal')} onClick={go('/terminal')}>{L('টার্মিনাল খোলো', 'Open Terminal')}</a>
+          <a className="btn btn-ghost" href={lp('/roadmap')} onClick={go('/roadmap')}>{L('রোডম্যাপ', 'Roadmap')}</a>
+          <a className="btn btn-ghost" href={lp('/glossary')} onClick={go('/glossary')}>{L('গ্লোসারি', 'Glossary')}</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function SubscriberBand() {
   const { L } = useLang()
   return (
@@ -511,7 +611,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    applySeo(route, lang, route === 'blog-article' ? blogSlug() : null, route === 'learn-tool' ? toolSlug() : null)
+    applySeo(route, lang, route === 'blog-article' ? blogSlug() : null, route === 'learn-tool' ? toolSlug() : null, route === 'glossary-term' ? glossarySlug() : null, route === 'video' ? videoId() : null)
   }, [route, lang])
 
   // Persisted language: if the visitor chose English before and lands on a
@@ -565,7 +665,7 @@ export default function App() {
       <div className="orb orb-b" aria-hidden="true" />
       <Navbar onSection={goSection} onNavigate={navigate} lang={lang} onSwitchLang={switchLang} />
       <main>
-        {route === 'notfound' || (route === 'learn-tool' && !toolNameBySlug(toolSlug())) ? (
+        {route === 'notfound' || (route === 'learn-tool' && !toolNameBySlug(toolSlug())) || (route === 'glossary-term' && !GLOSSARY.some((g) => g.slug === glossarySlug())) || (route === 'video' && !VIDEOS.some((v) => v.id === videoId())) ? (
           <NotFound onNavigate={navigate} />
         ) : route === 'learn-tool' && toolNameBySlug(toolSlug()) ? (
           <ToolPage slug={toolSlug()} onNavigate={navigate} />
@@ -577,6 +677,16 @@ export default function App() {
           <Blog slug={blogSlug()} onNavigate={navigate} />
         ) : route === 'utilities' ? (
           <Utilities />
+        ) : route === 'terminal' ? (
+          <Terminal onNavigate={navigate} />
+        ) : route === 'roadmap' ? (
+          <Roadmap onNavigate={navigate} />
+        ) : route === 'glossary' ? (
+          <Glossary onNavigate={navigate} />
+        ) : route === 'glossary-term' && GLOSSARY.some((g) => g.slug === glossarySlug()) ? (
+          <GlossaryTerm slug={glossarySlug()} onNavigate={navigate} />
+        ) : route === 'video' && VIDEOS.some((v) => v.id === videoId()) ? (
+          <VideoPage id={videoId()} onNavigate={navigate} />
         ) : (
           <>
             <Hero />
@@ -586,12 +696,13 @@ export default function App() {
               <Categories />
             </div>
             <LearnBanner onNavigate={navigate} />
+            <ExploreBanner onNavigate={navigate} />
             <NativeAd />
             <ToolsBanner onNavigate={navigate} />
-            <LatestVideos />
+            <LatestVideos onNavigate={navigate} />
             <MidPageAds />
-            <PopularVideos />
-            <AllVideos />
+            <PopularVideos onNavigate={navigate} />
+            <AllVideos onNavigate={navigate} />
             <Achievements />
             <BlogTeaser onNavigate={navigate} />
             <NotifyBanner />

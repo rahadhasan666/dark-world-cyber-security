@@ -213,6 +213,15 @@ export default function Learning({ onNavigate }) {
           <a className="btn btn-ghost" href={lang === 'en' ? '/dark-world-cheatsheet-en.txt' : '/dark-world-cheatsheet.txt'} download>
             {L('⬇ চিটশিট ডাউনলোড', '⬇ Download Cheatsheet')}
           </a>
+          <a className="btn btn-ghost" href={lang === 'en' ? '/en/terminal' : '/terminal'} onClick={onNavigate ? (e) => { e.preventDefault(); onNavigate('/terminal') } : undefined}>
+            {L('⌨ টার্মিনাল সিমুলেটর', '⌨ Terminal Simulator')}
+          </a>
+          <a className="btn btn-ghost" href={lang === 'en' ? '/en/roadmap' : '/roadmap'} onClick={onNavigate ? (e) => { e.preventDefault(); onNavigate('/roadmap') } : undefined}>
+            {L('রোডম্যাপ', 'Roadmap')}
+          </a>
+          <a className="btn btn-ghost" href={lang === 'en' ? '/en/glossary' : '/glossary'} onClick={onNavigate ? (e) => { e.preventDefault(); onNavigate('/glossary') } : undefined}>
+            {L('গ্লোসারি', 'Glossary')}
+          </a>
         </div>
       </header>
 

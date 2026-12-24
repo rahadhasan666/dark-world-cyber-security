@@ -44,8 +44,8 @@ function InlinePlayer({ id, title }) {
   )
 }
 
-function VideoCard({ v, rank, delay = 0 }) {
-  const { L } = useLang()
+function VideoCard({ v, rank, delay = 0, onNavigate }) {
+  const { L, lp } = useLang()
   const [playing, setPlaying] = useState(false)
   return (
     <article className={`video-card reveal reveal-d${delay}`}>
@@ -72,7 +72,7 @@ function VideoCard({ v, rank, delay = 0 }) {
       )}
       <div className="video-body">
         <h3>
-          <a href={watchUrl(v.id)} target="_blank" rel="noopener noreferrer">
+          <a href={lp(`/video/${v.id}`)} onClick={onNavigate ? (e) => { e.preventDefault(); onNavigate(`/video/${v.id}`) } : undefined}>
             {v.title}
           </a>
         </h3>
@@ -90,7 +90,7 @@ function VideoCard({ v, rank, delay = 0 }) {
   )
 }
 
-export function LatestVideos() {
+export function LatestVideos({ onNavigate }) {
   const { L, lang } = useLang()
   return (
     <section className="section" id="latest">
@@ -102,7 +102,7 @@ export function LatestVideos() {
       </div>
       <div className="video-grid">
         {LATEST_VIDEOS.map((v, i) => (
-          <VideoCard key={v.id} v={v} delay={i % 3} />
+          <VideoCard key={v.id} v={v} delay={i % 3} onNavigate={onNavigate} />
         ))}
       </div>
       <div className="center">
@@ -119,7 +119,7 @@ export function LatestVideos() {
   )
 }
 
-export function PopularVideos() {
+export function PopularVideos({ onNavigate }) {
   const { L, lang } = useLang()
   return (
     <section className="section" id="popular">
@@ -131,7 +131,7 @@ export function PopularVideos() {
       </div>
       <div className="video-grid three">
         {POPULAR_VIDEOS.map((v, i) => (
-          <VideoCard key={v.id} v={v} rank={i + 1} delay={i} />
+          <VideoCard key={v.id} v={v} rank={i + 1} delay={i} onNavigate={onNavigate} />
         ))}
       </div>
     </section>
@@ -147,7 +147,7 @@ const VIDEO_CATEGORIES = [
   { id: 'awareness', label: 'সচেতনতা', labelEn: 'Awareness', test: (t) => /social engineering|cyber attack|remote access|রক্ষা/.test(t) },
 ]
 
-export function AllVideos() {
+export function AllVideos({ onNavigate }) {
   const { L, lang } = useLang()
   const [playingId, setPlayingId] = useState(null)
   const [query, setQuery] = useState('')
@@ -211,7 +211,7 @@ export function AllVideos() {
                     >
                       <PlayIcon />
                     </button>
-                    <a href={watchUrl(v.id)} target="_blank" rel="noopener noreferrer">
+                    <a href={`/video/${v.id}`} onClick={onNavigate ? (e) => { e.preventDefault(); onNavigate(`/video/${v.id}`) } : undefined}>
                       {v.title}
                     </a>
                   </td>

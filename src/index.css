@@ -2106,3 +2106,33 @@ button.thumb:focus-visible {
 .tool-page-img{display:block;margin:26px auto 0;max-width:min(420px,86vw);height:auto;border-radius:18px;border:2px solid #111;background:#fff;object-fit:contain}
 .tool-can-list{line-height:1.9;font-size:17px;padding-left:22px}
 .tool-guide-link{display:inline-block;margin-top:14px;font-weight:800;color:#111;text-decoration:underline;text-underline-offset:3px}
+
+/* Terminal / roadmap / glossary / video pages (2026-12-24) */
+.term-window{background:#0b0f0c;border:2px solid #111;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:900px;margin:0 auto;text-align:left}
+.term-head{display:flex;align-items:center;gap:8px;background:#1a1f1b;color:#c8f7c5;padding:10px 14px;font-family:monospace;font-size:13px}
+.term-dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.term-body{padding:16px;height:420px;overflow-y:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;color:#d7ffd7;cursor:text}
+.term-line{white-space:pre-wrap;word-break:break-word}
+.term-prompt{color:#7CFC00;font-weight:700}
+.term-input-row{display:flex;align-items:center;gap:6px}
+.term-input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:#7CFC00;min-width:0}
+.builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+.builder-card{border:2px solid #111;border-radius:18px;padding:22px;background:#fff;text-align:left}
+.builder-card label{display:block;font-weight:700;margin:12px 0 4px;font-size:14px}
+.builder-card input[type="text"],.builder-card select{width:100%;padding:10px 12px;border:2px solid #111;border-radius:10px;font-size:15px;box-sizing:border-box}
+.builder-check{display:flex;gap:8px;align-items:center;font-weight:600;margin:6px 0}
+.builder-out{background:#0b0f0c;color:#7CFC00;border-radius:12px;padding:14px;font-family:monospace;font-size:14px;word-break:break-all;margin:14px 0 8px}
+.roadmap-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px;text-align:left}
+.roadmap-step{border:2px solid #111;border-radius:16px;background:#fff;overflow:hidden}
+.roadmap-head{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;padding:16px 18px;font-size:17px;font-weight:800;cursor:pointer;text-align:left;color:var(--ink)}
+.roadmap-num{background:var(--dark);color:var(--lime);width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:15px}
+.roadmap-arrow{margin-left:auto;font-size:22px}
+.roadmap-body{padding:0 18px 18px 66px}
+.roadmap-body p{line-height:1.8}
+.glossary-grid{margin-top:26px}
+.video-page-player{max-width:900px;margin:0 auto}
+.video-page-player .thumb{width:100%;aspect-ratio:16/9;position:relative;border-radius:18px;overflow:hidden;border:2px solid #111;padding:0;cursor:pointer;background:#000}
+.video-page-player .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.video-page-player .inline-player{width:100%;aspect-ratio:16/9;border-radius:18px;border:2px solid #111}
+.video-card-img{width:100%;height:auto;border-radius:12px}
+@media (max-width:640px){.term-body{height:340px;font-size:12.5px}.roadmap-body{padding-left:18px}}

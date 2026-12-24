@@ -85,7 +85,11 @@ export function Footer({ onNavigate }) {
           <a href={lp('/tools')} onClick={go('/tools')}>Free Tools</a>
           <a href={lp('/blog')} onClick={go('/blog')}>{L('ব্লগ', 'Blog')}</a>
           <a href={lp('/utilities')} onClick={go('/utilities')}>{L('ইউটিলিটি', 'Utilities')}</a>
+          <a href={lp('/terminal')} onClick={go('/terminal')}>{L('টার্মিনাল', 'Terminal')}</a>
+          <a href={lp('/roadmap')} onClick={go('/roadmap')}>{L('রোডম্যাপ', 'Roadmap')}</a>
+          <a href={lp('/glossary')} onClick={go('/glossary')}>{L('গ্লোসারি', 'Glossary')}</a>
           <a href="/sitemap.xml">Sitemap</a>
+          <a href="/rss.xml">RSS</a>
         </nav>
         <p className="footer-note">
           {L('© 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. সব ভিডিও শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে।', '© 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. All videos are for educational purposes only.')}
