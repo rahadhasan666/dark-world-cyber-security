@@ -7,7 +7,7 @@ function AchievementCard({ a, delay = 0 }) {
   return (
     <article className={`achieve-card reveal reveal-d${delay}`}>
       <div className="achieve-img">
-        <img src={a.image} alt={a.title} loading="lazy" />
+        <img src={a.image} alt={a.title} loading="lazy" width="640" height="400" />
       </div>
       <div className="achieve-body">
         <span className="achieve-date">{a.date}</span>

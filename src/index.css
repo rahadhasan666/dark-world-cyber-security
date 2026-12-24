@@ -2090,3 +2090,14 @@ button.thumb:focus-visible {
 .lang-toggle{position:fixed;right:18px;bottom:18px;z-index:80;margin:0;padding:4px;box-shadow:0 12px 32px rgba(11,11,11,.22);background:#fff}
 .lang-toggle button{font-size:13.5px;padding:7px 14px}
 @media (max-width:1024px){.lang-toggle{margin:0;align-self:auto}}
+
+/* SEO/UX additions 2026-12-24: FAQ, 404, footer sitemap */
+.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{border:2px solid #111;border-radius:16px;padding:16px 20px;background:#fff}
+.faq-item summary{font-weight:800;cursor:pointer;font-size:17px}
+.faq-item p{margin:10px 0 0;line-height:1.8;opacity:.85}
+.notfound{text-align:center;padding-top:90px}
+.notfound h1{font-size:clamp(32px,6vw,54px);margin:18px 0 10px}
+.footer-sitemap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:18px 0 6px}
+.footer-sitemap a{font-weight:700;color:inherit;text-decoration:none}
+.footer-sitemap a:hover{text-decoration:underline}

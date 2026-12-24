@@ -68,6 +68,25 @@ export default function Blog({ slug, onNavigate }) {
             <a className="btn btn-ghost" href={lp('/blog')} onClick={(e) => { e.preventDefault(); onNavigate('/blog') }}>
               {L('← সব আর্টিকেল', '← All Articles')}
             </a>
+            <a className="btn btn-ghost" href={lp('/learn')} onClick={(e) => { e.preventDefault(); onNavigate('/learn') }}>
+              {L('Learning পেজে কমান্ড শেখো', 'Learn Commands on the Learning Page')}
+            </a>
+            <a className="btn btn-ghost" href={lp('/tools')} onClick={(e) => { e.preventDefault(); onNavigate('/tools') }}>
+              {L('ফ্রি টুলস ডাউনলোড', 'Download Free Tools')}
+            </a>
+          </div>
+          <h2>{L('আরও পড়ো — সম্পর্কিত আর্টিকেল', 'Keep Reading — Related Articles')}</h2>
+          <div className="blog-grid">
+            {ARTICLES.filter((x) => x.slug !== article.slug).slice(0, 3).map((raw) => { const a = local(raw, lang); return (
+              <article key={a.slug} className="blog-card">
+                <span className="tool-tag">{a.tag}</span>
+                <h3>{a.title}</h3>
+                <p>{a.excerpt}</p>
+                <a href={lp(`/blog/${a.slug}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
+                  {L('পড়ো →', 'Read →')}
+                </a>
+              </article>
+            ) })}
           </div>
         </section>
       </div>

@@ -124,7 +124,7 @@ export default function Hero() {
             className="hero-photo"
             src="/logo.jpg"
             alt="DARK WORLD channel logo"
-            loading="eager"
+            loading="eager" width="800" height="800" fetchPriority="high"
           />
         </div>
 

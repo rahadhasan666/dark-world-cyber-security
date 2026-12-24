@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dark-world-cyber-security.vercel.app/sitemap.xml
+Sitemap: https://www.darkworld.cv/sitemap.xml

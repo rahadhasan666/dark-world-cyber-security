@@ -1,49 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
     {
-      "destination": "/index.html",
-      "source": "/tools"
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "destination": "/index.html",
-      "source": "/learn"
+      "source": "/(.*\\.(?:jpg|png|svg|ico|txt|xml|webmanifest))",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     },
     {
-      "destination": "/index.html",
-      "source": "/blog"
-    },
-    {
-      "destination": "/index.html",
-      "source": "/blog/:slug"
-    },
-    {
-      "destination": "/index.html",
-      "source": "/utilities"
-    },
-    {
-      "destination": "/index.html",
-      "source": "/en"
-    },
-    {
-      "destination": "/index.html",
-      "source": "/en/tools"
-    },
-    {
-      "destination": "/index.html",
-      "source": "/en/learn"
-    },
-    {
-      "destination": "/index.html",
-      "source": "/en/blog"
-    },
-    {
-      "destination": "/index.html",
-      "source": "/en/blog/:slug"
-    },
-    {
-      "destination": "/index.html",
-      "source": "/en/utilities"
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
     }
   ]
 }

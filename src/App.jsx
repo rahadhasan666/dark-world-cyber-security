@@ -14,9 +14,11 @@ import { LeaderboardAd, MidPageAds, NativeAd, SideAds } from './components/Ads.j
 import { About, Footer } from './components/About.jsx'
 import { CHANNEL, LATEST_VIDEOS, viewsUpdatedLabel, watchUrl } from './data/videos.js'
 import { TOOLS } from './data/tools.js'
+import { ARTICLES } from './data/blog.js'
+import { BLOG_EN } from './data/en.js'
 import { LangContext, langFromPath, stripLang, useLang } from './i18n.jsx'
 
-const SITE = 'https://dark-world-cyber-security.vercel.app'
+const SITE = 'https://www.darkworld.cv'
 
 const MESSENGER_GROUP_URL =
   'https://m.me/cm/JgjfNIkmivh-lOHs/?send_source=cm%3Acopy_invite_link'
@@ -61,7 +63,8 @@ function getRoute() {
   if (path === '/blog') return 'blog'
   if (path.startsWith('/blog/')) return 'blog-article'
   if (path === '/utilities') return 'utilities'
-  return 'home'
+  if (path === '/') return 'home'
+  return 'notfound'
 }
 
 function blogSlug() {
@@ -88,15 +91,37 @@ const ROUTE_SEO_EN = {
   learn: { title: 'Cyber Security Learning — Kali Linux Commands & Tool Guides | DARK WORLD', description: 'Learn cybersecurity from zero — Kali Linux basic commands and guides to Nmap, Metasploit, SQLMap and more, with copyable commands.', path: '/en/learn' },
 }
 
-function applySeo(route, lang = 'bn') {
+const FAQ = {
+  bn: [
+    ['সাইবার সিকিউরিটি শেখা শুরু করব কীভাবে?', 'প্রথমে Kali Linux ইনস্টল করে বেসিক কমান্ড শেখো, তারপর Nmap-এর মতো একটি টুল দিয়ে শুরু করো। DARK WORLD-এর Learning পেজে ধাপে ধাপে গাইড ও কপি করার মতো কমান্ড সাজানো আছে — সব প্র্যাকটিস নিজের ল্যাবে।'],
+    ['Kali Linux শিখতে কি প্রোগ্রামিং জানা লাগবে?', 'শুরুতে লাগবে না। বেসিক কমান্ড আর নেটওয়ার্কের ধারণা দিয়েই শুরু করা যায়। পরে Python শিখলে Scapy-র মতো টুলে আরও গভীরে যাওয়া যায়।'],
+    ['Ethical hacking শেখা কি বৈধ?', 'নিজের সিস্টেমে বা লিখিত অনুমতি নিয়ে টেস্ট করা বৈধ এবং এটাই ethical hacking। অনুমতি ছাড়া অন্যের সাইট, অ্যাকাউন্ট বা নেটওয়ার্কে টেস্ট করা অপরাধ।'],
+    ['DARK WORLD-এর টুলস কি ফ্রি?', 'হ্যাঁ, Free Tools স্টোরের সব APK, ISO ও ZIP ফাইল সম্পূর্ণ ফ্রি, সরাসরি GitHub থেকে এক ক্লিকে ডাউনলোড করা যায়।'],
+  ],
+  en: [
+    ['How do I start learning cybersecurity?', 'Install Kali Linux, learn the basic commands, then start with one tool like Nmap. The DARK WORLD Learning page has step-by-step guides with copyable commands — always practise in your own lab.'],
+    ['Do I need programming to learn Kali Linux?', 'Not at the start. Basic commands and networking concepts are enough to begin. Learning Python later unlocks deeper tools like Scapy.'],
+    ['Is learning ethical hacking legal?', 'Testing your own systems, or systems with written permission, is legal — that is ethical hacking. Testing others’ sites, accounts or networks without permission is a crime.'],
+    ['Are DARK WORLD tools free?', 'Yes — every APK, ISO and ZIP in the Free Tools store is completely free, one-click download straight from GitHub.'],
+  ],
+}
+
+function applySeo(route, lang = 'bn', slug = null) {
   const base = ROUTE_SEO[route] || ROUTE_SEO.home
-  const seo = lang === 'en'
+  let seo = lang === 'en'
     ? { ...(ROUTE_SEO_EN[route] || ROUTE_SEO_EN.home), canonical: SITE + (ROUTE_SEO_EN[route] || ROUTE_SEO_EN.home).path }
     : base
+  const article = route === 'blog-article' && slug ? ARTICLES.find((a) => a.slug === slug) : null
+  if (article) {
+    const loc = lang === 'en' && BLOG_EN[article.slug] ? { ...article, ...BLOG_EN[article.slug] } : article
+    seo.title = `${loc.title} | DARK WORLD`
+    seo.description = loc.excerpt
+    seo.canonical = SITE + (lang === 'en' ? `/en/blog/${article.slug}` : `/blog/${article.slug}`)
+  }
   document.documentElement.lang = lang
   setMeta('property', 'og:locale', lang === 'en' ? 'en_US' : 'bn_BD')
   // hreflang alternates for this route
-  const bnPath = base.canonical.replace(SITE, '') || '/'
+  const bnPath = article ? `/blog/${article.slug}` : base.canonical.replace(SITE, '') || '/'
   const enPath = bnPath === '/' ? '/en' : `/en${bnPath}`
   for (const [hl, href] of [['bn', SITE + bnPath], ['en', SITE + enPath], ['x-default', SITE + bnPath]]) {
     let l = document.querySelector(`link[rel="alternate"][hreflang="${hl}"]`)
@@ -105,6 +130,8 @@ function applySeo(route, lang = 'bn') {
   }
   document.title = seo.title
   setMeta('name', 'description', seo.description)
+  setMeta('property', 'og:type', article ? 'article' : 'website')
+  setMeta('name', 'robots', route === 'notfound' ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1')
   setMeta('property', 'og:title', seo.title)
   setMeta('property', 'og:description', seo.description)
   setMeta('property', 'og:url', seo.canonical)
@@ -140,9 +167,53 @@ function applySeo(route, lang = 'bn') {
         },
       })),
     }
+  } else if (article) {
+    const loc = lang === 'en' && BLOG_EN[article.slug] ? { ...article, ...BLOG_EN[article.slug] } : article
+    data = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BlogPosting',
+          headline: loc.title,
+          description: loc.excerpt,
+          inLanguage: lang,
+          datePublished: '2026-12-24',
+          dateModified: '2026-12-24',
+          mainEntityOfPage: seo.canonical,
+          image: `${SITE}/og-image.jpg`,
+          author: { '@type': 'Person', name: 'Rahad Hasan', url: 'https://rahadhasan.iam.bd' },
+          publisher: { '@id': `${SITE}/#org` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'DARK WORLD', item: SITE + (lang === 'en' ? '/en' : '/') },
+            { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Blog' : 'ব্লগ', item: SITE + (lang === 'en' ? '/en/blog' : '/blog') },
+            { '@type': 'ListItem', position: 3, name: loc.title, item: seo.canonical },
+          ],
+        },
+      ],
+    }
+  } else if (route === 'learn') {
+    data = {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: lang === 'en' ? 'Cyber Security Learning — Kali Linux Commands & Tool Guides' : 'সাইবার সিকিউরিটি শেখা — Kali Linux কমান্ড ও টুল গাইড',
+      description: seo.description,
+      inLanguage: lang,
+      provider: { '@id': `${SITE}/#org` },
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online' },
+    }
   } else if (route === 'home') {
     data = {
       '@context': 'https://schema.org',
+      '@graph': [
+      {
+      '@type': 'FAQPage',
+      inLanguage: lang,
+      mainEntity: FAQ[lang].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      {
       '@type': 'ItemList',
       name: 'DARK WORLD Latest Videos',
       itemListElement: LATEST_VIDEOS.map((v, i) => ({
@@ -154,8 +225,12 @@ function applySeo(route, lang = 'bn') {
           thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
           contentUrl: watchUrl(v.id),
           embedUrl: `https://www.youtube.com/embed/${v.id}`,
+          uploadDate: new Date(v.date).toISOString().slice(0, 10),
+          description: v.title,
         },
       })),
+      },
+      ],
     }
   }
   if (data) {
@@ -307,6 +382,44 @@ function NotifyBanner() {
   )
 }
 
+function FaqSection() {
+  const { L, lang } = useLang()
+  return (
+    <section className="section" id="faq">
+      <div className="section-head reveal">
+        <span className="kicker">FAQ</span>
+        <h2>{L('সাধারণ প্রশ্ন — সাইবার সিকিউরিটি শেখা নিয়ে', 'FAQ — Learning Cyber Security')}</h2>
+      </div>
+      <div className="faq-list">
+        {FAQ[lang].map(([q, a]) => (
+          <details key={q} className="faq-item reveal">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function NotFound({ onNavigate }) {
+  const { L, lp } = useLang()
+  const go = (p) => (e) => { e.preventDefault(); onNavigate(p) }
+  return (
+    <section className="section notfound">
+      <span className="badge">404</span>
+      <h1>{L('পেজটা পাওয়া যায়নি', 'Page Not Found')}</h1>
+      <p>{L('লিংকটা ভুল হতে পারে, অথবা পেজটা সরানো হয়েছে। নিচের লিংক থেকে শুরু করো।', 'The link may be wrong, or the page has moved. Start from the links below.')}</p>
+      <div className="btn-row">
+        <a className="btn btn-primary" href={lp('/')} onClick={go('/')}>{L('হোমপেজ', 'Home')}</a>
+        <a className="btn btn-ghost" href={lp('/learn')} onClick={go('/learn')}>Learning</a>
+        <a className="btn btn-ghost" href={lp('/blog')} onClick={go('/blog')}>{L('ব্লগ', 'Blog')}</a>
+        <a className="btn btn-ghost" href={lp('/tools')} onClick={go('/tools')}>Free Tools</a>
+      </div>
+    </section>
+  )
+}
+
 export default function App() {
   const [route, setRoute] = useState(getRoute)
   const [lang, setLang] = useState(() => langFromPath(window.location.pathname))
@@ -349,7 +462,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    applySeo(route === 'blog-article' ? 'blog' : route, lang)
+    applySeo(route, lang, route === 'blog-article' ? blogSlug() : null)
   }, [route, lang])
 
   // Persisted language: if the visitor chose English before and lands on a
@@ -403,7 +516,9 @@ export default function App() {
       <div className="orb orb-b" aria-hidden="true" />
       <Navbar onSection={goSection} onNavigate={navigate} lang={lang} onSwitchLang={switchLang} />
       <main>
-        {route === 'learn' ? (
+        {route === 'notfound' ? (
+          <NotFound onNavigate={navigate} />
+        ) : route === 'learn' ? (
           <Learning />
         ) : route === 'tools' ? (
           <Tools />
@@ -431,6 +546,7 @@ export default function App() {
             <NotifyBanner />
             <MessengerBanner />
             <SideAds />
+            <FaqSection />
             <About />
           </>
         )}
@@ -441,7 +557,7 @@ export default function App() {
           </>
         )}
       </main>
-      <Footer />
+      <Footer onNavigate={navigate} />
     </div>
     </LangContext.Provider>
   )

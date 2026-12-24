@@ -60,7 +60,7 @@ function VideoCard({ v, rank, delay = 0 }) {
           onClick={() => setPlaying(true)}
           aria-label={`${L('ভিডিও চালাও', 'Play video')}: ${v.title}`}
         >
-          <img src={thumb(v.id)} alt={v.title} loading="lazy" />
+          <img src={thumb(v.id)} alt={v.title} loading="lazy" width="480" height="270" />
           <span className="dur">
             <ClockIcon /> {v.duration}
           </span>

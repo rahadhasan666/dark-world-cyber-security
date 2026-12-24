@@ -52,8 +52,9 @@ export function About() {
   )
 }
 
-export function Footer() {
-  const { L } = useLang()
+export function Footer({ onNavigate }) {
+  const { L, lp } = useLang()
+  const go = (p) => (e) => { if (onNavigate) { e.preventDefault(); onNavigate(p) } }
   return (
     <footer className="footer">
       <div className="footer-inner">
@@ -78,6 +79,14 @@ export function Footer() {
             <MailIcon /> Email
           </a>
         </div>
+        <nav className="footer-sitemap" aria-label={L('সাইটের সব পেজ', 'All pages')}>
+          <a href={lp('/')} onClick={go('/')}>{L('হোম', 'Home')}</a>
+          <a href={lp('/learn')} onClick={go('/learn')}>Learning</a>
+          <a href={lp('/tools')} onClick={go('/tools')}>Free Tools</a>
+          <a href={lp('/blog')} onClick={go('/blog')}>{L('ব্লগ', 'Blog')}</a>
+          <a href={lp('/utilities')} onClick={go('/utilities')}>{L('ইউটিলিটি', 'Utilities')}</a>
+          <a href="/sitemap.xml">Sitemap</a>
+        </nav>
         <p className="footer-note">
           {L('© 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. সব ভিডিও শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে।', '© 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. All videos are for educational purposes only.')}
         </p>

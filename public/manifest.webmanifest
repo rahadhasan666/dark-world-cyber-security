@@ -1,0 +1,16 @@
+{
+  "name": "DARK WORLD | CYBER SECURITY",
+  "short_name": "DARK WORLD",
+  "description": "বাংলায় সাইবার সিকিউরিটি শেখো — Kali Linux, Ethical Hacking টিউটোরিয়াল ও ফ্রি টুলস। Learn cybersecurity in Bangla and English.",
+  "lang": "bn",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b0b0b",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
