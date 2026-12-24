@@ -2889,3 +2889,98 @@ a:hover{color:var(--accent-deep)}
 .builder-card{width:100%;max-width:490px;margin:0 auto}
 .term-foot{text-align:center;max-width:900px;margin:28px auto}
 @media(max-width:640px){.term-links{justify-content:center}.term-links .btn{flex:1 1 40%;text-align:center;justify-content:center}.builder-card{max-width:100%}}
+
+/* ===== Mobile text-overlap fix (2026-12-24) — mobile ONLY (<=768px),
+   laptop/desktop untouched. Bangla glyphs need taller line-height;
+   giant wordmark/headings scale down; grids never force 280px;
+   floating buttons get clear stacking + page bottom padding so
+   they never cover footer/body text. ===== */
+@media (max-width:768px){
+  html,body{overflow-x:clip;max-width:100%}
+  img,video,iframe,svg{max-width:100%}
+  h1,h2,h3,h4,p,li,a,span,button,summary{overflow-wrap:break-word}
+  /* headings: Bangla matra/diacritics overlap at lh~1.08 */
+  .section-head h2{font-size:clamp(25px,7.2vw,34px);line-height:1.32}
+  .learn-hero h1{font-size:clamp(27px,7.8vw,38px);line-height:1.32}
+  .learn-hero{padding:44px 4px 6px}
+  .card h3,.path-card h3,.blog-card h3,.lab-card h2{line-height:1.4}
+  .kicker{letter-spacing:.14em;line-height:1.6}
+  /* hero */
+  .hero{padding:126px 16px 26px}
+  .wordmark{font-size:clamp(33px,11vw,52px);line-height:1.04;letter-spacing:-.03em;margin-top:18px}
+  .badge{letter-spacing:.07em;line-height:1.55;max-width:100%}
+  .tagline{flex-wrap:wrap;line-height:1.6;letter-spacing:.04em;min-height:0;margin-top:24px}
+  .hero-sub{font-size:15px;line-height:1.75}
+  .hero-stage{gap:24px}
+  .hero-glass{padding:16px 18px;max-width:100%}
+  .hero-intro{line-height:1.7}
+  .hero-users-pill{border-radius:22px;padding:10px 16px}
+  .btn-row{gap:10px}
+  .btn{max-width:100%;text-align:center;justify-content:center;line-height:1.45}
+  .stats{gap:10px}
+  .stat b{font-size:clamp(20px,6vw,26px);line-height:1.25}
+  /* navbar: logo + search + hamburger never squeeze/overlap */
+  .nav{top:8px;padding:0 8px}
+  .nav-inner{padding:8px 8px 8px 14px;gap:8px}
+  .logo{font-size:13px;gap:7px;min-width:0}
+  .logo-mark{width:32px;height:32px;font-size:16px}
+  .nav-toggle{width:40px;height:40px}
+  .nav-links{max-height:calc(100dvh - 110px);overflow-y:auto}
+  .nav-links a{white-space:normal;line-height:1.5}
+  /* sections & cards */
+  .section{padding:48px 16px 8px}
+  .section-head{margin-bottom:30px}
+  .dark-band{margin:44px 0 0;border-radius:0;padding-bottom:44px}
+  .card,.path-card,.blog-card{padding:20px 18px}
+  .blog-grid,.lab-grid{grid-template-columns:minmax(0,1fr)}
+  .lab-card{padding:22px 18px;box-shadow:4px 4px 0 #111}
+  .lab-card h2{padding-right:74px} /* clear of absolute tag */
+  .lab-card-tag{top:14px;right:12px}
+  .subscriber-band,.learn-banner,.messenger-banner{padding:22px 18px}
+  .facebook-card{flex-wrap:wrap}
+  .chip-row,.term-mode-toggle,.live-chips{justify-content:center}
+  .chip,.term-mode{max-width:100%;line-height:1.45;text-align:center}
+  /* learn / blog / tools */
+  .learn-page{padding:0 16px}
+  .learn-search-box{border-radius:22px;padding:8px 8px 8px 14px}
+  .learn-suggest-label{white-space:normal;line-height:1.45}
+  .blog-article p{font-size:16px;line-height:1.85}
+  .blog-search,.video-search input{font-size:16px}
+  .tool-cmd-row,.util-line{flex-wrap:wrap}
+  .util-line code{min-width:0}
+  /* terminal / lab / sim / mikrotik */
+  .term-body{height:320px;padding:13px;font-size:12.5px;line-height:1.6;overflow-x:auto}
+  .term-body *{overflow-wrap:anywhere}
+  .sim-box{padding:14px 12px;box-shadow:4px 4px 0 #111}
+  .sim-svg{min-width:640px}
+  .sim-info,.sim-log{padding:14px}
+  .mt-main{padding:14px}
+  .mt-lessons,.mt-login{padding:18px 16px;box-shadow:4px 4px 0 #111}
+  .mt-ping-row{flex-wrap:wrap}
+  .mt-ping-row input{flex:1 1 160px;min-width:0}
+  .mt-term{overflow-x:auto;font-size:.9rem}
+  .lab-page{padding-top:104px}
+  /* footer clear of floating stacks */
+  .footer{margin-top:56px}
+  .footer-inner{padding:40px 16px 196px}
+  .footer-links{gap:14px 20px}
+  .footer-col a{line-height:1.55}
+  /* floating buttons: compact, stacked, never over each other */
+  .music-toggle{left:10px;bottom:10px;padding:8px 12px 8px 10px;font-size:12px;max-width:46vw}
+  .back-to-top{left:10px;bottom:60px;width:44px;height:44px}
+  .sfx-toggle{left:10px;bottom:112px;width:44px;height:44px}
+  .lang-toggle{right:10px;bottom:10px}
+  .lang-toggle button{padding:6px 11px;font-size:12.5px}
+  .ctf-float{right:10px;bottom:60px;padding:8px 13px;font-size:12.5px;max-width:52vw;text-align:center}
+  .install-btn{right:10px;bottom:112px;padding:8px 13px;font-size:12.5px;max-width:52vw;text-align:center}
+  .gsearch-backdrop{padding:12px 10px}
+  .gsearch-title{white-space:normal;line-height:1.45}
+  .gsearch-sub{display:none}
+}
+@media (max-width:400px){
+  .wordmark{font-size:clamp(30px,10.5vw,40px)}
+  .logo{font-size:12px}
+  .hero-chips li{padding:6px 12px;font-size:12px}
+  .footer-cols{gap:18px 14px}
+  .term-links .btn{flex:1 1 100%}
+}
