@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n.jsx'
-import { LeaderboardAd, MidPageAds, SideAds } from './Ads.jsx'
 
 /*
   DARK WORLD — Terminal simulator + command builders.
@@ -1074,8 +1073,6 @@ export default function Terminal({ onNavigate }) {
         <p className="term-warn">{labWarning}</p>
       </div>
 
-      <LeaderboardAd />
-
       {/* ---------- terminal window ---------- */}
       <div
         className="term-window"
@@ -1159,8 +1156,6 @@ export default function Terminal({ onNavigate }) {
           <a key={path} className="btn btn-ghost" href={lp(path)} onClick={go(path)}>{label}</a>
         ))}
       </div>
-
-      <MidPageAds />
 
       {/* ---------- command builders ---------- */}
       <div className="section-head term-builder-head">
@@ -1287,8 +1282,6 @@ export default function Terminal({ onNavigate }) {
           <p className="builder-warn">{labWarning}</p>
         </div>
       </div>
-
-      <SideAds />
 
       <p className="term-foot" lang={lang}>
         {L(

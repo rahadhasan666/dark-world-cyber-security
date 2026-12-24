@@ -17,7 +17,6 @@ import { VIDEOS } from './data/videos.js'
 import { FacebookIcon, MessengerIcon } from './components/icons.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
 import Achievements from './components/Achievements.jsx'
-import { LeaderboardAd, MidPageAds, NativeAd, SideAds } from './components/Ads.jsx'
 import { About, Footer } from './components/About.jsx'
 import { CHANNEL, LATEST_VIDEOS, viewsUpdatedLabel, watchUrl } from './data/videos.js'
 import { TOOLS } from './data/tools.js'
@@ -890,16 +889,13 @@ export default function App() {
           <>
             <Hero onNavigate={navigate} />
             <SubscriberBand />
-            <LeaderboardAd />
             <div className="dark-band">
               <Categories />
             </div>
             <LatestVideos onNavigate={navigate} />
             <LearnBanner onNavigate={navigate} />
             <ExploreBanner onNavigate={navigate} />
-            <NativeAd />
             <ToolsBanner onNavigate={navigate} />
-            <MidPageAds />
             <PopularVideos onNavigate={navigate} />
             <AllVideos onNavigate={navigate} />
             <BlogTeaser onNavigate={navigate} />
@@ -907,14 +903,11 @@ export default function App() {
             <FaqSection />
             <NotifyBanner />
             <MessengerBanner />
-            <SideAds />
             <About />
           </>
         )}
         {route !== 'home' && (
           <>
-            <LeaderboardAd />
-            <NativeAd />
           </>
         )}
         </div>
