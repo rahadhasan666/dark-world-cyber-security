@@ -288,9 +288,10 @@ function MusicParticles({ playing, audioRef }) {
         if (p.x < -8) p.x = W + 8
         if (p.x > W + 8) p.x = -8
         const tw = 0.55 + 0.45 * Math.sin(now / 900 * p.tw + p.ph)
-        const a = st.alpha * tw * (0.16 + pulse * 0.5)
-        const r = p.r * (1 + pulse * 0.85)
-        ctx.globalAlpha = a
+        const a = st.alpha * tw * (0.28 + pulse * 0.62)
+        const r = p.r * (1 + pulse * 1.1)
+        const col = COLORS[p.ci % COLORS.length]
+        ctx.globalAlpha = Math.min(1, a)
         ctx.fillStyle = col
         ctx.shadowColor = col
         ctx.shadowBlur = 6 + pulse * 14
