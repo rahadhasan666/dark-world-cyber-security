@@ -118,6 +118,65 @@ const SCENARIOS = [
     ] },
 ]
 
+
+// Defense simulations (Rahad-approved): pick an attack type, press Start,
+// watch firewall/IDS/WAF/rate-limit/2FA detect and BLOCK it step by step.
+// Defensive/educational only — no bypass methods, commands or targets.
+const SIMS = [
+  { id: 'sim-nmap', icon: '🔍', name: ['Nmap স্ক্যান', 'Nmap Scan'], steps: [
+    { path: ['kali','router','firewall'], hl: ['kali','firewall'], status: 'danger',
+      text: ['হ্যাকার স্ক্যান প্যাকেট পাঠাচ্ছে — কোন পোর্ট খোলা খুঁজছে।', 'The hacker sends scan packets — hunting for open ports.'],
+      log: ['⚠️ সন্দেহজনক স্ক্যান ট্রাফিক শনাক্ত', '⚠️ Suspicious scan traffic detected'] },
+    { path: ['firewall','db'], hl: ['firewall','db'], status: 'block',
+      text: ['IDS পোর্ট-স্ক্যানের প্যাটার্ন চিনে ফেলে, ফায়ারওয়াল ডাটাবেস/অ্যাডমিন পোর্টের প্যাকেট ফেলে দেয় ✕', 'IDS recognises the port-scan pattern; the firewall drops packets to database/admin ports ✕'],
+      log: ['🛡️ ফায়ারওয়ালে স্ক্যান ব্লক', '🛡️ Scan blocked at firewall'] },
+    { path: ['firewall','router'], hl: ['firewall'], status: 'block',
+      text: ['Rate-limit চালু হয় — একই ঠিকানা থেকে অতিরিক্ত প্যাকেট আর ঢুকতে পারে না।', 'Rate-limiting kicks in — excess packets from that address can no longer get in.'],
+      log: ['🚦 Rate-limit প্রয়োগ', '🚦 Rate-limit applied'] },
+    { path: ['firewall','admin'], hl: ['admin'], status: 'ok',
+      text: ['অ্যাডমিন অ্যালার্ট পায়, লগ দেখে নিশ্চিত হয় — ল্যাব নিরাপদ ✅', 'The admin gets an alert, checks the logs — lab is safe ✅'],
+      log: ['📩 অ্যাডমিনকে অ্যালার্ট পাঠানো হয়েছে', '📩 Admin alerted'] } ] },
+  { id: 'sim-msf', icon: '🎯', name: ['Metasploit ধারণা', 'Metasploit Concept'], steps: [
+    { path: ['kali','router','firewall','mail'], hl: ['kali','mail'], status: 'danger',
+      text: ['হ্যাকার পুরনো মেইল সার্ভিসের দুর্বলতায় এক্সপ্লয়েটের চেষ্টা পাঠায় (শুধু ধারণা)।', 'The hacker sends an exploit attempt at an old mail service weakness (concept only).'],
+      log: ['⚠️ অস্বাভাবিক পেলোড শনাক্ত', '⚠️ Abnormal payload detected'] },
+    { path: ['mail','firewall'], hl: ['firewall'], status: 'danger',
+      text: ['IDS সিগনেচার মিলিয়ে অ্যালার্ট দেয় — আক্রমণের ধরন চেনা গেছে।', 'IDS matches the signature and alerts — the attack type is recognised.'],
+      log: ['🚨 IDS অ্যালার্ট: পরিচিত আক্রমণ প্যাটার্ন', '🚨 IDS alert: known attack pattern'] },
+    { path: ['kali','router','firewall'], hl: ['firewall'], status: 'block',
+      text: ['ফায়ারওয়াল ওই সার্ভিসে বাইরের পথ বন্ধ করে দেয় — লাল প্যাকেট ঢালেই আটকে যায় ✕', 'The firewall closes the outside path to that service — red packets stop at the shield ✕'],
+      log: ['🛡️ এক্সপ্লয়েট ফায়ারওয়ালে ব্লক', '🛡️ Exploit blocked at firewall'] },
+    { path: ['admin','mail'], hl: ['admin','mail'], status: 'ok',
+      text: ['অ্যাডমিন সার্ভিস প্যাচ করে — দুর্বলতাই শেষ, ল্যাব নিরাপদ ✅', 'The admin patches the service — weakness gone, lab safe ✅'],
+      log: ['✅ প্যাচ সম্পন্ন, অ্যাডমিন নিশ্চিত', '✅ Patched, admin confirmed'] } ] },
+  { id: 'sim-ddos', icon: '🌊', name: ['DDoS ফ্লাড ধারণা', 'DDoS Flood Concept'], steps: [
+    { path: ['cloud','router','firewall'], hl: ['cloud','firewall'], status: 'danger',
+      text: ['হাজারো ভুয়া রিকোয়েস্টের বন্যা আসছে — সার্ভারকে ব্যস্ত করে ফেলার চেষ্টা।', 'A flood of fake requests arrives — trying to overwhelm the server.'],
+      log: ['⚠️ ট্রাফিক হঠাৎ অস্বাভাবিক বেড়েছে', '⚠️ Traffic spike detected'] },
+    { path: ['firewall','web'], hl: ['firewall','web'], status: 'block',
+      text: ['Rate-limit + ফায়ারওয়াল অতিরিক্ত ভুয়া ট্রাফিক ফেলে দেয় — লাল প্যাকেট ঢালে আটকায় ✕', 'Rate-limit + firewall drop the excess fake traffic — red packets stop at the shield ✕'],
+      log: ['🛡️ ফ্লাড ট্রাফিক ব্লক / rate-limit', '🛡️ Flood traffic blocked / rate-limited'] },
+    { path: ['user','firewall','web'], hl: ['user','web'], status: 'ok',
+      text: ['আসল ব্যবহারকারীর রিকোয়েস্ট ঠিকই পৌঁছায় — ওয়েবসাইট চালু থাকে।', 'Real user requests still get through — the website stays up.'],
+      log: ['✅ বৈধ ট্রাফিক স্বাভাবিক', '✅ Legitimate traffic normal'] },
+    { path: ['firewall','admin'], hl: ['admin'], status: 'ok',
+      text: ['অ্যাডমিন অ্যালার্ট পেয়ে মনিটর করে — আক্রমণ ব্যর্থ ✅', 'The admin is alerted and monitors — attack failed ✅'],
+      log: ['📩 অ্যাডমিনকে অ্যালার্ট পাঠানো হয়েছে', '📩 Admin alerted'] } ] },
+  { id: 'sim-pass', icon: '🔑', name: ['পাসওয়ার্ড অনুমান ধারণা', 'Password Guessing Concept'], steps: [
+    { path: ['kali','router','firewall','web'], hl: ['kali','web'], status: 'danger',
+      text: ['হ্যাকার বারবার ভুল পাসওয়ার্ড দিয়ে লগইনের চেষ্টা করছে।', 'The hacker keeps trying wrong passwords to log in.'],
+      log: ['⚠️ বারবার ব্যর্থ লগইন শনাক্ত', '⚠️ Repeated failed logins detected'] },
+    { path: ['web','firewall'], hl: ['web','firewall'], status: 'block',
+      text: ['কয়েকবার ব্যর্থ হলেই অ্যাকাউন্ট লক + rate-limit — আর চেষ্টাই করা যায় না ✕', 'After a few failures: account lockout + rate-limit — no more tries allowed ✕'],
+      log: ['🔒 লগইন লকআউট চালু', '🔒 Login lockout engaged'] },
+    { path: ['kali','router','firewall'], hl: ['firewall'], status: 'block',
+      text: ['পাসওয়ার্ড মিললেও 2FA কোড ছাড়া ঢোকা যায় না — দ্বিতীয় ঢাল আটকে দেয় ✕', 'Even a correct password cannot enter without the 2FA code — the second shield blocks it ✕'],
+      log: ['🛡️ 2FA যাচাইয়ে ব্লক', '🛡️ Blocked by 2FA check'] },
+    { path: ['web','admin'], hl: ['admin'], status: 'ok',
+      text: ['অ্যাডমিন ও ব্যবহারকারী অ্যালার্ট পায়, পাসওয়ার্ড বদলে নেয় — অ্যাকাউন্ট নিরাপদ ✅', 'Admin and user get alerts and change the password — account safe ✅'],
+      log: ['📩 অ্যালার্ট পাঠানো, পাসওয়ার্ড পরিবর্তন', '📩 Alert sent, password changed'] } ] },
+]
+
 const nodeById = (id) => NODES.find((n) => n.id === id)
 // Cable anchor height per model so lines land on the device (rack top,
 // desk monitors, router body, shield) instead of its centre/floor.
@@ -137,7 +196,8 @@ export default function Lab3d() {
   const stateRef = useRef({})
   const camRef = useRef({ yaw: -0.28, pitch: 0.72, targetYaw: -0.28, targetPitch: 0.72, zoom: 1, focus: [0, 0, 0], targetFocus: [0, 0, 0], targetZoom: 1 })
   const animRef = useRef({ stepT: 0, last: 0 })
-  const scenario = SCENARIOS.find((s) => s.id === scenarioId) || null
+  const scenario = [...SCENARIOS, ...SIMS].find((s) => s.id === scenarioId) || null
+  const [simPick, setSimPick] = useState('sim-nmap')
   const curStep = scenario ? scenario.steps[Math.min(step, scenario.steps.length - 1)] : null
 
   stateRef.current = { selected, scenario, step, playing, autoRotate, lang }
@@ -353,6 +413,27 @@ export default function Lab3d() {
         }
       }
 
+      // defense-simulation effects: shield flash on block, DDoS flood dots
+      if (st.scenario) {
+        const s2 = st.scenario.steps[Math.min(st.step, st.scenario.steps.length - 1)]
+        const fw = nodeById('firewall'); const fp = P([fw.pos[0], 1.4, fw.pos[2]])
+        if (s2.status === 'block' || s2.status === 'danger') {
+          const pulse = reduced ? 0.6 : 0.45 + 0.35 * Math.sin(now / 160)
+          ctx.save(); ctx.globalAlpha = pulse; ctx.shadowColor = '#fb923c'; ctx.shadowBlur = 34
+          ctx.strokeStyle = '#fdba74'; ctx.lineWidth = 3
+          ctx.beginPath(); ctx.arc(fp.x, fp.y, 46 + (reduced ? 0 : (now / 18) % 26), 0, Math.PI * 2); ctx.stroke()
+          ctx.font = '34px system-ui'; ctx.textAlign = 'center'; ctx.fillText('🛡️', fp.x, fp.y + 12); ctx.restore()
+        }
+        if (st.scenario.id === 'sim-ddos' && !reduced) {
+          const cl = nodeById('cloud'); const cp2 = P([cl.pos[0], 1.3, cl.pos[2]])
+          ctx.fillStyle = '#f87171'
+          for (let i = 0; i < 26; i += 1) {
+            const f = ((now / 900) + i / 26) % 1
+            const jx = Math.sin(i * 12.9) * 26; const jy = Math.cos(i * 7.7) * 20
+            ctx.beginPath(); ctx.arc(cp2.x + (fp.x - cp2.x) * f + jx * (1 - f), cp2.y + (fp.y - cp2.y) * f + jy, 2.6, 0, Math.PI * 2); ctx.fill()
+          }
+        }
+      }
       // ---- premium detailed objects (web-drawn 3D, depth sorted) ----
       const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
       const poly=(pts,fill,stroke)=>{ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.2;ctx.stroke()}}
@@ -582,6 +663,29 @@ export default function Lab3d() {
         </div>
 
         <div className="lab3d-panel">
+          <h2>🛡️ {L('ডিফেন্স সিমুলেশন', 'Defense Simulation')}</h2>
+          <div className="lab3d-scenarios">
+            {SIMS.map((s) => (
+              <button key={s.id} type="button" className={simPick === s.id ? 'on' : ''}
+                onClick={() => setSimPick(s.id)}>
+                {s.icon} {pick(s.name)}
+              </button>
+            ))}
+          </div>
+          <button type="button" className="lab3d-start" onClick={() => startScenario(simPick)}>
+            ▶ {L('সিমুলেশন শুরু', 'Start Simulation')}
+          </button>
+          {scenario && scenario.id.startsWith('sim-') && (
+            <div className="lab3d-log" aria-live="polite">
+              <strong>📋 {L('স্ট্যাটাস লগ', 'Status Log')}</strong>
+              {scenario.steps.slice(0, step + 1).map((st2, i) => (
+                <p key={i} className={i === step ? 'now' : ''}>{pick(st2.log)}</p>
+              ))}
+              {!playing && step >= scenario.steps.length - 1 && (
+                <p className="done">🏁 {L('সিমুলেশন শেষ — আক্রমণ ব্লক, ল্যাব নিরাপদ ✅', 'Simulation complete — attack blocked, lab safe ✅')}</p>
+              )}
+            </div>
+          )}
           <h2>🎬 {L('আক্রমণ বনাম প্রতিরক্ষা — সিনারিও চালাও', 'Attack vs Defence — Run a Scenario')}</h2>
           <div className="lab3d-scenarios">
             {SCENARIOS.map((s) => (
