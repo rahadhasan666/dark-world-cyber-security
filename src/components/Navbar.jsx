@@ -79,10 +79,6 @@ export default function Navbar({ onSection, onNavigate, lang, onSwitchLang }) {
           <a href="#about" onClick={section('about')}>
             {L('সম্পর্কে', 'About')}
           </a>
-          <span className="lang-toggle" role="group" aria-label="Language / ভাষা">
-            <button type="button" className={lang === 'bn' ? 'active' : ''} onClick={() => { setOpen(false); onSwitchLang('bn') }}>বাংলা</button>
-            <button type="button" className={lang === 'en' ? 'active' : ''} onClick={() => { setOpen(false); onSwitchLang('en') }}>EN</button>
-          </span>
           <a
             className="nav-cta"
             href="https://youtube.com/@darkworld45"
@@ -93,6 +89,10 @@ export default function Navbar({ onSection, onNavigate, lang, onSwitchLang }) {
           </a>
         </div>
       </div>
+          <span className="lang-toggle" role="group" aria-label="Language / ভাষা">
+            <button type="button" className={lang === 'bn' ? 'active' : ''} onClick={() => { setOpen(false); onSwitchLang('bn') }}>বাংলা</button>
+            <button type="button" className={lang === 'en' ? 'active' : ''} onClick={() => { setOpen(false); onSwitchLang('en') }}>EN</button>
+          </span>
     </nav>
   )
 }
