@@ -2677,3 +2677,7 @@ a:hover{color:var(--accent-deep)}
 .typing-result p{opacity:.85}
 .typing-result .btn{margin:8px 4px 0}
 @media (max-width:640px){.typing-passage{font-size:17px}.typing-term{padding:0 16px 18px}.typing-term .trap-term-bar{margin:0 -16px 16px}}
+
+/* Music particles: above content, below floating buttons, never blocks clicks */
+.music-particles{position:fixed;inset:0;z-index:70;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.music-particles{display:none}}

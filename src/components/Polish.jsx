@@ -7,6 +7,7 @@ import { BLOG_EN } from '../data/en.js'
 import { GLOSSARY } from '../data/glossary.js'
 import { useLang } from '../i18n.jsx'
 import { CloseIcon, SearchIcon } from './icons.jsx'
+import { THEME } from '../theme.js'
 
 // Site polish (2026-12-24): scroll progress, back-to-top, global search,
 // desktop card tilt. No Matrix rain (Rahad excluded it).
@@ -226,6 +227,94 @@ export function GlobalSearch({ onNavigate }) {
 const MUSIC_URL = 'https://github.com/rahadhasan666/dark-world-cyber-security/releases/download/v/BAILA.LENTO.Slowed.mp3'
 const MUSIC_VOL = 0.15
 
+// Music-reactive particles (2026-12-24): while the background music
+// plays, soft theme-coloured particles drift across the whole site and
+// pulse with the beat. NOTE: the GitHub release audio sends no CORS
+// headers, so routing it through a WebAudio AnalyserNode would silence
+// playback (tainted media). Instead the beat is simulated from
+// audio.currentTime (~76 BPM, slowed track), so pulses stay in sync
+// with playback position, pause/resume included.
+function MusicParticles({ playing, audioRef }) {
+  const canvasRef = useRef(null)
+  const stateRef = useRef({ alpha: 0, raf: 0, parts: [] })
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return undefined
+    const st = stateRef.current
+    const COLORS = [THEME.b, THEME.a, THEME.c, '#ffffff']
+    let W = 0; let H = 0
+
+    const resize = () => {
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1)
+      W = window.innerWidth; H = window.innerHeight
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
+      canvas.style.width = `${W}px`; canvas.style.height = `${H}px`
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      const target = Math.max(28, Math.min(90, Math.round((W * H) / 22000)))
+      while (st.parts.length < target) {
+        st.parts.push({
+          x: Math.random() * W, y: Math.random() * H,
+          r: 1 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 0.22, vy: -(0.08 + Math.random() * 0.3),
+          ph: Math.random() * Math.PI * 2, sw: 0.4 + Math.random() * 0.9,
+          c: COLORS[Math.floor(Math.random() * COLORS.length)],
+          tw: 0.5 + Math.random(),
+        })
+      }
+      st.parts.length = target
+    }
+    resize()
+    window.addEventListener('resize', resize)
+
+    const BPM = 76
+    const frame = (now) => {
+      const target = playing ? 1 : 0
+      st.alpha += (target - st.alpha) * 0.035
+      if (!playing && st.alpha < 0.01) { st.alpha = 0; ctx.clearRect(0, 0, W, H); st.raf = 0; return }
+      const t = audioRef.current ? audioRef.current.currentTime : now / 1000
+      const beat = (t * BPM) / 60
+      const kick = Math.pow(1 - (beat % 1), 2.2)
+      const half = Math.pow(1 - ((beat * 2) % 1), 3) * 0.45
+      const pulse = Math.min(1, kick + half)
+      ctx.clearRect(0, 0, W, H)
+      for (const p of st.parts) {
+        p.x += p.vx + Math.sin(now / 1600 * p.sw + p.ph) * 0.18
+        p.y += p.vy * (1 + pulse * 0.9)
+        if (p.y < -8) { p.y = H + 8; p.x = Math.random() * W }
+        if (p.x < -8) p.x = W + 8
+        if (p.x > W + 8) p.x = -8
+        const tw = 0.55 + 0.45 * Math.sin(now / 900 * p.tw + p.ph)
+        const a = st.alpha * tw * (0.16 + pulse * 0.5)
+        const r = p.r * (1 + pulse * 0.85)
+        ctx.globalAlpha = a
+        ctx.fillStyle = p.c
+        ctx.shadowColor = p.c
+        ctx.shadowBlur = 6 + pulse * 14
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill()
+      }
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0
+      st.raf = requestAnimationFrame(frame)
+    }
+    if (!document.hidden) st.raf = requestAnimationFrame(frame)
+    const onVis = () => {
+      if (document.hidden) { cancelAnimationFrame(st.raf); st.raf = 0 }
+      else if (!st.raf && (playing || st.alpha > 0)) st.raf = requestAnimationFrame(frame)
+    }
+    document.addEventListener('visibilitychange', onVis)
+    return () => {
+      cancelAnimationFrame(st.raf); st.raf = 0
+      window.removeEventListener('resize', resize)
+      document.removeEventListener('visibilitychange', onVis)
+    }
+  }, [playing, audioRef])
+
+  return <canvas ref={canvasRef} className="music-particles" aria-hidden="true" />
+}
+
 export function MusicPlayer() {
   const { L } = useLang()
   const audioRef = useRef(null)
@@ -298,6 +387,7 @@ export function MusicPlayer() {
 
   return (
     <>
+      <MusicParticles playing={playing} audioRef={audioRef} />
       <audio ref={audioRef} src={MUSIC_URL} loop preload="none" aria-hidden="true" />
       <button
         type="button"
