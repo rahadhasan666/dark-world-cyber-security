@@ -2078,3 +2078,4 @@ button.thumb:focus-visible {
 /* Blog article title centred (2026-12-24) */
 .blog-title{margin-left:auto;margin-right:auto;text-align:center}
 .blog-article .blog-date{display:block;text-align:center}
+.learn-hero h1.blog-title{margin:22px auto 14px;text-align:center;max-width:900px}
