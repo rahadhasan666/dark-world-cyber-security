@@ -3,6 +3,7 @@ import { BookIcon, CheckIcon, PlayIcon, ShieldIcon, TerminalIcon } from './icons
 import { COMMAND_GROUPS, GUIDE_SECTIONS, KALI_CLASS_VIDEO, LEARNING_PATH, TOOLS } from '../data/learning.js'
 import { useLang } from '../i18n.jsx'
 import { CMD_DESC_EN, GROUP_TITLE_EN, GUIDE_EN, LEARNING_PATH_EN, TOOL_DESC_EN } from '../data/en.js'
+import { slugOf } from '../data/toolPages.js'
 
 const descEn = (c) => CMD_DESC_EN[c.cmd] || c.desc
 
@@ -60,7 +61,7 @@ function matches(q, ...fields) {
     .every((tok) => hay.includes(tok))
 }
 
-export default function Learning() {
+export default function Learning({ onNavigate }) {
   const { L, lang, lp } = useLang()
   const [query, setQuery] = useState('')
   const [showSuggest, setShowSuggest] = useState(false)
@@ -350,6 +351,9 @@ export default function Learning() {
                       </li>
                     ))}
                   </ul>
+                  <a className="tool-guide-link" href={lp(`/learn/${slugOf(t.name)}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/learn/${slugOf(t.name)}`) }}>
+                    {L(`বিস্তারিত পড়ো — ${t.name} কী? →`, `Read guide — What is ${t.name}? →`)}
+                  </a>
                 </article>
               ))}
             </div>

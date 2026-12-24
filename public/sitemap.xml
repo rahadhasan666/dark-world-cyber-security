@@ -154,4 +154,214 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/blog/password-security"/>
     <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/nmap</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/nmap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/nmap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/nmap"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/nmap</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/nmap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/nmap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/nmap"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/metasploit</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/metasploit"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/metasploit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/metasploit"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/metasploit</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/metasploit"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/metasploit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/metasploit"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/sqlmap</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/sqlmap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/sqlmap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/sqlmap"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/sqlmap</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/sqlmap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/sqlmap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/sqlmap"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/scapy</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/scapy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/scapy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/scapy"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/scapy</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/scapy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/scapy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/scapy"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/zap</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/zap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/zap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/zap"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/zap</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/zap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/zap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/zap"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/burp-suite</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/burp-suite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/burp-suite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/burp-suite"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/burp-suite</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/burp-suite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/burp-suite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/burp-suite"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/wireshark</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/wireshark"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/wireshark"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/wireshark"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/wireshark</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/wireshark"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/wireshark"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/wireshark"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/hydra</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/hydra"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/hydra"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/hydra"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/hydra</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/hydra"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/hydra"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/hydra"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/aircrack-ng</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/aircrack-ng"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/aircrack-ng"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/aircrack-ng"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/aircrack-ng</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/aircrack-ng"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/aircrack-ng"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/aircrack-ng"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/john-the-ripper</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/john-the-ripper"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/john-the-ripper"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/john-the-ripper"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/john-the-ripper</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/john-the-ripper"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/john-the-ripper"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/john-the-ripper"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/gobuster</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/gobuster"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/gobuster"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/gobuster"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/gobuster</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/gobuster"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/gobuster"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/gobuster"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/nikto</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/nikto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/nikto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/nikto"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/nikto</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/nikto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/nikto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/nikto"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/netcat</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/netcat"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/netcat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/netcat"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/netcat</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/netcat"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/netcat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/netcat"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/wifite</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/wifite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/wifite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/wifite"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/wifite</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/wifite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/wifite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/wifite"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/learn/theharvester</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/theharvester"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/theharvester"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/theharvester"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/learn/theharvester</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/learn/theharvester"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/learn/theharvester"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/learn/theharvester"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
 </urlset>

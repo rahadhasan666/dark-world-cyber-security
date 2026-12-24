@@ -2101,3 +2101,8 @@ button.thumb:focus-visible {
 .footer-sitemap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:18px 0 6px}
 .footer-sitemap a{font-weight:700;color:inherit;text-decoration:none}
 .footer-sitemap a:hover{text-decoration:underline}
+
+/* Per-tool SEO pages (2026-12-24) */
+.tool-page-img{display:block;margin:26px auto 0;max-width:min(420px,86vw);height:auto;border-radius:18px;border:2px solid #111;background:#fff;object-fit:contain}
+.tool-can-list{line-height:1.9;font-size:17px;padding-left:22px}
+.tool-guide-link{display:inline-block;margin-top:14px;font-weight:800;color:#111;text-decoration:underline;text-underline-offset:3px}

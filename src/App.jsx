@@ -4,6 +4,9 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import Categories from './components/Categories.jsx'
 import Learning from './components/Learning.jsx'
+import ToolPage from './components/ToolPage.jsx'
+import { TOOLS as LEARN_TOOLS } from './data/learning.js'
+import { toolFaq, toolNameBySlug, toolSeo } from './data/toolPages.js'
 import Tools from './components/Tools.jsx'
 import Blog, { BlogTeaser } from './components/Blog.jsx'
 import Utilities from './components/Utilities.jsx'
@@ -59,12 +62,18 @@ const ROUTE_SEO = {
 function getRoute() {
   const path = stripLang(window.location.pathname).replace(/\/$/, '') || '/'
   if (path === '/learn') return 'learn'
+  if (path.startsWith('/learn/')) return 'learn-tool'
   if (path === '/tools') return 'tools'
   if (path === '/blog') return 'blog'
   if (path.startsWith('/blog/')) return 'blog-article'
   if (path === '/utilities') return 'utilities'
   if (path === '/') return 'home'
   return 'notfound'
+}
+
+function toolSlug() {
+  const path = stripLang(window.location.pathname).replace(/\/$/, '')
+  return path.startsWith('/learn/') ? decodeURIComponent(path.slice(7)) : null
 }
 
 function blogSlug() {
@@ -106,12 +115,20 @@ const FAQ = {
   ],
 }
 
-function applySeo(route, lang = 'bn', slug = null) {
+function applySeo(route, lang = 'bn', slug = null, tSlug = null) {
   const base = ROUTE_SEO[route] || ROUTE_SEO.home
   let seo = lang === 'en'
     ? { ...(ROUTE_SEO_EN[route] || ROUTE_SEO_EN.home), canonical: SITE + (ROUTE_SEO_EN[route] || ROUTE_SEO_EN.home).path }
     : base
   const article = route === 'blog-article' && slug ? ARTICLES.find((a) => a.slug === slug) : null
+  const tool = route === 'learn-tool' && tSlug ? LEARN_TOOLS.find((t) => t.name === toolNameBySlug(tSlug)) : null
+  if (route === 'learn-tool' && !tool) route = 'notfound'
+  if (tool) {
+    const ts = toolSeo(tool, lang)
+    seo.title = ts.title
+    seo.description = ts.description
+    seo.canonical = SITE + (lang === 'en' ? `/en/learn/${tSlug}` : `/learn/${tSlug}`)
+  }
   if (article) {
     const loc = lang === 'en' && BLOG_EN[article.slug] ? { ...article, ...BLOG_EN[article.slug] } : article
     seo.title = `${loc.title} | DARK WORLD`
@@ -121,7 +138,7 @@ function applySeo(route, lang = 'bn', slug = null) {
   document.documentElement.lang = lang
   setMeta('property', 'og:locale', lang === 'en' ? 'en_US' : 'bn_BD')
   // hreflang alternates for this route
-  const bnPath = article ? `/blog/${article.slug}` : base.canonical.replace(SITE, '') || '/'
+  const bnPath = article ? `/blog/${article.slug}` : tool ? `/learn/${tSlug}` : base.canonical.replace(SITE, '') || '/'
   const enPath = bnPath === '/' ? '/en' : `/en${bnPath}`
   for (const [hl, href] of [['bn', SITE + bnPath], ['en', SITE + enPath], ['x-default', SITE + bnPath]]) {
     let l = document.querySelector(`link[rel="alternate"][hreflang="${hl}"]`)
@@ -130,7 +147,7 @@ function applySeo(route, lang = 'bn', slug = null) {
   }
   document.title = seo.title
   setMeta('name', 'description', seo.description)
-  setMeta('property', 'og:type', article ? 'article' : 'website')
+  setMeta('property', 'og:type', article || tool ? 'article' : 'website')
   setMeta('name', 'robots', route === 'notfound' ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1')
   setMeta('property', 'og:title', seo.title)
   setMeta('property', 'og:description', seo.description)
@@ -190,6 +207,38 @@ function applySeo(route, lang = 'bn', slug = null) {
             { '@type': 'ListItem', position: 1, name: 'DARK WORLD', item: SITE + (lang === 'en' ? '/en' : '/') },
             { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Blog' : 'ব্লগ', item: SITE + (lang === 'en' ? '/en/blog' : '/blog') },
             { '@type': 'ListItem', position: 3, name: loc.title, item: seo.canonical },
+          ],
+        },
+      ],
+    }
+  } else if (tool) {
+    data = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'TechArticle',
+          headline: seo.title,
+          description: seo.description,
+          inLanguage: lang,
+          datePublished: '2026-12-24',
+          dateModified: '2026-12-24',
+          mainEntityOfPage: seo.canonical,
+          image: SITE + (tool.img || '/og-image.jpg'),
+          author: { '@type': 'Person', name: 'Rahad Hasan', url: 'https://rahadhasan.iam.bd' },
+          publisher: { '@id': `${SITE}/#org` },
+          about: { '@type': 'SoftwareApplication', name: tool.name, applicationCategory: 'SecurityApplication', operatingSystem: 'Kali Linux' },
+        },
+        {
+          '@type': 'FAQPage',
+          inLanguage: lang,
+          mainEntity: toolFaq(tool, lang).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'DARK WORLD', item: SITE + (lang === 'en' ? '/en' : '/') },
+            { '@type': 'ListItem', position: 2, name: 'Learning', item: SITE + (lang === 'en' ? '/en/learn' : '/learn') },
+            { '@type': 'ListItem', position: 3, name: tool.name, item: seo.canonical },
           ],
         },
       ],
@@ -462,7 +511,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    applySeo(route, lang, route === 'blog-article' ? blogSlug() : null)
+    applySeo(route, lang, route === 'blog-article' ? blogSlug() : null, route === 'learn-tool' ? toolSlug() : null)
   }, [route, lang])
 
   // Persisted language: if the visitor chose English before and lands on a
@@ -516,10 +565,12 @@ export default function App() {
       <div className="orb orb-b" aria-hidden="true" />
       <Navbar onSection={goSection} onNavigate={navigate} lang={lang} onSwitchLang={switchLang} />
       <main>
-        {route === 'notfound' ? (
+        {route === 'notfound' || (route === 'learn-tool' && !toolNameBySlug(toolSlug())) ? (
           <NotFound onNavigate={navigate} />
+        ) : route === 'learn-tool' && toolNameBySlug(toolSlug()) ? (
+          <ToolPage slug={toolSlug()} onNavigate={navigate} />
         ) : route === 'learn' ? (
-          <Learning />
+          <Learning onNavigate={navigate} />
         ) : route === 'tools' ? (
           <Tools />
         ) : route === 'blog' || route === 'blog-article' ? (

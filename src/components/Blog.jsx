@@ -5,6 +5,15 @@ import { PlayIcon } from './icons.jsx'
 import { useLang } from '../i18n.jsx'
 import { BLOG_EN } from '../data/en.js'
 
+const ARTICLE_TOOLS = {
+  'kali-basic-commands': [['nmap', 'Nmap'], ['netcat', 'Netcat']],
+  'sqlmap-lab-guide': [['sqlmap', 'SQLMap'], ['burp-suite', 'Burp Suite']],
+  'scapy-intro': [['scapy', 'Scapy'], ['wireshark', 'Wireshark']],
+  'wifi-security-aircrack': [['aircrack-ng', 'Aircrack-ng'], ['wifite', 'Wifite']],
+  'phishing-awareness': [['theharvester', 'theHarvester']],
+  'password-security': [['john-the-ripper', 'John the Ripper'], ['hydra', 'Hydra']],
+}
+
 function local(a, lang) {
   if (lang !== 'en' || !BLOG_EN[a.slug]) return a
   return { ...a, ...BLOG_EN[a.slug] }
@@ -71,6 +80,11 @@ export default function Blog({ slug, onNavigate }) {
             <a className="btn btn-ghost" href={lp('/learn')} onClick={(e) => { e.preventDefault(); onNavigate('/learn') }}>
               {L('Learning পেজে কমান্ড শেখো', 'Learn Commands on the Learning Page')}
             </a>
+            {(ARTICLE_TOOLS[article.slug] || []).map(([ts, tn]) => (
+              <a key={ts} className="btn btn-ghost" href={lp(`/learn/${ts}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/learn/${ts}`) }}>
+                {L(`${tn} কী? — টুল গাইড`, `What is ${tn}? — Tool Guide`)}
+              </a>
+            ))}
             <a className="btn btn-ghost" href={lp('/tools')} onClick={(e) => { e.preventDefault(); onNavigate('/tools') }}>
               {L('ফ্রি টুলস ডাউনলোড', 'Download Free Tools')}
             </a>
