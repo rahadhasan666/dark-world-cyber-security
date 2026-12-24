@@ -99,7 +99,23 @@ export default function Hero() {
         DARK WORLD<span className="wordmark-dot">.</span>
       </h1>
 
-      <div className="hero-stage hero-minimal">
+      <div className="hero-stage">
+        <div className="hero-side hero-side-left">
+          <div className="hero-users">
+            <span className="avatar-stack" aria-hidden="true">
+              <span>R</span>
+              <span>DW</span>
+              <span>K</span>
+            </span>
+            <b>{CHANNEL.subscribers}+</b>
+            <small>Subscribers on YouTube</small>
+          </div>
+          <p className="hero-intro">
+            The cybersecurity channel that keeps your learning in flow — Kali Linux, ethical
+            hacking and cyber awareness, in Bangla.
+          </p>
+        </div>
+
         <div className="hero-photo-wrap">
           <div className="hero-photo-glow" aria-hidden="true" />
           <img
@@ -109,20 +125,28 @@ export default function Hero() {
             loading="eager"
           />
         </div>
-        <div className="hero-users hero-users-pill">
-          <span className="avatar-stack" aria-hidden="true">
-            <span>R</span>
-            <span>DW</span>
-            <span>K</span>
-          </span>
-          <b>{CHANNEL.subscribers}+</b>
-          <small>Subscribers on YouTube</small>
+
+        <div className="hero-side hero-side-right">
+          <ul className="hero-list">
+            <li>
+              Kali Linux <span>/01</span>
+            </li>
+            <li>
+              Free Tools <span>/02</span>
+            </li>
+            <li>
+              Bangla Tutorials <span>/03</span>
+            </li>
+          </ul>
+          <a
+            className="how-btn"
+            href={watchUrl(latest.id)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ▶ How it works?
+          </a>
         </div>
-        <ul className="hero-list hero-chips">
-          <li>Kali Linux</li>
-          <li>Free Tools</li>
-          <li>Bangla Tutorials</li>
-        </ul>
       </div>
 
       <div className="tagline" aria-live="polite">

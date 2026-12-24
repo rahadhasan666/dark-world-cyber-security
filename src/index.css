@@ -2060,3 +2060,17 @@ button.thumb:focus-visible {
   .hero-sub{font-size:15px}
   .tagline{font-size:13px}
 }
+
+/* Navbar overflow fix (2026-12-24): compact links, hamburger earlier */
+.nav-inner{max-width:1240px}
+.nav-links a{font-size:13px;padding:7px 10px}
+.nav-cta{padding:8px 16px !important}
+.logo{font-size:15px}
+@media (max-width:1280px){.logo-accent{display:none}}
+@media (max-width:1024px){
+  .nav-toggle{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;background:#fff;border:1px solid #ececec;border-radius:20px;flex-direction:column;align-items:stretch;gap:0;padding:10px 12px;box-shadow:var(--shadow-lg)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 10px;border-radius:12px;font-size:15px}
+  .nav-cta{text-align:center;margin-top:8px}
+}
