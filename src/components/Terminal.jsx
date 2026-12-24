@@ -349,6 +349,51 @@ const TOOL_USAGE = {
   metasploit: ['Metasploit Framework — start it with: msfconsole'],
 }
 
+
+/* -------- line helpers, banner, welcome, copy button -------- */
+
+let lineId = 0
+const mkLine = (type, text) => ({ id: ++lineId, type, text })
+
+const BANNER = `
+ ____    _    ____  _  __ __        _____  ____  _     ____
+|  _ \\  / \\  |  _ \\| |/ / \\ \\      / / _ \\|  _ \\| |   |  _ \\
+| | | |/ _ \\ | |_) | ' /   \\ \\ /\\ / / | | | |_) | |   | | | |
+| |_| / ___ \\|  _ <| . \\    \\ V  V /| |_| |  _ <| |___| |_| |
+|____/_/   \\_\\_| \\_\\_|\\_\\    \\_/\\_/  \\___/|_| \\_\\_____|____/
+        DARK WORLD | CYBER SECURITY — LEARN | EXPLORE | SECURE
+`
+
+function welcomeLines(L) {
+  return [
+    mkLine('sys', BANNER.trim()),
+    mkLine('out', L(
+      'স্বাগতম! এটা DARK WORLD টার্মিনাল সিমুলেটর (ডেমো) — আসল কোনো কমান্ড চলে না।',
+      'Welcome! This is the DARK WORLD terminal simulator (demo) — no real command runs.')),
+    mkLine('out', L(
+      "'help' লিখলে সব কমান্ড দেখবে। ট্রাই করো: ls, mkdir test, nano notes.txt, git clone, nmap, neofetch",
+      "Type 'help' to see all commands. Try: ls, mkdir test, nano notes.txt, git clone, nmap, neofetch")),
+  ]
+}
+
+function CopyButton({ text }) {
+  const { L } = useLang()
+  const [copied, setCopied] = useState(false)
+  return (
+    <button
+      type="button"
+      className="builder-copy"
+      onClick={() => {
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {})
+        setCopied(true)
+        window.setTimeout(() => setCopied(false), 1600)
+      }}
+    >
+      {copied ? L('✔ কপি হয়েছে', '✔ Copied') : L('কপি করো', 'Copy')}
+    </button>
+  )
+}
+
 /* ---------------- main component ---------------- */
 
 export default function Terminal({ onNavigate }) {
