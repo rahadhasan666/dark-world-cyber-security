@@ -2443,3 +2443,20 @@ input,textarea,[contenteditable="true"],.term-body,.term-input,.nano-body{cursor
   .hero-particle{opacity:.5}
   .hero-glass{transition:none}
 }
+
+/* Hero scroll-trap fix + true full-display hero (2026-12-24)
+   Root cause: .hero{overflow-x:hidden} made overflow-y compute to auto,
+   turning the hero into its own scroll container that swallowed the
+   mouse wheel. overflow-x:clip clips without creating a scroller. */
+html,body{overflow-x:clip}
+.hero{overflow-x:clip;overflow-y:visible}
+.hero-bg,.hero-orbs,.hero-particles,.hero-shape,.hero-ring,.hero-orb,.hero-particle,.hero-photo-glow{pointer-events:none}
+@media (min-width:1025px){
+  .hero{max-width:none;width:100%;min-height:calc(100svh - 92px);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    padding:56px clamp(40px,4vw,84px) 64px;margin:0}
+  .hero-bg,.hero-orbs,.hero-particles{border-radius:0}
+  .hero-stage{width:min(1680px,100%)}
+  .hero .stats{width:min(1100px,100%)}
+  .wordmark{font-size:clamp(90px,11vw,210px)}
+}
