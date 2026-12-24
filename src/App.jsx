@@ -24,7 +24,7 @@ import { TOOLS } from './data/tools.js'
 import { ARTICLES } from './data/blog.js'
 import { BLOG_EN } from './data/en.js'
 import { LangContext, langFromPath, stripLang, useLang } from './i18n.jsx'
-import { BackToTop, GlobalSearch, ScrollProgress, useCardTilt } from './components/Polish.jsx'
+import { BackToTop, GlobalSearch, MusicPlayer, ScrollProgress, useCardTilt } from './components/Polish.jsx'
 
 const SITE = 'https://www.darkworld.cv'
 
@@ -751,6 +751,7 @@ export default function App() {
       </main>
       <Footer onNavigate={navigate} />
       <BackToTop />
+      <MusicPlayer />
       <GlobalSearch onNavigate={navigate} />
     </div>
     </LangContext.Provider>

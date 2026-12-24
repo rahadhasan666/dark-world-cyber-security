@@ -212,3 +212,96 @@ export function GlobalSearch({ onNavigate }) {
     </div>
   )
 }
+
+// Background music (2026-12-24): low-volume loop, starts on first user
+// interaction (browser autoplay rule), floating toggle bottom-left.
+const MUSIC_URL = 'https://github.com/rahadhasan666/dark-world-cyber-security/releases/download/v/BAILA.LENTO.Slowed.mp3'
+const MUSIC_VOL = 0.15
+
+export function MusicPlayer() {
+  const { L } = useLang()
+  const audioRef = useRef(null)
+  const fadeRef = useRef(0)
+  const [playing, setPlaying] = useState(false)
+  const [off, setOff] = useState(() => {
+    try { return localStorage.getItem('dw-music') === 'off' } catch { return false }
+  })
+
+  const fadeTo = (target, done) => {
+    const audio = audioRef.current
+    if (!audio) return
+    clearInterval(fadeRef.current)
+    const step = target > audio.volume ? 0.01 : -0.03
+    fadeRef.current = setInterval(() => {
+      const next = audio.volume + step
+      if ((step > 0 && next >= target) || (step < 0 && next <= target)) {
+        audio.volume = target
+        clearInterval(fadeRef.current)
+        if (done) done()
+      } else {
+        audio.volume = Math.max(0, Math.min(1, next))
+      }
+    }, 120)
+  }
+
+  const start = () => {
+    const audio = audioRef.current
+    if (!audio || !audio.paused) return
+    audio.volume = 0
+    audio.play().then(() => { setPlaying(true); fadeTo(MUSIC_VOL) }).catch(() => {})
+  }
+
+  const stop = () => {
+    const audio = audioRef.current
+    if (!audio) return
+    fadeTo(0, () => { audio.pause(); setPlaying(false) })
+  }
+
+  // Autoplay with sound is blocked until the visitor interacts —
+  // start smoothly on the first click/tap/keypress anywhere.
+  useEffect(() => {
+    if (off) return undefined
+    const onFirst = (e) => {
+      if (e.target?.closest?.('.music-toggle')) return
+      start()
+      cleanup()
+    }
+    const cleanup = () => {
+      window.removeEventListener('pointerdown', onFirst)
+      window.removeEventListener('keydown', onFirst)
+    }
+    window.addEventListener('pointerdown', onFirst)
+    window.addEventListener('keydown', onFirst)
+    return cleanup
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [off])
+
+  const toggle = () => {
+    if (playing) {
+      stop()
+      setOff(true)
+      try { localStorage.setItem('dw-music', 'off') } catch { /* ignore */ }
+    } else {
+      setOff(false)
+      try { localStorage.setItem('dw-music', 'on') } catch { /* ignore */ }
+      start()
+    }
+  }
+
+  return (
+    <>
+      <audio ref={audioRef} src={MUSIC_URL} loop preload="none" aria-hidden="true" />
+      <button
+        type="button"
+        className={`music-toggle${playing ? ' playing' : ''}`}
+        onClick={toggle}
+        aria-label={playing ? L('মিউজিক অফ করো', 'Music Off') : L('মিউজিক চালু করো', 'Music On')}
+        title={playing ? L('মিউজিক অফ করো', 'Music Off') : L('মিউজিক চালু করো', 'Music On')}
+      >
+        <span className="music-eq" aria-hidden="true"><i /><i /><i /><i /></span>
+        <span className="music-note" aria-hidden="true">♪</span>
+        <span className="music-label">{playing ? L('মিউজিক অফ করো', 'Music Off') : L('মিউজিক চালু করো', 'Music On')}</span>
+      </button>
+    </>
+  )
+}
