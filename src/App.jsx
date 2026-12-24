@@ -94,6 +94,10 @@ function getRoute() {
   if (path.startsWith('/glossary/')) return 'glossary-term'
   if (path.startsWith('/video/')) return 'video'
   if (path === '/') return 'home'
+  // Fun trap (2026-12-24): admin/config probing gets a playful
+  // AI-agent warning instead of the friendly 404.
+  const probe = `${window.location.pathname}${window.location.search}`.toLowerCase()
+  if (/(admin|wp-login|login|phpmyadmin|\.env|\.git|config|cpanel|xmlrpc|wp-content|wp-includes|shell|backup|dashboard|panel|\.sql|\.bak|passwd|credentials|secret)/.test(probe)) return 'trap'
   return 'notfound'
 }
 
@@ -203,7 +207,7 @@ function applySeo(route, lang = 'bn', slug = null, tSlug = null, gSlug = null, v
   document.title = seo.title
   setMeta('name', 'description', seo.description)
   setMeta('property', 'og:type', article || tool ? 'article' : 'website')
-  setMeta('name', 'robots', route === 'notfound' ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1')
+  setMeta('name', 'robots', (route === 'notfound' || route === 'trap') ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1')
   setMeta('property', 'og:title', seo.title)
   setMeta('property', 'og:description', seo.description)
   setMeta('property', 'og:url', seo.canonical)
@@ -553,6 +557,22 @@ function FaqSection() {
   )
 }
 
+function TrapPage({ onNavigate }) {
+  const { L, lp } = useLang()
+  return (
+    <section className="section trap-page">
+      <div className="trap-term" role="alert">
+        <div className="trap-term-bar"><span /><span /><span /><em>ai-agent@darkworld: ~/trap</em></div>
+        <p className="trap-line">$ probe detected → access denied</p>
+        <h1>এই ওয়েবসাইট AI এজেন্ট দ্বারা নিয়ন্ত্রিত, কোনো হিউম্যান দ্বারা না 🤖</h1>
+        <p className="trap-big">তোর রাস্তা মাপ, এখান থেকে চলে যা!</p>
+        <p className="trap-sub">{L('এখানে কোনো অ্যাডমিন প্যানেল নেই — শেখার জিনিস আছে। সাইবার সিকিউরিটি শিখতে চাইলে হোমপেজ থেকে শুরু করো।', 'There is no admin panel here — only things to learn. Want cybersecurity? Start from the homepage.')}</p>
+        <a className="btn btn-primary trap-btn" href={lp('/')} onClick={(e) => { e.preventDefault(); onNavigate('/') }}>{L('🏠 হোমপেজে ফিরে যাও', '🏠 Back to Home')}</a>
+      </div>
+    </section>
+  )
+}
+
 function NotFound({ onNavigate }) {
   const { L, lp } = useLang()
   const go = (p) => (e) => { e.preventDefault(); onNavigate(p) }
@@ -696,7 +716,9 @@ export default function App() {
       <Navbar onSection={goSection} onNavigate={navigate} lang={lang} onSwitchLang={switchLang} />
       <main>
         <div className="page-transition" key={`${route}-${blogSlug() || toolSlug() || glossarySlug() || videoId() || ''}-${lang}`}>
-        {route === 'notfound' || (route === 'learn-tool' && !toolNameBySlug(toolSlug())) || (route === 'glossary-term' && !GLOSSARY.some((g) => g.slug === glossarySlug())) || (route === 'video' && !VIDEOS.some((v) => v.id === videoId())) ? (
+        {route === 'trap' ? (
+          <TrapPage onNavigate={navigate} />
+        ) : route === 'notfound' || (route === 'learn-tool' && !toolNameBySlug(toolSlug())) || (route === 'glossary-term' && !GLOSSARY.some((g) => g.slug === glossarySlug())) || (route === 'video' && !VIDEOS.some((v) => v.id === videoId())) ? (
           <NotFound onNavigate={navigate} />
         ) : route === 'learn-tool' && toolNameBySlug(toolSlug()) ? (
           <ToolPage slug={toolSlug()} onNavigate={navigate} />
