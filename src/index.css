@@ -2460,3 +2460,21 @@ html,body{overflow-x:clip}
   .hero .stats{width:min(1100px,100%)}
   .wordmark{font-size:clamp(90px,11vw,210px)}
 }
+
+/* Hero colour reaches the very top (2026-12-24): hero is pulled up
+   under the floating navbar pill (negative margin = navbar height +
+   its sticky offset), with equal extra top padding so hero content
+   stays exactly where it was. Gradient now starts with the theme
+   colour at the top instead of white, so the area behind/above the
+   navbar follows the per-reload theme. Navbar (z-50, white pill)
+   floats readable over it; sticky/shrink unchanged. */
+.hero{margin-top:-92px;padding-top:140px}
+.hero-premium .hero-bg{background:
+  radial-gradient(640px 340px at 16% 0%,var(--hero-glow),transparent 68%),
+  radial-gradient(600px 360px at 86% 0%,var(--hero-glow),transparent 68%),
+  radial-gradient(700px 420px at 50% 105%,rgba(11,11,11,.07),transparent 65%),
+  linear-gradient(180deg,var(--hero-soft) 0%,#fff 52%,var(--hero-soft) 92%,#fff 100%);
+  background-size:130% 130%,130% 130%,130% 130%,100% 100%}
+@media (min-width:1025px){
+  .hero{min-height:100svh;padding-top:148px}
+}
