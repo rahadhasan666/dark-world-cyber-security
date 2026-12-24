@@ -69,6 +69,12 @@ export function useCardTilt() {
       if (!card) { reset(); return }
       if (current && current !== card) reset()
       current = card
+      // CTF/quiz panels: no corner tilt (Rahad, 2026-12-24) — zoom forward only.
+      if (card.matches('.ctf-card, .quiz-card')) {
+        card.classList.add('tilting')
+        card.style.transform = 'scale(1.025) translateY(-3px)'
+        return
+      }
       const r = card.getBoundingClientRect()
       const x = (e.clientX - r.left) / r.width - 0.5
       const y = (e.clientY - r.top) / r.height - 0.5

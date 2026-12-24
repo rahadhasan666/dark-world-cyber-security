@@ -2614,6 +2614,9 @@ a:hover{color:var(--accent-deep)}
 .ctf-scorebar .strength-bar{margin:14px 0 8px}
 .ctf-scorebar .btn{margin:8px 4px 0}
 .ctf-card.solved{border-color:var(--accent-c);background:var(--accent-soft)}
+/* CTF/quiz cards: zoom-forward hover, NO 3D corner tilt (Rahad 2026-12-24) */
+.ctf-card,.quiz-card{transition:transform .25s ease,box-shadow .25s ease}
+.ctf-card.tilting,.quiz-card.tilting{transition:transform .25s ease,box-shadow .25s ease}
 .ctf-pts{float:right;background:var(--accent-b);border:2px solid var(--ink);border-radius:999px;
   padding:2px 10px;font-size:12px;font-weight:900}
 .ctf-data{word-break:break-all;white-space:pre-wrap}

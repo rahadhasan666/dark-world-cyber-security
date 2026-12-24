@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../i18n.jsx'
 import { THEME } from '../theme.js'
 
@@ -148,6 +148,25 @@ export default function Ctf() {
   const quizDone = Object.keys(answers).length
   const quizScore = QUIZ.reduce((s, q, i) => s + (answers[i] === q[5] ? 10 : 0), 0)
 
+  // Auto-download score image the moment quiz/CTF is finished in this
+  // session (Rahad, 2026-12-24). Baseline = saved progress on mount, so
+  // revisiting an already-finished game does NOT re-download. Manual
+  // button remains as fallback. Play-again resets, so refinish re-triggers.
+  const prevDone = useRef(null)
+  useEffect(() => {
+    const now = { quiz: quizDone, ctf: solved.length }
+    if (prevDone.current === null) { prevDone.current = now; return }
+    const prev = prevDone.current
+    prevDone.current = now
+    if (prev.quiz < QUIZ.length && now.quiz === QUIZ.length) {
+      downloadScoreImage({ L, title: L('🧠 কুইজ স্কোর', '🧠 Quiz Score'), score: quizScore, total: QUIZ.length * 10, pct: Math.round(quizScore / (QUIZ.length * 10) * 100) })
+    }
+    if (prev.ctf < CHALLENGES.length && now.ctf === CHALLENGES.length) {
+      downloadScoreImage({ L, title: L('🏴 CTF স্কোর', '🏴 CTF Score'), score: ctfScore, total: TOTAL_PTS, pct: Math.round(ctfScore / TOTAL_PTS * 100) })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quizDone, solved.length])
+
   function submit(ch) {
     const val = (inputs[ch.id] || '').trim()
     if (val === ch.flag) {
@@ -233,7 +252,7 @@ export default function Ctf() {
             {QUIZ.map((q, i) => {
               const picked = answers[i]
               return (
-                <article key={i} className="tool-card util-card">
+                <article key={i} className="tool-card util-card quiz-card">
                   <h3>{i + 1}. {L(q[0][0], q[0][1])}</h3>
                   <div className="quiz-opts">
                     {[1, 2, 3, 4].map((oi) => {
