@@ -96,14 +96,15 @@ export default function Hero({ onNavigate }) {
   const typed = useTypewriter(lang)
   const latest = LATEST_VIDEOS[0]
   return (
-    <header className="hero" id="top">
-      <div className="badge">{L('🇧🇩 BANGLA CYBERSECURITY CHANNEL', '🇧🇩 CYBERSECURITY CHANNEL FROM BANGLADESH')}</div>
-      <h1 className="wordmark">
+    <header className="hero hero-premium" id="top">
+      <div className="hero-bg" aria-hidden="true"><span className="hero-shape hs-1" /><span className="hero-shape hs-2" /><span className="hero-shape hs-3" /><span className="hero-ring" /></div>
+      <div className="badge hero-anim ha-1">{L('🇧🇩 BANGLA CYBERSECURITY CHANNEL', '🇧🇩 CYBERSECURITY CHANNEL FROM BANGLADESH')}</div>
+      <h1 className="wordmark hero-anim ha-2">
         DARK WORLD<span className="wordmark-dot">.</span>
       </h1>
 
       <div className="hero-stage">
-        <div className="hero-side hero-side-left">
+        <div className="hero-side hero-side-left hero-anim ha-3">
           <div className="hero-users">
             <span className="avatar-stack" aria-hidden="true">
               <span>R</span>
@@ -118,7 +119,7 @@ export default function Hero({ onNavigate }) {
           </p>
         </div>
 
-        <div className="hero-photo-wrap">
+        <div className="hero-photo-wrap hero-anim ha-4">
           <div className="hero-photo-glow" aria-hidden="true" />
           <img
             className="hero-photo"
@@ -128,7 +129,7 @@ export default function Hero({ onNavigate }) {
           />
         </div>
 
-        <div className="hero-side hero-side-right">
+        <div className="hero-side hero-side-right hero-anim ha-5">
           <ul className="hero-list">
             <li>
               Kali Linux <span>/01</span>
@@ -151,14 +152,14 @@ export default function Hero({ onNavigate }) {
         </div>
       </div>
 
-      <div className="tagline" aria-live="polite">
+      <div className="tagline hero-anim ha-6" aria-live="polite">
         <span>{typed}</span>
         <span className="caret" />
       </div>
-      <p className="hero-sub">
+      <p className="hero-sub hero-anim ha-7">
         {L('বাংলায় সাইবার সিকিউরিটি শেখো — Kali Linux, Ethical Hacking, Cyber Awareness — একদম শুরু থেকে, সহজ ভাষায়, নিজের ল্যাবে নিরাপদে প্র্যাকটিস করে।', 'Learn cybersecurity — Kali Linux, Ethical Hacking, Cyber Awareness — from zero, in simple language, practising safely in your own lab.')}
       </p>
-      <div className="btn-row">
+      <div className="btn-row hero-anim ha-8">
         <a
           className="btn btn-primary"
           href={CHANNEL.url}

@@ -695,20 +695,20 @@ export default function App() {
             <div className="dark-band">
               <Categories />
             </div>
+            <LatestVideos onNavigate={navigate} />
             <LearnBanner onNavigate={navigate} />
             <ExploreBanner onNavigate={navigate} />
             <NativeAd />
             <ToolsBanner onNavigate={navigate} />
-            <LatestVideos onNavigate={navigate} />
             <MidPageAds />
             <PopularVideos onNavigate={navigate} />
             <AllVideos onNavigate={navigate} />
-            <Achievements />
             <BlogTeaser onNavigate={navigate} />
+            <Achievements />
+            <FaqSection />
             <NotifyBanner />
             <MessengerBanner />
             <SideAds />
-            <FaqSection />
             <About />
           </>
         )}
