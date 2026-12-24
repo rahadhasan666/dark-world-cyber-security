@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { GithubIcon, YoutubeIcon } from './icons.jsx'
 import { CHANNEL, LATEST_VIDEOS, watchUrl } from '../data/videos.js'
 import { useLang } from '../i18n.jsx'
+import { THEME } from '../theme.js'
 
 const PHRASES = [
   'LEARN  |  EXPLORE  |  SECURE',
@@ -9,31 +10,8 @@ const PHRASES = [
   'KALI LINUX  •  ETHICAL HACKING  •  CYBER AWARENESS',
 ]
 
-/* Premium colour themes — one is picked at random on every page load,
-   so the DARK wordmark + hero glow/ring/badge/buttons change together
-   in a matching ("matching matching") colour each visit. */
-const HERO_THEMES = [
-  { name: 'lime', a: '#e4fb7a', b: '#c6f135', c: '#7fb80a', glow: 'rgba(198,241,53,.55)', glowSoft: 'rgba(198,241,53,.28)', ring: 'rgba(156,203,29,.55)', soft: '#f2f9d8' },
-  { name: 'cyan', a: '#a5f3fc', b: '#22d3ee', c: '#0369a1', glow: 'rgba(34,211,238,.5)', glowSoft: 'rgba(34,211,238,.26)', ring: 'rgba(8,145,178,.55)', soft: '#e0f7fd' },
-  { name: 'violet', a: '#ddd6fe', b: '#a78bfa', c: '#6d28d9', glow: 'rgba(167,139,250,.55)', glowSoft: 'rgba(167,139,250,.28)', ring: 'rgba(124,58,237,.5)', soft: '#efe9fe' },
-  { name: 'orange', a: '#fed7aa', b: '#fb923c', c: '#c2410c', glow: 'rgba(251,146,60,.5)', glowSoft: 'rgba(251,146,60,.26)', ring: 'rgba(234,88,12,.5)', soft: '#fff1e2' },
-  { name: 'pink', a: '#fbcfe8', b: '#f472b6', c: '#be185d', glow: 'rgba(244,114,182,.5)', glowSoft: 'rgba(244,114,182,.26)', ring: 'rgba(219,39,119,.5)', soft: '#fde7f1' },
-  { name: 'gold', a: '#fde68a', b: '#fbbf24', c: '#b45309', glow: 'rgba(251,191,36,.55)', glowSoft: 'rgba(251,191,36,.28)', ring: 'rgba(217,119,6,.55)', soft: '#fef3d8' },
-]
-
-function pickHeroTheme() {
-  try {
-    const last = Number(window.sessionStorage.getItem('dw-hero-theme'))
-    let idx = Math.floor(Math.random() * HERO_THEMES.length)
-    if (Number.isInteger(last) && HERO_THEMES.length > 1) {
-      while (idx === last) idx = Math.floor(Math.random() * HERO_THEMES.length)
-    }
-    window.sessionStorage.setItem('dw-hero-theme', String(idx))
-    return HERO_THEMES[idx]
-  } catch {
-    return HERO_THEMES[Math.floor(Math.random() * HERO_THEMES.length)]
-  }
-}
+/* Colour theme comes from ../theme.js — picked once per load,
+   shared by hero + whole site. */
 
 /* Floating sparkles — fixed layout so they never jump between renders */
 const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
@@ -131,7 +109,7 @@ export default function Hero({ onNavigate }) {
   const { L, lang, lp } = useLang()
   const typed = useTypewriter(lang)
   const latest = LATEST_VIDEOS[0]
-  const [theme] = useState(pickHeroTheme)
+  const theme = THEME
   const headerRef = useRef(null)
   const rafRef = useRef(0)
 

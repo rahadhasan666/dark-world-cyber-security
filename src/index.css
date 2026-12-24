@@ -2478,3 +2478,86 @@ html,body{overflow-x:clip}
 @media (min-width:1025px){
   .hero{min-height:100svh;padding-top:148px}
 }
+
+/* Site-wide theme per refresh + premium cursor (2026-12-24)
+   theme.js remaps --lime/--lime-deep/--lime-soft + --accent-* on
+   <html> once per load; everything below follows automatically. */
+:root{--accent-a:#e4fb7a;--accent-b:#c6f135;--accent-c:#7fb80a;--accent-deep:#5c8a06;
+  --accent-glow:rgba(198,241,53,.55);--accent-glow-soft:rgba(198,241,53,.28);
+  --accent-ring:rgba(156,203,29,.55);--accent-soft:#f2f9d8}
+/* scrollbar + selection in theme colour */
+html{scrollbar-color:var(--accent-c) #ececec}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#ececec}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent-b),var(--accent-c));border-radius:8px;border:2.5px solid #ececec}
+::-webkit-scrollbar-thumb:hover{background:var(--accent-c)}
+/* click ripple follows theme */
+.click-ripple{border-color:var(--accent-ring);box-shadow:0 0 0 1px var(--accent-glow-soft),inset 0 0 12px var(--accent-glow-soft)}
+.click-drop{background:radial-gradient(circle,var(--accent-glow),var(--accent-glow-soft) 70%,transparent)}
+/* floating controls follow theme */
+.lang-toggle{border:2px solid var(--ink)}
+.lang-toggle button.active{background:linear-gradient(120deg,var(--accent-a),var(--accent-b));color:var(--ink)}
+.back-to-top{color:var(--accent-b);box-shadow:0 12px 32px var(--accent-glow-soft)}
+.back-to-top:hover{background:var(--accent-b);color:var(--ink)}
+.music-toggle{box-shadow:0 12px 32px var(--accent-glow-soft)}
+.music-toggle:hover{background:var(--accent-b);color:var(--ink)}
+.scroll-progress span{background:linear-gradient(90deg,var(--accent-c),var(--accent-b));box-shadow:0 0 12px var(--accent-glow)}
+.chip.active{background:var(--accent-b)}
+.chip:hover{border-color:var(--accent-c);background:var(--accent-soft)}
+/* card hover highlight + links */
+.video-card:hover,.tool-card:hover,.blog-card:hover,.card:hover{border-color:var(--accent-c);box-shadow:0 22px 48px var(--accent-glow-soft)}
+a:hover{color:var(--accent-deep)}
+.nav a:hover,.footer a:hover{color:var(--accent-deep)}
+.btn-terminal{box-shadow:0 10px 26px var(--accent-glow-soft)}
+@keyframes term-pulse{0%,100%{box-shadow:0 10px 26px var(--accent-glow-soft)}50%{box-shadow:0 10px 40px var(--accent-glow)}}
+:focus-visible{outline:3px solid var(--accent-ring);outline-offset:2px}
+
+/* --- Premium modern sword cursor (desktop pointer:fine only) --- */
+.dw-cursor,.dw-cursor-ring{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;opacity:0}
+.dw-cursor{margin:-2px 0 0 -2px;filter:drop-shadow(0 3px 8px var(--accent-glow));transition:opacity .25s ease}
+.dw-cursor svg{display:block;transition:transform .22s cubic-bezier(.2,1.4,.4,1)}
+.dw-cursor.show,.dw-cursor-ring.show{opacity:1}
+.dw-cursor.hide,.dw-cursor-ring.hide{opacity:0}
+.dw-blade-a{stop-color:var(--accent-a)}
+.dw-blade-b{stop-color:var(--accent-b)}
+.dw-blade-c{stop-color:var(--accent-c)}
+.dw-pommel{fill:var(--accent-b)}
+/* hover interactive: sword tilts + brightens (pointer morph) */
+.dw-cursor.hot svg{transform:rotate(-16deg) scale(1.14)}
+.dw-cursor.hot{filter:drop-shadow(0 0 14px var(--accent-glow)) brightness(1.12)}
+.dw-cursor.press svg{transform:scale(.82) rotate(6deg)}
+/* trailing ring */
+.dw-cursor-ring{width:34px;height:34px;border-radius:50%;border:2px solid var(--accent-ring);
+  box-shadow:0 0 16px var(--accent-glow-soft),inset 0 0 10px var(--accent-glow-soft);
+  transition:opacity .25s ease,width .25s cubic-bezier(.2,1.4,.4,1),height .25s cubic-bezier(.2,1.4,.4,1),border-color .2s ease,background .2s ease}
+.dw-cursor-dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;
+  background:var(--accent-c);opacity:0;transform:scale(.4);transition:opacity .2s ease,transform .25s cubic-bezier(.2,1.6,.4,1)}
+.dw-cursor-ring.hot{width:54px;height:54px;border-color:var(--accent-b);background:var(--accent-glow-soft)}
+.dw-cursor-ring.hot .dw-cursor-dot{opacity:1;transform:scale(1)}
+.dw-cursor-ring.press{width:24px;height:24px}
+/* hide native cursor only while custom is active; text areas keep it */
+@media (hover:hover) and (pointer:fine){
+  html.dw-cursor-on body,html.dw-cursor-on a,html.dw-cursor-on button,
+  html.dw-cursor-on [role="button"],html.dw-cursor-on summary,html.dw-cursor-on label,
+  html.dw-cursor-on select,html.dw-cursor-on .btn,html.dw-cursor-on .card,
+  html.dw-cursor-on .video-card{cursor:none}
+  html.dw-cursor-on input,html.dw-cursor-on textarea,
+  html.dw-cursor-on [contenteditable="true"],html.dw-cursor-on .term-body,
+  html.dw-cursor-on .term-input,html.dw-cursor-on .nano-body{cursor:text}
+}
+/* copy-button click: spark burst + checkmark + button pop */
+.cursor-copy-burst{position:fixed;z-index:10001;width:0;height:0;pointer-events:none}
+.ccb-check{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font-style:normal;font-weight:900;
+  font-size:19px;color:var(--accent-deep);text-shadow:0 0 12px var(--accent-glow);
+  animation:ccb-check-pop .8s cubic-bezier(.2,1.6,.4,1) forwards}
+.ccb-spark{position:absolute;left:0;top:0;width:7px;height:7px;margin:-3.5px;border-radius:2px;
+  background:var(--accent-b);box-shadow:0 0 10px var(--accent-glow);
+  animation:ccb-spark-fly .7s cubic-bezier(.16,.8,.3,1) forwards}
+@keyframes ccb-check-pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}35%{transform:translate(-50%,-70%) scale(1.25);opacity:1}100%{transform:translate(-50%,-150%) scale(1);opacity:0}}
+@keyframes ccb-spark-fly{0%{transform:rotate(var(--ang)) translateX(4px) scale(1);opacity:1}100%{transform:rotate(var(--ang)) translateX(42px) scale(.2) rotate(160deg);opacity:0}}
+.copy-pop{animation:copy-pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes copy-pop{0%{transform:scale(1)}40%{transform:scale(1.18);background:var(--accent-b);color:var(--ink)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .dw-cursor,.dw-cursor-ring,.cursor-copy-burst{display:none}
+  .copy-pop{animation:none}
+}

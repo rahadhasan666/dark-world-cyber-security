@@ -25,6 +25,7 @@ import { ARTICLES } from './data/blog.js'
 import { BLOG_EN } from './data/en.js'
 import { LangContext, langFromPath, stripLang, useLang } from './i18n.jsx'
 import { BackToTop, GlobalSearch, MusicPlayer, ScrollProgress, useCardTilt } from './components/Polish.jsx'
+import Cursor from './components/Cursor.jsx'
 
 const SITE = 'https://www.darkworld.cv'
 
@@ -688,6 +689,7 @@ export default function App() {
     <LangContext.Provider value={lang}>
     <div className="app">
       <ScrollProgress />
+      <Cursor />
       <GravityCanvas />
       <div className="orb orb-a" aria-hidden="true" />
       <div className="orb orb-b" aria-hidden="true" />
