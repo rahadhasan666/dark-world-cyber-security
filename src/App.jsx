@@ -610,6 +610,10 @@ function NotFound({ onNavigate }) {
 
 export default function App() {
   const [route, setRoute] = useState(getRoute)
+  // NOTE: lang MUST be declared before the hooks below that read it
+  // (useScrollParallax) — using it earlier throws a TDZ ReferenceError
+  // and blanks the whole app after the splash (2026-12-24 bug).
+  const [lang, setLang] = useState(() => langFromPath(window.location.pathname))
   useCardTilt()
   useMagneticSpotlight()
   useScrollParallax(`${route}-${lang}`)
@@ -625,7 +629,6 @@ export default function App() {
     }, 650)
     return () => window.clearTimeout(t)
   }, [])
-  const [lang, setLang] = useState(() => langFromPath(window.location.pathname))
 
   // Legacy hash URLs (#/tools, #/learn) -> real paths, no reload.
   useEffect(() => {
@@ -691,7 +694,13 @@ export default function App() {
   useEffect(() => {
     let io
     let mo
+    let safety
     const t = window.setTimeout(() => {
+      // Fail-safe: no IntersectionObserver -> show everything.
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'))
+        return
+      }
       io = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -701,8 +710,16 @@ export default function App() {
             }
           }
         },
-        { threshold: 0.12 },
+        // threshold 0: tall sections (taller than viewport) must still reveal.
+        { threshold: 0, rootMargin: '0px 0px -4% 0px' },
       )
+      // Fail-safe: anything already on screen must never stay invisible,
+      // even if the observer somehow misses it.
+      safety = window.setTimeout(() => {
+        document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible')
+        })
+      }, 1600)
       let queued = false
       const observeAll = () => {
         queued = false
@@ -716,6 +733,7 @@ export default function App() {
     }, 60)
     return () => {
       window.clearTimeout(t)
+      window.clearTimeout(safety)
       if (mo) mo.disconnect()
       if (io) io.disconnect()
     }

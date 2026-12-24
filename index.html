@@ -105,6 +105,10 @@
       @media (prefers-reduced-motion:reduce){#dw-loader img,#dw-loader span::after{animation:none}}
     </style>
     <div id="dw-loader" aria-hidden="true"><img src="/logo.jpg" alt="" /><b><i>DARK</i> WORLD</b><span></span></div>
+    <script>
+      // Splash fail-safe: remove it even if the app bundle fails to load/run.
+      setTimeout(function () { var e = document.getElementById('dw-loader'); if (e) e.remove() }, 3500)
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <!-- Adsterra Popunder (supplied by Rahad, 2026-12-24) -->
