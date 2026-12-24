@@ -125,6 +125,7 @@ export const COMMAND_GROUPS = [
 export const TOOLS = [
   {
     name: 'Nmap',
+    img: '/tools/nmap.webp',
     tag: 'Network Scanner',
     desc: 'নেটওয়ার্কে কোন ডিভাইস আছে, কোন পোর্ট খোলা — এটা খুঁজে বের করার সবচেয়ে জনপ্রিয় টুল। শেখার শুরু এখান থেকেই।',
     install: 'sudo apt install nmap',
@@ -136,6 +137,7 @@ export const TOOLS = [
   },
   {
     name: 'Metasploit',
+    img: '/tools/metasploit.png',
     tag: 'Exploitation Framework',
     desc: 'দুর্বলতা খুঁজে বের করে টেস্ট করার ফ্রেমওয়ার্ক — শুধু নিজের ল্যাবের দুর্বল VM-এ প্র্যাকটিস করো।',
     install: 'sudo apt install metasploit-framework',
@@ -150,6 +152,7 @@ export const TOOLS = [
   },
   {
     name: 'SQLMap',
+    img: '/tools/sqlmap.webp',
     tag: 'SQL Injection Testing',
     desc: 'ওয়েবসাইটে SQL Injection দুর্বলতা আছে কি না টেস্ট করার টুল — শুধু নিজের টেস্ট সাইটে (localhost) ব্যবহার করো। নিচের ধাপগুলো একটার পর একটা: প্রথমে দুর্বলতা আছে কি না, তারপর ডাটাবেস → টেবিল → কলাম → ডেটা।',
     install: 'sudo apt install sqlmap',
@@ -173,6 +176,7 @@ export const TOOLS = [
   },
   {
     name: 'Scapy',
+    img: '/tools/scapy.png',
     tag: 'Packet Crafting & Network Analysis',
     desc: 'Scapy হলো Python দিয়ে তৈরি নেটওয়ার্ক টুল — নিজে হাতে নেটওয়ার্ক প্যাকেট বানানো, পাঠানো, ধরা (sniff) আর বিশ্লেষণ করা যায়। Wireshark যেখানে শুধু প্যাকেট দেখে, Scapy সেখানে প্যাকেট তৈরি করতেও পারে — তাই এটি শক্তিশালী, আবার বিপজ্জনকও: ভুল বা খারাপ উদ্দেশ্যে ব্যবহারে নেটওয়ার্কে ভুয়া (spoofed) প্যাকেট পাঠানো, অন্যের ট্রাফিক শোনা, এমনকি সার্ভিস ব্যাহত করা সম্ভব। সেজন্য শুধু নিজের ল্যাব নেটওয়ার্কে (নিজের রাউটার/VM) প্র্যাকটিস করো, অন্যের নেটওয়ার্কে কখনো নয়।',
     install: 'sudo apt install python3-scapy',
@@ -193,6 +197,7 @@ export const TOOLS = [
   },
   {
     name: 'OWASP ZAP',
+    img: '/tools/zap.png',
     tag: 'Web Vulnerability Scanner',
     desc: 'ওয়েবসাইটের নিরাপত্তা দুর্বলতা স্ক্যান করার ফ্রি টুল — নিজের লোকাল সাইট স্ক্যান করে শেখো।',
     install: 'sudo apt install zaproxy',
@@ -204,6 +209,7 @@ export const TOOLS = [
   },
   {
     name: 'Burp Suite',
+    img: '/tools/burp.webp',
     tag: 'Web Proxy & Testing',
     desc: 'ব্রাউজার আর ওয়েবসাইটের মাঝখানে বসে রিকোয়েস্ট দেখা আর বদলানোর টুল — ওয়েব হ্যাকিং শেখার মূল হাতিয়ার।',
     install: 'sudo apt install burpsuite',
@@ -215,6 +221,7 @@ export const TOOLS = [
   },
   {
     name: 'Wireshark',
+    img: '/tools/wireshark.png',
     tag: 'Network Analyzer',
     desc: 'নেটওয়ার্ক দিয়ে কী ডেটা যাচ্ছে তা ধরে বিশ্লেষণ করার টুল — প্যাকেট কীভাবে কাজ করে বুঝতে সেরা।',
     install: 'sudo apt install wireshark',
@@ -226,6 +233,7 @@ export const TOOLS = [
   },
   {
     name: 'Hydra',
+    img: '/tools/hydra.jpg',
     tag: 'Login Testing',
     desc: 'লগইন পেজে দুর্বল পাসওয়ার্ড টেস্ট করার টুল — শুধু নিজের ল্যাবের সার্ভারে, নিজের অ্যাকাউন্টে ব্যবহার করো।',
     install: 'sudo apt install hydra',
@@ -236,13 +244,21 @@ export const TOOLS = [
   },
   {
     name: 'Aircrack-ng',
+    img: '/tools/aircrack.webp',
     tag: 'WiFi Security Testing',
-    desc: 'নিজের Wi-Fi নেটওয়ার্কের নিরাপত্তা টেস্ট করার টুল — অন্যের Wi-Fi-তে কখনো ব্যবহার করবে না।',
+    desc: 'Kali-র Wi-Fi টেস্টিং স্যুট — একটা টুল না, কয়েকটা টুলের পরিবার: airmon-ng (মনিটর মোড), airodump-ng (নেটওয়ার্ক দেখা ও প্যাকেট ধরা), aireplay-ng (প্যাকেট পাঠানো), aircrack-ng (ধরা হ্যান্ডশেক থেকে নিজের পাসওয়ার্ডের শক্তি যাচাই)। এটা দিয়ে বোঝা যায় তোমার Wi-Fi পাসওয়ার্ড কতটা শক্তিশালী, কোন এনক্রিপশন (WEP/WPA/WPA2) চলছে, আর কারা তোমার নেটওয়ার্কে যুক্ত আছে। দুর্বল পাসওয়ার্ড হলে হ্যান্ডশেক ধরে অফলাইনে ভাঙা সম্ভব — তাই শক্তিশালী পাসওয়ার্ড আর WPA2/WPA3 জরুরি। শুধু নিজের Wi-Fi-তে টেস্ট করো, অন্যের Wi-Fi-তে কখনো নয়।',
     install: 'sudo apt install aircrack-ng',
     commands: [
-      { cmd: 'sudo airmon-ng start wlan0', desc: 'Wi-Fi কার্ডকে মনিটর মোডে নেবে' },
-      { cmd: 'sudo airodump-ng wlan0mon', desc: 'আশেপাশের Wi-Fi নেটওয়ার্কগুলো দেখাবে' },
+      { cmd: 'iwconfig', desc: 'তোমার Wi-Fi কার্ডের নাম (wlan0) আর অবস্থা দেখাবে — প্রথম ধাপ' },
+      { cmd: 'sudo airmon-ng check kill', desc: 'মনিটর মোডে বাধা দেওয়া প্রসেসগুলো বন্ধ করবে' },
+      { cmd: 'sudo airmon-ng start wlan0', desc: 'Wi-Fi কার্ডকে মনিটর মোডে নেবে (নাম হবে wlan0mon)' },
+      { cmd: 'sudo airodump-ng wlan0mon', desc: 'আশেপাশের Wi-Fi নেটওয়ার্ক, চ্যানেল, এনক্রিপশন আর সিগন্যাল দেখাবে (Ctrl+C দিয়ে থামাও)' },
+      { cmd: 'sudo airodump-ng -c 6 --bssid AA:BB:CC:DD:EE:FF -w mywifi wlan0mon', desc: 'শুধু নিজের রাউটারের (BSSID) প্যাকেট ধরে mywifi ফাইলে সেভ করবে — চ্যানেল নম্বর নিজেরটা দাও' },
+      { cmd: 'sudo aireplay-ng --deauth 5 -a AA:BB:CC:DD:EE:FF wlan0mon', desc: 'নিজের রাউটারে deauth প্যাকেট পাঠিয়ে হ্যান্ডশেক ধরার সুযোগ বানাবে — শুধু নিজের নেটওয়ার্কে, অন্যেরটায় এটা আক্রমণ' },
+      { cmd: 'aircrack-ng mywifi-01.cap', desc: 'ধরা ফাইলে হ্যান্ডশেক আছে কি না যাচাই করবে' },
+      { cmd: 'aircrack-ng -w /usr/share/wordlists/rockyou.txt mywifi-01.cap', desc: 'ওয়ার্ডলিস্ট দিয়ে নিজের পাসওয়ার্ড ভাঙা যায় কি না টেস্ট — ভাঙলে বুঝবে পাসওয়ার্ড বদলাতে হবে' },
       { cmd: 'sudo airmon-ng stop wlan0mon', desc: 'মনিটর মোড বন্ধ করে স্বাভাবিক অবস্থায় ফেরাবে' },
+      { cmd: 'sudo systemctl restart NetworkManager', desc: 'Wi-Fi আবার স্বাভাবিকভাবে চালু করবে' },
     ],
   },
 ]

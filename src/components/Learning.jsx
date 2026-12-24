@@ -138,6 +138,14 @@ export default function Learning() {
         <div className="tools-grid">
           {TOOLS.map((t) => (
             <article key={t.name} className="tool-card">
+              {t.img && (
+                <img
+                  className="tool-img"
+                  src={t.img}
+                  alt={`${t.name} logo`}
+                  loading="lazy"
+                />
+              )}
               <div className="tool-head">
                 <div>
                   <h3>{t.name}</h3>
