@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import { CATEGORIES } from '../data/videos.js'
 import { ICONS } from './icons.jsx'
+import { useLang } from '../i18n.jsx'
+import { CATEGORY_EN } from '../data/en.js'
 
 function tilt(e) {
   const card = e.currentTarget
@@ -15,13 +17,14 @@ function resetTilt(e) {
 }
 
 export default function Categories() {
+  const { L, lang } = useLang()
   const wrapRef = useRef(null)
   return (
     <section className="section" id="learn">
       <div className="section-head reveal">
         <span className="kicker">LEARN</span>
-        <h2>এই চ্যানেলে কী কী শিখবে?</h2>
-        <p>একটাই লক্ষ্য — বাংলায় সাইবার সিকিউরিটি শেখা, হাতে-কলমে, নিরাপদে।</p>
+        <h2>{L('এই চ্যানেলে কী কী শিখবে?', 'What Will You Learn Here?')}</h2>
+        <p>{L('একটাই লক্ষ্য — বাংলায় সাইবার সিকিউরিটি শেখা, হাতে-কলমে, নিরাপদে।', 'One goal — learn cybersecurity hands-on, safely.')}</p>
       </div>
       <div className="grid" ref={wrapRef}>
         {CATEGORIES.map((cat, i) => {
@@ -37,8 +40,8 @@ export default function Categories() {
                 <Icon />
               </div>
               <h3>{cat.title}</h3>
-              <p>{cat.text}</p>
-              <span className="card-note">{cat.note}</span>
+              <p>{lang === 'en' ? (CATEGORY_EN[cat.title]?.text || cat.text) : cat.text}</p>
+              <span className="card-note">{lang === 'en' ? (CATEGORY_EN[cat.title]?.note || cat.note) : cat.note}</span>
             </article>
           )
         })}

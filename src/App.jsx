@@ -14,6 +14,7 @@ import { LeaderboardAd, MidPageAds, NativeAd, SideAds } from './components/Ads.j
 import { About, Footer } from './components/About.jsx'
 import { CHANNEL, LATEST_VIDEOS, viewsUpdatedLabel, watchUrl } from './data/videos.js'
 import { TOOLS } from './data/tools.js'
+import { LangContext, langFromPath, stripLang, useLang } from './i18n.jsx'
 
 const SITE = 'https://dark-world-cyber-security.vercel.app'
 
@@ -54,7 +55,7 @@ const ROUTE_SEO = {
 }
 
 function getRoute() {
-  const path = window.location.pathname.replace(/\/$/, '') || '/'
+  const path = stripLang(window.location.pathname).replace(/\/$/, '') || '/'
   if (path === '/learn') return 'learn'
   if (path === '/tools') return 'tools'
   if (path === '/blog') return 'blog'
@@ -64,7 +65,7 @@ function getRoute() {
 }
 
 function blogSlug() {
-  const path = window.location.pathname.replace(/\/$/, '')
+  const path = stripLang(window.location.pathname).replace(/\/$/, '')
   return path.startsWith('/blog/') ? decodeURIComponent(path.slice(6)) : null
 }
 
@@ -79,8 +80,29 @@ function setMeta(attr, key, value) {
   el.setAttribute('content', value)
 }
 
-function applySeo(route) {
-  const seo = ROUTE_SEO[route] || ROUTE_SEO.home
+const ROUTE_SEO_EN = {
+  home: { title: 'DARK WORLD Cyber Security | Kali Linux Tutorials, Ethical Hacking & Free Tools', description: 'DARK WORLD Cyber Security — learn cybersecurity: Kali Linux, ethical hacking and cyber awareness tutorials, plus free tools (APK, ISO, ZIP) to download. LEARN | EXPLORE | SECURE — Rahad Hasan.', path: '/en' },
+  tools: { title: 'Free Tools — APK, ISO, ZIP Free Download | DARK WORLD Cyber Security', description: 'The DARK WORLD free tools store — DARK TOOLS, SEO Analyzer, Win10 Lite ISO and more APK, ISO, ZIP files, one-click free download straight from GitHub.', path: '/en/tools' },
+  blog: { title: 'Blog — Cybersecurity Guides | DARK WORLD', description: 'Written guides on Kali Linux, SQLMap, Scapy, Wi-Fi security, phishing awareness and password security — the DARK WORLD blog.', path: '/en/blog' },
+  utilities: { title: 'Utility Tools — Password Checker, Hash, Base64, IP Checker | DARK WORLD', description: 'Free in-browser utilities: password strength checker, SHA hash generator, Base64 encode/decode, IP and DNS checker.', path: '/en/utilities' },
+  learn: { title: 'Cyber Security Learning — Kali Linux Commands & Tool Guides | DARK WORLD', description: 'Learn cybersecurity from zero — Kali Linux basic commands and guides to Nmap, Metasploit, SQLMap and more, with copyable commands.', path: '/en/learn' },
+}
+
+function applySeo(route, lang = 'bn') {
+  const base = ROUTE_SEO[route] || ROUTE_SEO.home
+  const seo = lang === 'en'
+    ? { ...(ROUTE_SEO_EN[route] || ROUTE_SEO_EN.home), canonical: SITE + (ROUTE_SEO_EN[route] || ROUTE_SEO_EN.home).path }
+    : base
+  document.documentElement.lang = lang
+  setMeta('property', 'og:locale', lang === 'en' ? 'en_US' : 'bn_BD')
+  // hreflang alternates for this route
+  const bnPath = base.canonical.replace(SITE, '') || '/'
+  const enPath = bnPath === '/' ? '/en' : `/en${bnPath}`
+  for (const [hl, href] of [['bn', SITE + bnPath], ['en', SITE + enPath], ['x-default', SITE + bnPath]]) {
+    let l = document.querySelector(`link[rel="alternate"][hreflang="${hl}"]`)
+    if (!l) { l = document.createElement('link'); l.rel = 'alternate'; l.hreflang = hl; document.head.appendChild(l) }
+    l.href = href
+  }
   document.title = seo.title
   setMeta('name', 'description', seo.description)
   setMeta('property', 'og:title', seo.title)
@@ -146,26 +168,26 @@ function applySeo(route) {
 }
 
 function ToolsBanner({ onNavigate }) {
+  const { L, lp } = useLang()
   return (
     <section className="section">
       <div className="learn-banner reveal">
         <div className="learn-banner-text">
           <span className="kicker">NEW • FREE TOOLS STORE</span>
-          <h2>ফ্রি টুলস — এক ক্লিকে ডাউনলোড</h2>
+          <h2>{L('ফ্রি টুলস — এক ক্লিকে ডাউনলোড', 'Free Tools — One-Click Download')}</h2>
           <p>
-            DARK WORLD-এর তৈরি অ্যাপ আর টুল — DARK TOOLS, SEO Analyzer, Win10 Lite ISO সহ সবকিছু
-            সম্পূর্ণ ফ্রি, সরাসরি GitHub থেকে।
+            {L('DARK WORLD-এর তৈরি অ্যাপ আর টুল — DARK TOOLS, SEO Analyzer, Win10 Lite ISO সহ সবকিছু সম্পূর্ণ ফ্রি, সরাসরি GitHub থেকে।', 'Apps and tools by DARK WORLD — DARK TOOLS, SEO Analyzer, Win10 Lite ISO and more, completely free, straight from GitHub.')}
           </p>
         </div>
         <a
           className="btn btn-primary"
-          href="/tools"
+          href={lp('/tools')}
           onClick={(e) => {
             e.preventDefault()
             onNavigate('/tools')
           }}
         >
-          টুলস দেখো
+          {L('টুলস দেখো', 'See Tools')}
         </a>
       </div>
     </section>
@@ -173,6 +195,7 @@ function ToolsBanner({ onNavigate }) {
 }
 
 function MessengerBanner() {
+  const { L } = useLang()
   return (
     <section className="section">
       <div className="messenger-banner reveal">
@@ -181,10 +204,9 @@ function MessengerBanner() {
         </span>
         <div className="messenger-banner-text">
           <span className="kicker">JOIN THE COMMUNITY • MESSENGER</span>
-          <h2>আমাদের Messenger গ্রুপে জয়েন করুন</h2>
+          <h2>{L('আমাদের Messenger গ্রুপে জয়েন করুন', 'Join Our Messenger Group')}</h2>
           <p>
-            সাইবার সিকিউরিটি শিখুন এবং আমাদের সঙ্গে সরাসরি কানেক্টেড থাকুন — নতুন ভিডিও,
-            টিপস আর প্রশ্নোত্তর, সব এক জায়গায়।
+            {L('সাইবার সিকিউরিটি শিখুন এবং আমাদের সঙ্গে সরাসরি কানেক্টেড থাকুন — নতুন ভিডিও, টিপস আর প্রশ্নোত্তর, সব এক জায়গায়।', 'Learn cybersecurity and stay directly connected with us — new videos, tips and Q&A, all in one place.')}
           </p>
         </div>
         <a
@@ -193,7 +215,7 @@ function MessengerBanner() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <MessengerIcon /> Messenger গ্রুপে জয়েন করুন
+          <MessengerIcon /> {L('Messenger গ্রুপে জয়েন করুন', 'Join Messenger Group')}
         </a>
       </div>
       <div className="facebook-card reveal">
@@ -202,7 +224,7 @@ function MessengerBanner() {
         </span>
         <div className="facebook-card-text">
           <strong>h4x007</strong>
-          <span>Facebook-এ ফলো করুন</span>
+          <span>{L('Facebook-এ ফলো করুন', 'Follow on Facebook')}</span>
         </div>
         <a
           className="btn btn-primary"
@@ -218,26 +240,26 @@ function MessengerBanner() {
 }
 
 function LearnBanner({ onNavigate }) {
+  const { L, lp } = useLang()
   return (
     <section className="section">
       <div className="learn-banner reveal">
         <div className="learn-banner-text">
           <span className="kicker">NEW • CYBER SECURITY LEARNING</span>
-          <h2>একদম শুরু থেকে শেখো — বেসিক গাইড</h2>
+          <h2>{L('একদম শুরু থেকে শেখো — বেসিক গাইড', 'Learn From Zero — Beginner Guide')}</h2>
           <p>
-            Kali Linux-এর বেসিক কমান্ড থেকে Nmap, Metasploit, SQLMap-এর মতো গুরুত্বপূর্ণ টুলগুলোর
-            ব্যবহার — বাংলায়, ধাপে ধাপে, কপি করার মতো কমান্ডসহ।
+            {L('Kali Linux-এর বেসিক কমান্ড থেকে Nmap, Metasploit, SQLMap-এর মতো গুরুত্বপূর্ণ টুলগুলোর ব্যবহার — বাংলায়, ধাপে ধাপে, কপি করার মতো কমান্ডসহ।', 'From Kali Linux basic commands to important tools like Nmap, Metasploit and SQLMap — step by step, with copyable commands.')}
           </p>
         </div>
         <a
           className="btn btn-primary"
-          href="/learn"
+          href={lp('/learn')}
           onClick={(e) => {
             e.preventDefault()
             onNavigate('/learn')
           }}
         >
-          শেখা শুরু করো
+          {L('শেখা শুরু করো', 'Start Learning')}
         </a>
       </div>
     </section>
@@ -245,16 +267,17 @@ function LearnBanner({ onNavigate }) {
 }
 
 function SubscriberBand() {
+  const { L } = useLang()
   return (
     <section className="section">
       <div className="subscriber-band reveal">
         <div>
           <span className="kicker">CHANNEL STATS</span>
-          <h2>{CHANNEL.subscribers}+ সাবস্ক্রাইবার • {CHANNEL.totalVideos} ভিডিও • {CHANNEL.totalViews.toLocaleString()}+ ভিউ</h2>
-          <p>সর্বশেষ আপডেট: {viewsUpdatedLabel()} (প্রতি ঘণ্টায় সিঙ্ক হয়)</p>
+          <h2>{CHANNEL.subscribers}+ {L('সাবস্ক্রাইবার', 'subscribers')} • {CHANNEL.totalVideos} {L('ভিডিও', 'videos')} • {CHANNEL.totalViews.toLocaleString()}+ {L('ভিউ', 'views')}</h2>
+          <p>{L('সর্বশেষ আপডেট:', 'Last updated:')} {viewsUpdatedLabel()} {L('(প্রতি ঘণ্টায় সিঙ্ক হয়)', '(syncs hourly)')}</p>
         </div>
         <a className="btn btn-primary" href={`${CHANNEL.url}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer">
-          Subscribe করো
+          {L('Subscribe করো', 'Subscribe')}
         </a>
       </div>
     </section>
@@ -262,20 +285,21 @@ function SubscriberBand() {
 }
 
 function NotifyBanner() {
+  const { L } = useLang()
   return (
     <section className="section">
       <div className="learn-banner reveal">
         <div className="learn-banner-text">
-          <span className="kicker">নতুন ভিডিওর খবর পাও</span>
-          <h2>নতুন ভিডিও এলে সবার আগে জানো</h2>
-          <p>YouTube-এ Subscribe করে বেল আইকন চালু করো, আর Messenger গ্রুপে জয়েন করো — নতুন ভিডিও ও টিপস সরাসরি পেয়ে যাবে।</p>
+          <span className="kicker">{L('নতুন ভিডিওর খবর পাও', 'NEW VIDEO ALERTS')}</span>
+          <h2>{L('নতুন ভিডিও এলে সবার আগে জানো', 'Be First to Know About New Videos')}</h2>
+          <p>{L('YouTube-এ Subscribe করে বেল আইকন চালু করো, আর Messenger গ্রুপে জয়েন করো — নতুন ভিডিও ও টিপস সরাসরি পেয়ে যাবে।', 'Subscribe on YouTube, turn on the bell, and join the Messenger group — new videos and tips straight to you.')}</p>
         </div>
         <div className="btn-row">
           <a className="btn btn-primary" href={`${CHANNEL.url}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer">
             YouTube Subscribe
           </a>
           <a className="btn btn-ghost" href={MESSENGER_GROUP_URL} target="_blank" rel="noopener noreferrer">
-            <MessengerIcon /> Messenger গ্রুপ
+            <MessengerIcon /> {L('Messenger গ্রুপ', 'Messenger Group')}
           </a>
         </div>
       </div>
@@ -285,6 +309,7 @@ function NotifyBanner() {
 
 export default function App() {
   const [route, setRoute] = useState(getRoute)
+  const [lang, setLang] = useState(() => langFromPath(window.location.pathname))
 
   // Legacy hash URLs (#/tools, #/learn) -> real paths, no reload.
   useEffect(() => {
@@ -297,22 +322,49 @@ export default function App() {
   }, [])
 
   function navigate(path) {
-    if (window.location.pathname !== path) {
-      window.history.pushState(null, '', path)
+    // Keep the active language: internal paths get /en prefix in English.
+    let target = path
+    if (lang === 'en' && !path.startsWith('/en')) target = path === '/' ? '/en' : `/en${path}`
+    if (lang === 'bn' && path.startsWith('/en')) target = stripLang(path)
+    if (window.location.pathname !== target) {
+      window.history.pushState(null, '', target)
     }
     setRoute(getRoute())
     window.scrollTo(0, 0)
   }
 
+  function switchLang(next) {
+    try { window.localStorage.setItem('dw-lang', next) } catch { /* ignore */ }
+    const bare = stripLang(window.location.pathname)
+    const target = next === 'en' ? (bare === '/' ? '/en' : `/en${bare}`) : bare
+    window.history.pushState(null, '', target)
+    setLang(next)
+    setRoute(getRoute())
+  }
+
   useEffect(() => {
-    const onPop = () => setRoute(getRoute())
+    const onPop = () => { setRoute(getRoute()); setLang(langFromPath(window.location.pathname)) }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
   useEffect(() => {
-    applySeo(route === 'blog-article' ? 'blog' : route)
-  }, [route])
+    applySeo(route === 'blog-article' ? 'blog' : route, lang)
+  }, [route, lang])
+
+  // Persisted language: if the visitor chose English before and lands on a
+  // Bangla URL, take them to the English version of the same page.
+  useEffect(() => {
+    try {
+      if (langFromPath(window.location.pathname) === 'bn' && window.localStorage.getItem('dw-lang') === 'en') {
+        const bare = stripLang(window.location.pathname)
+        window.history.replaceState(null, '', bare === '/' ? '/en' : `/en${bare}`)
+        setLang('en')
+        setRoute(getRoute())
+      }
+    } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     let io
@@ -344,11 +396,12 @@ export default function App() {
   }
 
   return (
+    <LangContext.Provider value={lang}>
     <div className="app">
       <GravityCanvas />
       <div className="orb orb-a" aria-hidden="true" />
       <div className="orb orb-b" aria-hidden="true" />
-      <Navbar onSection={goSection} onNavigate={navigate} />
+      <Navbar onSection={goSection} onNavigate={navigate} lang={lang} onSwitchLang={switchLang} />
       <main>
         {route === 'learn' ? (
           <Learning />
@@ -390,5 +443,6 @@ export default function App() {
       </main>
       <Footer />
     </div>
+    </LangContext.Provider>
   )
 }

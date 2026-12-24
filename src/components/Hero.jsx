@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { GithubIcon, YoutubeIcon } from './icons.jsx'
 import { CHANNEL, LATEST_VIDEOS, watchUrl } from '../data/videos.js'
+import { useLang } from '../i18n.jsx'
 
 const PHRASES = [
   'LEARN  |  EXPLORE  |  SECURE',
@@ -8,19 +9,20 @@ const PHRASES = [
   'KALI LINUX  •  ETHICAL HACKING  •  CYBER AWARENESS',
 ]
 
-function useTypewriter() {
+function useTypewriter(lang = 'bn') {
   const [text, setText] = useState('')
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setText(PHRASES[0])
       return undefined
     }
-    let pi = 0
+    let pi = lang === 'en' ? 0 : 0
     let ci = 0
     let deleting = false
     let timer = 0
     function step() {
-      const full = PHRASES[pi]
+      const list = lang === 'en' ? [PHRASES[0], PHRASES[2]] : PHRASES
+    const full = list[pi % list.length]
       if (!deleting) {
         ci += 1
         setText(full.slice(0, ci))
@@ -35,7 +37,7 @@ function useTypewriter() {
         setText(full.slice(0, ci))
         if (ci === 0) {
           deleting = false
-          pi = (pi + 1) % PHRASES.length
+          pi = (pi + 1) % list.length
           timer = window.setTimeout(step, 350)
           return
         }
@@ -44,7 +46,7 @@ function useTypewriter() {
     }
     timer = window.setTimeout(step, 400)
     return () => window.clearTimeout(timer)
-  }, [])
+  }, [lang])
   return text
 }
 
@@ -90,11 +92,12 @@ function Counter({ target, suffix = '' }) {
 }
 
 export default function Hero() {
-  const typed = useTypewriter()
+  const { L, lang } = useLang()
+  const typed = useTypewriter(lang)
   const latest = LATEST_VIDEOS[0]
   return (
     <header className="hero" id="top">
-      <div className="badge">🇧🇩 BANGLA CYBERSECURITY CHANNEL</div>
+      <div className="badge">{L('🇧🇩 BANGLA CYBERSECURITY CHANNEL', '🇧🇩 CYBERSECURITY CHANNEL FROM BANGLADESH')}</div>
       <h1 className="wordmark">
         DARK WORLD<span className="wordmark-dot">.</span>
       </h1>
@@ -111,8 +114,7 @@ export default function Hero() {
             <small>Subscribers on YouTube</small>
           </div>
           <p className="hero-intro">
-            The cybersecurity channel that keeps your learning in flow — Kali Linux, ethical
-            hacking and cyber awareness, in Bangla.
+            {L('The cybersecurity channel that keeps your learning in flow — Kali Linux, ethical hacking and cyber awareness, in Bangla.', 'The cybersecurity channel that keeps your learning in flow — Kali Linux, ethical hacking and cyber awareness, explained simply.')}
           </p>
         </div>
 
@@ -135,7 +137,7 @@ export default function Hero() {
               Free Tools <span>/02</span>
             </li>
             <li>
-              Bangla Tutorials <span>/03</span>
+              {L('Bangla Tutorials', 'Step-by-Step Tutorials')} <span>/03</span>
             </li>
           </ul>
           <a
@@ -154,8 +156,7 @@ export default function Hero() {
         <span className="caret" />
       </div>
       <p className="hero-sub">
-        বাংলায় সাইবার সিকিউরিটি শেখো — Kali Linux, Ethical Hacking, Cyber Awareness — একদম শুরু
-        থেকে, সহজ ভাষায়, নিজের ল্যাবে নিরাপদে প্র্যাকটিস করে।
+        {L('বাংলায় সাইবার সিকিউরিটি শেখো — Kali Linux, Ethical Hacking, Cyber Awareness — একদম শুরু থেকে, সহজ ভাষায়, নিজের ল্যাবে নিরাপদে প্র্যাকটিস করে।', 'Learn cybersecurity — Kali Linux, Ethical Hacking, Cyber Awareness — from zero, in simple language, practising safely in your own lab.')}
       </p>
       <div className="btn-row">
         <a
@@ -164,7 +165,7 @@ export default function Hero() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <YoutubeIcon /> YouTube-এ Subscribe করো
+          <YoutubeIcon /> {L('YouTube-এ Subscribe করো', 'Subscribe on YouTube')}
         </a>
         <a
           className="btn btn-ghost"
@@ -172,7 +173,7 @@ export default function Hero() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <GithubIcon /> GitHub প্রোফাইল
+          <GithubIcon /> {L('GitHub প্রোফাইল', 'GitHub Profile')}
         </a>
       </div>
 
@@ -187,17 +188,17 @@ export default function Hero() {
           <b>
             <Counter target={CHANNEL.totalVideos} />
           </b>
-          <span>ভিডিও</span>
+          <span>{L('ভিডিও', 'Videos')}</span>
         </div>
         <div className="stat reveal reveal-d2">
           <b>
             <Counter target={CHANNEL.totalViews} suffix="+" />
           </b>
-          <span>মোট Views</span>
+          <span>{L('মোট Views', 'Total Views')}</span>
         </div>
         <div className="stat reveal reveal-d3">
           <b>2025</b>
-          <span>থেকে শুরু</span>
+          <span>{L('থেকে শুরু', 'Since')}</span>
         </div>
       </div>
     </header>

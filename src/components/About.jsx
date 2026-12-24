@@ -1,16 +1,16 @@
 import { BookIcon, GithubIcon, GlobeIcon, MailIcon, ShieldIcon, UsersIcon, YoutubeIcon } from './icons.jsx'
 import { CHANNEL } from '../data/videos.js'
+import { useLang } from '../i18n.jsx'
 
 export function About() {
+  const { L } = useLang()
   return (
     <section className="section" id="about">
       <div className="section-head reveal">
         <span className="kicker">SECURE</span>
-        <h2>DARK WORLD সম্পর্কে</h2>
+        <h2>{L('DARK WORLD সম্পর্কে', 'About DARK WORLD')}</h2>
         <p>
-          DARK WORLD | CYBER SECURITY — বাংলাদেশের দর্শকদের জন্য বাংলায় সাইবার সিকিউরিটি শেখার
-          চ্যানেল। প্রেজেন্টার: রাহাদ হাসান — ডিপ্লোমা ইন কম্পিউটার সায়েন্স (৬ষ্ঠ সেমিস্টার),
-          Android / Flutter ডেভেলপার, সাইবার সিকিউরিটি শিখছি ও শেখাচ্ছি।
+          {L('DARK WORLD | CYBER SECURITY — বাংলাদেশের দর্শকদের জন্য বাংলায় সাইবার সিকিউরিটি শেখার চ্যানেল। প্রেজেন্টার: রাহাদ হাসান — ডিপ্লোমা ইন কম্পিউটার সায়েন্স (৬ষ্ঠ সেমিস্টার), Android / Flutter ডেভেলপার, সাইবার সিকিউরিটি শিখছি ও শেখাচ্ছি।', 'DARK WORLD | CYBER SECURITY — a cybersecurity learning channel from Bangladesh. Presenter: Rahad Hasan — Diploma in Computer Science (6th semester), Android / Flutter developer, learning and teaching cybersecurity.')}
         </p>
       </div>
       <div className="grid three">
@@ -18,22 +18,22 @@ export function About() {
           <div className="icon-chip">
             <BookIcon />
           </div>
-          <h3>শেখার ধরণ</h3>
-          <p>সহজ বাংলা, হাতে-কলমে ডেমো, ধাপে ধাপে। জটিল বিষয়ও যেন একজন নতুন মানুষ বুঝতে পারে।</p>
+          <h3>{L('শেখার ধরণ', 'How We Teach')}</h3>
+          <p>{L('সহজ বাংলা, হাতে-কলমে ডেমো, ধাপে ধাপে। জটিল বিষয়ও যেন একজন নতুন মানুষ বুঝতে পারে।', 'Simple language, hands-on demos, step by step — so even complex topics make sense to a complete beginner.')}</p>
         </article>
         <article className="card reveal reveal-d1">
           <div className="icon-chip">
             <ShieldIcon />
           </div>
-          <h3>নিরাপদ প্র্যাকটিস</h3>
-          <p>সব ডেমো নিজের ল্যাবে — localhost-এ, কাল্পনিক অ্যাকাউন্টে। আসল সাইট বা আসল পাসওয়ার্ড কখনো নয়।</p>
+          <h3>{L('নিরাপদ প্র্যাকটিস', 'Safe Practice')}</h3>
+          <p>{L('সব ডেমো নিজের ল্যাবে — localhost-এ, কাল্পনিক অ্যাকাউন্টে। আসল সাইট বা আসল পাসওয়ার্ড কখনো নয়।', 'Every demo in our own lab — on localhost, with fictional accounts. Never real sites or real passwords.')}</p>
         </article>
         <article className="card reveal reveal-d2">
           <div className="icon-chip">
             <UsersIcon />
           </div>
-          <h3>কমিউনিটি</h3>
-          <p>৭০+ সাবস্ক্রাইবারের ছোট কিন্তু আন্তরিক কমিউনিটি — শেখো, প্রশ্ন করো, শেয়ার করো।</p>
+          <h3>{L('কমিউনিটি', 'Community')}</h3>
+          <p>{L('৭০+ সাবস্ক্রাইবারের ছোট কিন্তু আন্তরিক কমিউনিটি — শেখো, প্রশ্ন করো, শেয়ার করো।', 'A small but sincere community of 70+ subscribers — learn, ask, share.')}</p>
         </article>
       </div>
 
@@ -42,11 +42,9 @@ export function About() {
           <ShieldIcon />
         </span>
         <div>
-          <strong>সতর্কতা — শুধু শেখার জন্য</strong>
+          <strong>{L('সতর্কতা — শুধু শেখার জন্য', 'Warning — For Learning Only')}</strong>
           <p>
-            এই চ্যানেলের ভিডিওগুলো শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে। কোনো ভিডিওতে দেখানো টেকনিক অন্যের
-            অনুমতি ছাড়া কারো সিস্টেম, অ্যাকাউন্ট বা নেটওয়ার্কে ব্যবহার করা আইনত দণ্ডনীয়। শেখো,
-            নিজেকে সুরক্ষিত রাখো — অপব্যবহার করো না।
+            {L('এই চ্যানেলের ভিডিওগুলো শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে। কোনো ভিডিওতে দেখানো টেকনিক অন্যের অনুমতি ছাড়া কারো সিস্টেম, অ্যাকাউন্ট বা নেটওয়ার্কে ব্যবহার করা আইনত দণ্ডনীয়। শেখো, নিজেকে সুরক্ষিত রাখো — অপব্যবহার করো না।', 'Videos on this channel are for educational purposes only. Using any technique shown on someone else’s system, account or network without permission is punishable by law. Learn, protect yourself — do not misuse.')}
           </p>
         </div>
       </div>
@@ -55,6 +53,7 @@ export function About() {
 }
 
 export function Footer() {
+  const { L } = useLang()
   return (
     <footer className="footer">
       <div className="footer-inner">
@@ -80,8 +79,7 @@ export function Footer() {
           </a>
         </div>
         <p className="footer-note">
-          © 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. সব ভিডিও শুধুমাত্র শিক্ষামূলক
-          উদ্দেশ্যে।
+          {L('© 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. সব ভিডিও শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে।', '© 2026 DARK WORLD | CYBER SECURITY — Rahad Hasan. All videos are for educational purposes only.')}
         </p>
       </div>
     </footer>

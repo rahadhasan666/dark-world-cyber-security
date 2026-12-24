@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { CheckIcon } from './icons.jsx'
+import { useLang } from '../i18n.jsx'
 
 function CopyBtn({ text }) {
+  const { L } = useLang()
   const [ok, setOk] = useState(false)
   if (!text) return null
   return (
@@ -14,12 +16,13 @@ function CopyBtn({ text }) {
         window.setTimeout(() => setOk(false), 1500)
       }}
     >
-      {ok ? <><CheckIcon /> কপি হয়েছে</> : 'কপি'}
+      {ok ? <><CheckIcon /> {L('কপি হয়েছে', 'Copied')}</> : L('কপি', 'Copy')}
     </button>
   )
 }
 
-function strength(pw) {
+function strength(pw, lang = 'bn') {
+  const T = (bn, en) => (lang === 'en' ? en : bn)
   if (!pw) return null
   let pool = 0
   if (/[a-z]/.test(pw)) pool += 26
@@ -31,34 +34,35 @@ function strength(pw) {
   const guesses = 2 ** bits / 2
   const seconds = guesses / 1e10 // fast offline attack, 10B guesses/sec
   let time
-  if (seconds < 1) time = 'এক সেকেন্ডেরও কম'
-  else if (seconds < 3600) time = `প্রায় ${Math.round(seconds / 60) || 1} মিনিট`
-  else if (seconds < 86400 * 365) time = `প্রায় ${Math.round(seconds / 86400)} দিন`
-  else if (seconds < 86400 * 365 * 1000) time = `প্রায় ${Math.round(seconds / (86400 * 365)).toLocaleString()} বছর`
-  else time = 'হাজার হাজার বছর'
-  const label = bits < 40 ? 'দুর্বল' : bits < 60 ? 'মাঝারি' : bits < 80 ? 'শক্তিশালী' : 'খুব শক্তিশালী'
+  if (seconds < 1) time = T('এক সেকেন্ডেরও কম', 'less than a second')
+  else if (seconds < 3600) time = T(`প্রায় ${Math.round(seconds / 60) || 1} মিনিট`, `about ${Math.round(seconds / 60) || 1} minutes`)
+  else if (seconds < 86400 * 365) time = T(`প্রায় ${Math.round(seconds / 86400)} দিন`, `about ${Math.round(seconds / 86400)} days`)
+  else if (seconds < 86400 * 365 * 1000) time = T(`প্রায় ${Math.round(seconds / (86400 * 365)).toLocaleString()} বছর`, `about ${Math.round(seconds / (86400 * 365)).toLocaleString()} years`)
+  else time = T('হাজার হাজার বছর', 'thousands of years')
+  const label = bits < 40 ? T('দুর্বল', 'Weak') : bits < 60 ? T('মাঝারি', 'Medium') : bits < 80 ? T('শক্তিশালী', 'Strong') : T('খুব শক্তিশালী', 'Very strong')
   const pct = Math.min(100, Math.round((bits / 100) * 100))
   const tips = []
-  if (pw.length < 12) tips.push('কমপক্ষে ১২ অক্ষর রাখো')
-  if (!/[A-Z]/.test(pw) || !/[a-z]/.test(pw)) tips.push('বড় ও ছোট হাতের অক্ষর মেশাও')
-  if (!/[0-9]/.test(pw)) tips.push('সংখ্যা যোগ করো')
-  if (!/[^a-zA-Z0-9]/.test(pw)) tips.push('চিহ্ন (!@#) যোগ করো')
+  if (pw.length < 12) tips.push(T('কমপক্ষে ১২ অক্ষর রাখো', 'Use at least 12 characters'))
+  if (!/[A-Z]/.test(pw) || !/[a-z]/.test(pw)) tips.push(T('বড় ও ছোট হাতের অক্ষর মেশাও', 'Mix upper and lower case'))
+  if (!/[0-9]/.test(pw)) tips.push(T('সংখ্যা যোগ করো', 'Add numbers'))
+  if (!/[^a-zA-Z0-9]/.test(pw)) tips.push(T('চিহ্ন (!@#) যোগ করো', 'Add symbols (!@#)'))
   return { bits: Math.round(bits), label, pct, time, tips }
 }
 
 function PasswordChecker() {
+  const { L, lang } = useLang()
   const [pw, setPw] = useState('')
-  const s = strength(pw)
+  const s = strength(pw, lang)
   return (
     <article className="tool-card util-card">
-      <h3>পাসওয়ার্ড স্ট্রেংথ চেকার</h3>
-      <p>তোমার পাসওয়ার্ড ভাঙতে কত সময় লাগতে পারে দেখো। পাসওয়ার্ড কোথাও পাঠানো হয় না — হিসাব তোমার ব্রাউজারেই হয়।</p>
-      <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="পাসওয়ার্ড লিখো…" aria-label="পাসওয়ার্ড" autoComplete="off" />
+      <h3>{L('পাসওয়ার্ড স্ট্রেংথ চেকার', 'Password Strength Checker')}</h3>
+      <p>{L('তোমার পাসওয়ার্ড ভাঙতে কত সময় লাগতে পারে দেখো। পাসওয়ার্ড কোথাও পাঠানো হয় না — হিসাব তোমার ব্রাউজারেই হয়।', 'See how long your password would take to crack. It is never sent anywhere — the maths happens in your browser.')}</p>
+      <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder={L('পাসওয়ার্ড লিখো…', 'Type a password…')} aria-label={L('পাসওয়ার্ড', 'Password')} autoComplete="off" />
       {s && (
         <div className="util-result">
           <div className="strength-bar"><span style={{ width: `${s.pct}%` }} /></div>
-          <p><strong>{s.label}</strong> • {s.bits} bits • ভাঙতে আনুমানিক: <strong>{s.time}</strong></p>
-          {s.tips.length > 0 && <p>পরামর্শ: {s.tips.join(' • ')}</p>}
+          <p><strong>{s.label}</strong> • {s.bits} bits • {L('ভাঙতে আনুমানিক:', 'Estimated crack time:')} <strong>{s.time}</strong></p>
+          {s.tips.length > 0 && <p>{L('পরামর্শ:', 'Tips:')} {s.tips.join(' • ')}</p>}
         </div>
       )}
     </article>
@@ -71,6 +75,7 @@ async function sha(algo, text) {
 }
 
 function HashTool() {
+  const { L, lang } = useLang()
   const [text, setText] = useState('')
   const [out, setOut] = useState({})
   useEffect(() => {
@@ -83,9 +88,9 @@ function HashTool() {
   }, [text])
   return (
     <article className="tool-card util-card">
-      <h3>Hash জেনারেটর (SHA-1 / SHA-256 / SHA-512)</h3>
-      <p>লেখা থেকে হ্যাশ বানাও — ফাইল যাচাই আর পাসওয়ার্ড সংরক্ষণের ধারণা বুঝতে কাজের।</p>
-      <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="লেখা লিখো…" aria-label="হ্যাশের লেখা" />
+      <h3>{L('Hash জেনারেটর', 'Hash Generator')} (SHA-1 / SHA-256 / SHA-512)</h3>
+      <p>{L('লেখা থেকে হ্যাশ বানাও — ফাইল যাচাই আর পাসওয়ার্ড সংরক্ষণের ধারণা বুঝতে কাজের।', 'Generate hashes from text — useful for file verification and understanding password storage.')}</p>
+      <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder={L('লেখা লিখো…', 'Type text…')} aria-label={L('হ্যাশের লেখা', 'Text to hash')} />
       {Object.entries(out).map(([k, v]) => (
         <div key={k} className="util-line"><code>{k}: {v}</code><CopyBtn text={v} /></div>
       ))}
@@ -94,6 +99,7 @@ function HashTool() {
 }
 
 function Base64Tool() {
+  const { L, lang } = useLang()
   const [text, setText] = useState('')
   const [mode, setMode] = useState('encode')
   let out = ''
@@ -104,16 +110,16 @@ function Base64Tool() {
         ? btoa(String.fromCharCode(...new TextEncoder().encode(text)))
         : new TextDecoder().decode(Uint8Array.from(atob(text.trim()), (c) => c.charCodeAt(0)))
     }
-  } catch { err = 'সঠিক Base64 লেখা দাও' }
+  } catch { err = L('সঠিক Base64 লেখা দাও', 'Enter valid Base64 text') }
   return (
     <article className="tool-card util-card">
-      <h3>Base64 এনকোড / ডিকোড</h3>
-      <p>বাংলাসহ যেকোনো লেখা Base64-তে বদলাও বা ফিরিয়ে আনো।</p>
+      <h3>{L('Base64 এনকোড / ডিকোড', 'Base64 Encode / Decode')}</h3>
+      <p>{L('বাংলাসহ যেকোনো লেখা Base64-তে বদলাও বা ফিরিয়ে আনো।', 'Convert any text, including Bangla, to Base64 and back.')}</p>
       <div className="chip-row">
-        <button type="button" className={`chip${mode === 'encode' ? ' active' : ''}`} onClick={() => setMode('encode')}>এনকোড</button>
-        <button type="button" className={`chip${mode === 'decode' ? ' active' : ''}`} onClick={() => setMode('decode')}>ডিকোড</button>
+        <button type="button" className={`chip${mode === 'encode' ? ' active' : ''}`} onClick={() => setMode('encode')}>{L('এনকোড', 'Encode')}</button>
+        <button type="button" className={`chip${mode === 'decode' ? ' active' : ''}`} onClick={() => setMode('decode')}>{L('ডিকোড', 'Decode')}</button>
       </div>
-      <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="লেখা লিখো…" aria-label="Base64 লেখা" rows={3} />
+      <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder={L('লেখা লিখো…', 'Type text…')} aria-label={L('Base64 লেখা', 'Base64 text')} rows={3} />
       {err && <p className="util-error">{err}</p>}
       {out && <div className="util-line"><code>{out}</code><CopyBtn text={out} /></div>}
     </article>
@@ -121,6 +127,7 @@ function Base64Tool() {
 }
 
 function IpTool() {
+  const { L, lang } = useLang()
   const [ip, setIp] = useState('')
   const [domain, setDomain] = useState('')
   const [dns, setDns] = useState(null)
@@ -128,7 +135,7 @@ function IpTool() {
   useEffect(() => {
     fetch('https://api.ipify.org?format=json')
       .then((r) => r.json()).then((d) => setIp(d.ip || ''))
-      .catch(() => setIp('পাওয়া যায়নি'))
+      .catch(() => setIp('—'))
   }, [])
   async function lookup() {
     const name = domain.trim().replace(/^https?:\/\//, '').split('/')[0]
@@ -143,16 +150,16 @@ function IpTool() {
         results[t] = (d.Answer || []).map((a) => a.data)
       }))
       setDns(results)
-    } catch { setDns({ error: 'DNS তথ্য পাওয়া যায়নি' }) }
+    } catch { setDns({ error: L('DNS তথ্য পাওয়া যায়নি', 'Could not get DNS info') }) }
     setBusy(false)
   }
   return (
     <article className="tool-card util-card">
-      <h3>IP ও ডোমেইন চেকার</h3>
-      <p>তোমার পাবলিক IP: <strong>{ip || 'খুঁজছি…'}</strong> {ip && <CopyBtn text={ip} />}</p>
+      <h3>{L('IP ও ডোমেইন চেকার', 'IP & Domain Checker')}</h3>
+      <p>{L('তোমার পাবলিক IP:', 'Your public IP:')} <strong>{ip || L('খুঁজছি…', 'Looking up…')}</strong> {ip && <CopyBtn text={ip} />}</p>
       <div className="util-row">
-        <input type="text" value={domain} onChange={(e) => setDomain(e.target.value)} placeholder="ডোমেইন লিখো… যেমন: example.com" aria-label="ডোমেইন" onKeyDown={(e) => e.key === 'Enter' && lookup()} />
-        <button type="button" className="btn btn-primary" onClick={lookup} disabled={busy}>{busy ? 'খুঁজছি…' : 'DNS দেখো'}</button>
+        <input type="text" value={domain} onChange={(e) => setDomain(e.target.value)} placeholder={L('ডোমেইন লিখো… যেমন: example.com', 'Enter a domain… e.g. example.com')} aria-label={L('ডোমেইন', 'Domain')} onKeyDown={(e) => e.key === 'Enter' && lookup()} />
+        <button type="button" className="btn btn-primary" onClick={lookup} disabled={busy}>{busy ? L('খুঁজছি…', 'Looking up…') : L('DNS দেখো', 'Check DNS')}</button>
       </div>
       {dns?.error && <p className="util-error">{dns.error}</p>}
       {dns && !dns.error && Object.entries(dns).map(([t, rows]) => (
@@ -163,12 +170,13 @@ function IpTool() {
 }
 
 export default function Utilities() {
+  const { L } = useLang()
   return (
     <div className="learn-page">
       <header className="learn-hero">
-        <span className="badge">UTILITIES • ব্রাউজারেই চলে</span>
-        <h1>ইউটিলিটি টুলস</h1>
-        <p className="learn-sub">পাসওয়ার্ড চেকার, Hash, Base64 আর IP/DNS চেকার — সব তোমার ব্রাউজারেই, কোনো ডেটা সার্ভারে যায় না।</p>
+        <span className="badge">{L('UTILITIES • ব্রাউজারেই চলে', 'UTILITIES • RUNS IN YOUR BROWSER')}</span>
+        <h1>{L('ইউটিলিটি টুলস', 'Utility Tools')}</h1>
+        <p className="learn-sub">{L('পাসওয়ার্ড চেকার, Hash, Base64 আর IP/DNS চেকার — সব তোমার ব্রাউজারেই, কোনো ডেটা সার্ভারে যায় না।', 'Password checker, Hash, Base64 and IP/DNS checker — all in your browser, no data goes to a server.')}</p>
       </header>
       <section className="section learn-section">
         <div className="tools-grid">

@@ -8,15 +8,18 @@ import {
   viewsUpdatedLabel,
   watchUrl,
 } from '../data/videos.js'
+import { useLang } from '../i18n.jsx'
 
 function LiveDot() {
-  return <span className="live-dot" title="লাইভ ভিউ" aria-label="লাইভ ভিউ" />
+  const { L } = useLang()
+  return <span className="live-dot" title={L('লাইভ ভিউ', 'Live views')} aria-label={L('লাইভ ভিউ', 'Live views')} />
 }
 
 function ViewsUpdatedNote() {
+  const { L } = useLang()
   return (
     <p className="views-updated">
-      <LiveDot /> লাইভ ভিউ • আপডেট: {viewsUpdatedLabel()}
+      <LiveDot /> {L('লাইভ ভিউ • আপডেট:', 'Live views • Updated:')} {viewsUpdatedLabel()}
     </p>
   )
 }
@@ -42,6 +45,7 @@ function InlinePlayer({ id, title }) {
 }
 
 function VideoCard({ v, rank, delay = 0 }) {
+  const { L } = useLang()
   const [playing, setPlaying] = useState(false)
   return (
     <article className={`video-card reveal reveal-d${delay}`}>
@@ -54,7 +58,7 @@ function VideoCard({ v, rank, delay = 0 }) {
           type="button"
           className="thumb"
           onClick={() => setPlaying(true)}
-          aria-label={`ভিডিও চালাও: ${v.title}`}
+          aria-label={`${L('ভিডিও চালাও', 'Play video')}: ${v.title}`}
         >
           <img src={thumb(v.id)} alt={v.title} loading="lazy" />
           <span className="dur">
@@ -87,12 +91,13 @@ function VideoCard({ v, rank, delay = 0 }) {
 }
 
 export function LatestVideos() {
+  const { L, lang } = useLang()
   return (
     <section className="section" id="latest">
       <div className="section-head reveal">
         <span className="kicker">EXPLORE</span>
-        <h2>লেটেস্ট ভিডিও</h2>
-        <p>চ্যানেলের সবচেয়ে নতুন টিউটোরিয়ালগুলো — এখনই দেখো।</p>
+        <h2>{L('লেটেস্ট ভিডিও', 'Latest Videos')}</h2>
+        <p>{L('চ্যানেলের সবচেয়ে নতুন টিউটোরিয়ালগুলো — এখনই দেখো।', 'The newest tutorials from the channel — watch now.')}</p>
         <ViewsUpdatedNote />
       </div>
       <div className="video-grid">
@@ -107,7 +112,7 @@ export function LatestVideos() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <PlayIcon /> সব ভিডিও দেখো
+          <PlayIcon /> {L('সব ভিডিও দেখো', 'Watch All Videos')}
         </a>
       </div>
     </section>
@@ -115,12 +120,13 @@ export function LatestVideos() {
 }
 
 export function PopularVideos() {
+  const { L, lang } = useLang()
   return (
     <section className="section" id="popular">
       <div className="section-head reveal">
         <span className="kicker">MOST WATCHED</span>
-        <h2>সবচেয়ে জনপ্রিয়</h2>
-        <p>দর্শকরা সবচেয়ে বেশি দেখেছে যে ভিডিওগুলো।</p>
+        <h2>{L('সবচেয়ে জনপ্রিয়', 'Most Popular')}</h2>
+        <p>{L('দর্শকরা সবচেয়ে বেশি দেখেছে যে ভিডিওগুলো।', 'The videos viewers watched the most.')}</p>
         <ViewsUpdatedNote />
       </div>
       <div className="video-grid three">
@@ -133,15 +139,16 @@ export function PopularVideos() {
 }
 
 const VIDEO_CATEGORIES = [
-  { id: 'all', label: 'সব', test: () => true },
+  { id: 'all', label: 'সব', labelEn: 'All', test: () => true },
   { id: 'kali', label: 'Kali Linux', test: (t) => t.includes('kali') },
   { id: 'web', label: 'Web Security', test: (t) => /sql|burp|zap|nuclei|injection|svg|website/.test(t) },
-  { id: 'wifi', label: 'Wi-Fi ও নেটওয়ার্ক', test: (t) => /wifi|wi-fi|bettercap|mitm|ngrok/.test(t) },
+  { id: 'wifi', label: 'Wi-Fi ও নেটওয়ার্ক', labelEn: 'Wi-Fi & Network', test: (t) => /wifi|wi-fi|bettercap|mitm|ngrok/.test(t) },
   { id: 'osint', label: 'OSINT', test: (t) => /spiderfoot|osint|recon|strombreaker/.test(t) },
-  { id: 'awareness', label: 'সচেতনতা', test: (t) => /social engineering|cyber attack|remote access|রক্ষা/.test(t) },
+  { id: 'awareness', label: 'সচেতনতা', labelEn: 'Awareness', test: (t) => /social engineering|cyber attack|remote access|রক্ষা/.test(t) },
 ]
 
 export function AllVideos() {
+  const { L, lang } = useLang()
   const [playingId, setPlayingId] = useState(null)
   const [query, setQuery] = useState('')
   const [cat, setCat] = useState('all')
@@ -152,8 +159,8 @@ export function AllVideos() {
     <section className="section" id="all">
       <div className="section-head reveal">
         <span className="kicker">ARCHIVE</span>
-        <h2>সব ভিডিও — আর্কাইভ</h2>
-        <p>চ্যানেলের {VIDEOS.length}টি লং ভিডিওর পুরো তালিকা। নতুন ভিডিও আসলে এখানে যোগ হবে।</p>
+        <h2>{L('সব ভিডিও — আর্কাইভ', 'All Videos — Archive')}</h2>
+        <p>{L(`চ্যানেলের ${VIDEOS.length}টি লং ভিডিওর পুরো তালিকা। নতুন ভিডিও আসলে এখানে যোগ হবে।`, `The full list of ${VIDEOS.length} long videos on the channel. New videos will appear here.`)}</p>
         <ViewsUpdatedNote />
       </div>
       <div className="video-search">
@@ -161,32 +168,32 @@ export function AllVideos() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="ভিডিও খুঁজো… যেমন: kali, wifi, sql"
-          aria-label="ভিডিও খুঁজো"
+          placeholder={L('ভিডিও খুঁজো… যেমন: kali, wifi, sql', 'Search videos… e.g. kali, wifi, sql')}
+          aria-label={L('ভিডিও খুঁজো', 'Search videos')}
         />
         <div className="chip-row">
           {VIDEO_CATEGORIES.map((c) => (
             <button key={c.id} type="button" className={`chip${cat === c.id ? ' active' : ''}`} onClick={() => setCat(c.id)}>
-              {c.label}
+              {lang === 'en' ? (c.labelEn || c.label) : c.label}
             </button>
           ))}
         </div>
         {(q || cat !== 'all') && (
-          <p className="views-updated">{list.length}টি ভিডিও পাওয়া গেছে <button type="button" className="chip" onClick={() => { setQuery(''); setCat('all') }}>সার্চ মুছো</button></p>
+          <p className="views-updated">{list.length}{L('টি ভিডিও পাওয়া গেছে', ' videos found')} <button type="button" className="chip" onClick={() => { setQuery(''); setCat('all') }}>{L('সার্চ মুছো', 'Clear search')}</button></p>
         )}
       </div>
       {list.length === 0 ? (
-        <p className="center">কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজে দেখো।</p>
+        <p className="center">{L('কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজে দেখো।', 'Nothing found — try another word.')}</p>
       ) : (
       <div className="table-wrap reveal">
         <table className="archive-table">
           <thead>
             <tr>
               <th>#</th>
-              <th>শিরোনাম</th>
-              <th>তারিখ</th>
+              <th>{L('শিরোনাম', 'Title')}</th>
+              <th>{L('তারিখ', 'Date')}</th>
               <th>Views</th>
-              <th>দৈর্ঘ্য</th>
+              <th>{L('দৈর্ঘ্য', 'Length')}</th>
             </tr>
           </thead>
           <tbody>
@@ -199,7 +206,7 @@ export function AllVideos() {
                       type="button"
                       className="archive-play-btn"
                       onClick={() => setPlayingId(playingId === v.id ? null : v.id)}
-                      aria-label={`ভিডিও চালাও: ${v.title}`}
+                      aria-label={`${L('ভিডিও চালাও', 'Play video')}: ${v.title}`}
                       aria-expanded={playingId === v.id}
                     >
                       <PlayIcon />

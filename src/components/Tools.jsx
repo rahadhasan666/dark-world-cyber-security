@@ -1,8 +1,11 @@
 import { useMemo, useState } from 'react'
 import { TOOLS, TOOL_TYPES } from '../data/tools.js'
 import { DownloadIcon, WrenchIcon } from './icons.jsx'
+import { useLang } from '../i18n.jsx'
+import { STORE_TOOL_EN } from '../data/en.js'
 
 function ToolCard({ tool }) {
+  const { L, lang } = useLang()
   return (
     <article className="tool-card reveal visible">
       <div className="tool-top">
@@ -12,9 +15,9 @@ function ToolCard({ tool }) {
         <span className={`tool-badge tool-badge-${tool.type.toLowerCase()}`}>{tool.type}</span>
       </div>
       <h3>{tool.name}</h3>
-      <p>{tool.desc}</p>
+      <p>{lang === 'en' ? (STORE_TOOL_EN[tool.id] || tool.desc) : tool.desc}</p>
       <div className="tool-meta">
-        <span>সাইজ: {tool.size}</span>
+        <span>{L('সাইজ:', 'Size:')} {tool.size}</span>
         <span>GitHub: {tool.repo}</span>
       </div>
       <a
@@ -30,6 +33,7 @@ function ToolCard({ tool }) {
 }
 
 export default function Tools() {
+  const { L, lang } = useLang()
   const [query, setQuery] = useState('')
   const [type, setType] = useState('সবগুলো')
 
@@ -49,11 +53,10 @@ export default function Tools() {
   return (
     <section className="section tools-page">
       <div className="section-head reveal visible">
-        <span className="kicker">FREE TOOLS • ফ্রি ডাউনলোড</span>
-        <h2>ফ্রি টুলস স্টোর</h2>
+        <span className="kicker">{L('FREE TOOLS • ফ্রি ডাউনলোড', 'FREE TOOLS • FREE DOWNLOAD')}</span>
+        <h2>{L('ফ্রি টুলস স্টোর', 'Free Tools Store')}</h2>
         <p>
-          DARK WORLD-এর তৈরি অ্যাপ আর টুল — এক ক্লিকে ডাউনলোড করো, সম্পূর্ণ ফ্রি।
-          সব ফাইল সরাসরি GitHub থেকে আসে।
+          {L('DARK WORLD-এর তৈরি অ্যাপ আর টুল — এক ক্লিকে ডাউনলোড করো, সম্পূর্ণ ফ্রি। সব ফাইল সরাসরি GitHub থেকে আসে।', 'Apps and tools by DARK WORLD — one-click download, completely free. All files come straight from GitHub.')}
         </p>
       </div>
 
@@ -61,10 +64,10 @@ export default function Tools() {
         <input
           className="tool-search"
           type="search"
-          placeholder="টুল খুঁজো… যেমন: DARK TOOLS"
+          placeholder={L('টুল খুঁজো… যেমন: DARK TOOLS', 'Search tools… e.g. DARK TOOLS')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          aria-label="টুল খুঁজো"
+          aria-label={L('টুল খুঁজো', 'Search tools')}
         />
         <div className="filter-pills">
           {TOOL_TYPES.map((t) => (
@@ -74,7 +77,7 @@ export default function Tools() {
               className={`filter-pill${type === t ? ' active' : ''}`}
               onClick={() => setType(t)}
             >
-              {t}
+              {lang === 'en' && t === 'সবগুলো' ? 'All' : t}
             </button>
           ))}
         </div>
@@ -83,11 +86,10 @@ export default function Tools() {
       {filtered.length === 0 ? (
         <div className="tools-empty reveal visible">
           {query.trim() ? (
-            <p>এই নামে কোনো টুল পাওয়া যায়নি। অন্য কিছু লিখে খুঁজে দেখো।</p>
+            <p>{L('এই নামে কোনো টুল পাওয়া যায়নি। অন্য কিছু লিখে খুঁজে দেখো।', 'No tool found with that name. Try searching something else.')}</p>
           ) : (
             <p>
-              এখনো কোনো {type} ফাইল নেই। GitHub-এ নতুন {type} ফাইল আপলোড
-              হলেই সেটা এখানে নিজে থেকে চলে আসবে।
+              {L(`এখনো কোনো ${type} ফাইল নেই। GitHub-এ নতুন ${type} ফাইল আপলোড হলেই সেটা এখানে নিজে থেকে চলে আসবে।`, `No ${type} files yet. New ${type} files uploaded to GitHub will appear here automatically.`)}
             </p>
           )}
         </div>
@@ -100,9 +102,7 @@ export default function Tools() {
       )}
 
       <p className="tools-note reveal visible">
-        <b>নোট:</b> APK ইনস্টল করতে ফোনে “Unknown Sources” অনুমতি লাগতে পারে।
-        ISO ফাইল Rufus বা Balena Etcher দিয়ে USB-তে লিখে ব্যবহার করো। শুধু
-        নিজের ডিভাইসে, নিজের দায়িত্বে ব্যবহার করো।
+        <b>{L('নোট:', 'Note:')}</b> {L('APK ইনস্টল করতে ফোনে “Unknown Sources” অনুমতি লাগতে পারে। ISO ফাইল Rufus বা Balena Etcher দিয়ে USB-তে লিখে ব্যবহার করো। শুধু নিজের ডিভাইসে, নিজের দায়িত্বে ব্যবহার করো।', 'Installing an APK may need “Unknown Sources” permission on your phone. Write ISO files to USB with Rufus or Balena Etcher. Use only on your own device, at your own responsibility.')}
       </p>
     </section>
   )

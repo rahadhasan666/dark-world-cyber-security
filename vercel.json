@@ -1,1 +1,49 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","rewrites":[{"destination":"/index.html","source":"/tools"},{"destination":"/index.html","source":"/learn"},{"destination":"/index.html","source":"/blog"},{"destination":"/index.html","source":"/blog/:slug"},{"destination":"/index.html","source":"/utilities"}]}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "destination": "/index.html",
+      "source": "/tools"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/learn"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/blog"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/blog/:slug"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/utilities"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/en"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/en/tools"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/en/learn"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/en/blog"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/en/blog/:slug"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/en/utilities"
+    }
+  ]
+}

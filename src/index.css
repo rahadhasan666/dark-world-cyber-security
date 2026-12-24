@@ -2079,3 +2079,9 @@ button.thumb:focus-visible {
 .blog-title{margin-left:auto;margin-right:auto;text-align:center}
 .blog-article .blog-date{display:block;text-align:center}
 .learn-hero h1.blog-title{margin:22px auto 14px;text-align:center;max-width:900px}
+
+/* Language toggle বাংলা | EN */
+.lang-toggle{display:inline-flex;background:#fff;border:1px solid #e2e2e2;border-radius:999px;padding:3px;margin:0 4px}
+.lang-toggle button{border:0;background:transparent;font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.lang-toggle button.active{background:var(--dark);color:#fff}
+@media (max-width:1024px){.lang-toggle{align-self:flex-start;margin:8px 10px}}

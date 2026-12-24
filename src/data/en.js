@@ -1,0 +1,335 @@
+// English translations for data-driven content (Bangla stays in the
+// original data files, which auto-sync scripts may regenerate).
+
+export const CATEGORY_EN = {
+  'Kali Linux — Zero to Hero': {
+    text: 'From installation and booting to basic commands and advanced tools — a step-by-step full course. Class 01, 02 series running for beginners.',
+    note: '▶ Watch Class 01 — Basic Commands',
+  },
+  'Ethical Hacking': {
+    text: 'Metasploit, Burp Suite, SQL Injection, POST Data Injection — only in your own lab, for learning. How attacks work, and how to defend yourself.',
+    note: '▶ Metasploit Full Course',
+  },
+  'Website Security Testing': {
+    text: 'Find website weaknesses with OWASP ZAP — hands-on vulnerability scanning.',
+    note: '▶ OWASP ZAP #01 & #02',
+  },
+  'Social Engineering Awareness': {
+    text: 'What social engineering is, how it works, and how to protect yourself — awareness videos with safe lab demos.',
+    note: '▶ Coming soon — Safe Lab Demo',
+  },
+  'OSINT & Recon': {
+    text: 'Spiderfoot, Bettercap, MITM attacks — information gathering and network analysis tools explained simply.',
+    note: '▶ Spiderfoot OSINT Guide',
+  },
+  'Android & Flutter Development': {
+    text: 'From Android Studio + Flutter setup on Kali Linux to building apps — development tutorials.',
+    note: '▶ 1,078+ views — most popular',
+  },
+}
+
+export const ACHIEVEMENT_EN = {
+  '11000-views': 'YouTube milestone — the DARK WORLD channel passed 11,000 views.',
+  'rapid-learning-advantage': 'Course completion certificate — Victory With Ash.',
+}
+
+export const STORE_TOOL_EN = {
+  'dark-tools': "DARK WORLD's own tools app — all the essential tools in one app.",
+  'seo-analyzer': 'Check and analyse the SEO of any website.',
+  'easy-earn': 'An online earning app — Easy Earn.',
+  'ae-flasher': 'Android phone flashing tool — AE Flasher.',
+  'rsss-blood': 'Blood donation app — find blood donors in an emergency.',
+  'win10-lite': 'Lightweight Windows 10 — runs fast even on old or low-RAM PCs.',
+  'fifa-live': 'Live match streaming app — football and live sports.',
+  'rsss-app-apk': 'Newly added APK from GitHub — from the rsssap repo.',
+}
+
+export const LEARNING_PATH_EN = [
+  { title: 'Set up Kali Linux', text: 'Install Kali Linux or boot it from USB, and learn to open the terminal. Watch the channel Boot Tutorial first.' },
+  { title: 'Practice basic commands', text: "Don't memorise — type the commands below in the terminal: create, view and delete files." },
+  { title: 'Understand files & permissions', text: 'Folder structure, chmod / chown and sudo — without these, running tools will be hard.' },
+  { title: 'Learn networking basics', text: 'IP addresses, ports, ping — once you understand networks, scanning and testing get easy.' },
+  { title: 'Start with one tool', text: 'Begin with Nmap — learn network scanning. Then move to Metasploit and OWASP ZAP.' },
+  { title: 'Practice in your own lab', text: 'All practice on your own computer — localhost, your VM or your test site. Never on others’ systems without permission.' },
+]
+
+export const GROUP_TITLE_EN = {
+  nav: 'Navigation — where you are, what is here',
+  files: 'Create, view & edit files',
+  system: 'Know your system',
+  permission: 'Permissions & admin (sudo)',
+  packages: 'Install & update software',
+  search: 'Searching & help',
+  network: 'Network basics',
+  monitor: 'Monitor the system',
+}
+
+// Command description translations, keyed by the exact command string.
+export const CMD_DESC_EN = {
+  pwd: 'Shows which folder you are in',
+  ls: 'Lists files and folders here',
+  'ls -l': 'Detailed listing — size, permissions, dates',
+  'ls -la': 'Shows everything, including hidden files',
+  'cd Documents': 'Go into the Documents folder',
+  'cd ..': 'Go one folder up',
+  clear: 'Clears the terminal screen',
+  'touch note.txt': 'Creates an empty file named note.txt',
+  'nano note.txt': 'Edit the file inside the terminal (Ctrl+X to exit)',
+  'cat note.txt': 'Shows the contents of the file',
+  'mkdir myfolder': 'Creates a new folder named myfolder',
+  'cp note.txt copy.txt': 'Copies note.txt to copy.txt',
+  'mv note.txt newname.txt': 'Renames a file (or moves it)',
+  'rm note.txt': 'Deletes the file — careful, no undo',
+  whoami: 'Shows which user you are logged in as',
+  hostname: "Shows your computer's name",
+  'uname -a': 'Shows OS and kernel information',
+  history: 'Lists commands you ran before',
+  'sudo apt update': 'Updates the package list with admin permission',
+  'chmod +x script.sh': 'Makes script.sh executable',
+  'chmod 755 file.txt': 'Sets permissions by number (rwxr-xr-x)',
+  'chown rahad file.txt': 'Changes file owner to rahad',
+  'sudo apt upgrade': 'Updates installed software',
+  'sudo apt install nmap': 'Installs the nmap tool',
+  'find /home -name "*.txt"': 'Finds all .txt files in /home',
+  'grep "error" log.txt': 'Finds lines containing "error" in log.txt',
+  'which nmap': 'Shows where nmap is installed',
+  'man ls': 'Shows the full manual for ls',
+  'echo "Hello World"': 'Prints text — very useful in scripts',
+  'ip a': 'Shows your IP address and network interfaces',
+  'ping google.com': 'Checks your internet connection (Ctrl+C to stop)',
+  'hostname -I': 'Shows just your IP address',
+  ifconfig: 'Old-style network interface info',
+  'df -h': 'Shows free disk space',
+  'free -h': 'Shows RAM usage',
+  'ps aux': 'Lists currently running programs',
+  // Nmap
+  'nmap -sn 192.168.1.0/24': 'Shows which devices are on your Wi-Fi network',
+  'nmap -sV 192.168.1.1': 'Shows open ports and service versions on a device',
+  'nmap -A 192.168.1.1': 'Detailed scan with OS detection (takes longer)',
+  // Metasploit
+  msfconsole: 'Starts the Metasploit console',
+  'search smb': 'Searches for SMB-related exploits',
+  'use exploit/windows/smb/ms17_010_eternalblue': 'Selects an exploit module',
+  'show options': 'Shows the settings for that exploit',
+  'set RHOSTS 192.168.1.10': 'Sets the target IP (your lab IP)',
+  run: 'Runs the exploit',
+  // SQLMap
+  'sqlmap -u "http://localhost/test.php?id=1" --batch': 'Step 1: automatic test — checks if the id parameter is injectable',
+  'sqlmap -u "http://localhost/test.php?id=1" -p id': 'Tests only the id parameter',
+  'sqlmap -u "http://localhost/test.php?id=1" --dbs': 'Lists all database names on the test site',
+  'sqlmap -u "http://localhost/test.php?id=1" --current-db --current-user': 'Shows current database and database user',
+  'sqlmap -u "http://localhost/test.php?id=1" --is-dba': 'Checks if the DB user is admin (DBA) — highest risk if yes',
+  'sqlmap -u "http://localhost/test.php?id=1" -D mydb --tables': 'Lists tables inside the mydb database',
+  'sqlmap -u "http://localhost/test.php?id=1" -D mydb -T users --columns': 'Lists columns of the users table (id, username, password…)',
+  'sqlmap -u "http://localhost/test.php?id=1" -D mydb -T users -C username,password --dump': 'Dumps only username and password columns — your test DB only',
+  'sqlmap -u "http://localhost/login.php" --forms --batch': 'Finds and tests login/search forms automatically',
+  'sqlmap -r request.txt --batch': 'Tests using a saved Burp Suite request — good for logged-in pages',
+  'sqlmap -u "http://localhost/test.php?id=1" --level=3 --risk=2': 'Deeper, wider testing — slower, own site only',
+  'sqlmap -u "http://localhost/test.php?id=1" --technique=BEUST': 'Chooses techniques: Boolean, Error, Union, Stacked, Time-based',
+  'sqlmap --wizard': 'Beginner mode — asks questions and builds the command for you',
+  'sqlmap -h': 'Shows help for all options',
+  'sqlmap -u "http://localhost/test.php?id=1" --cookie="PHPSESSID=তোমার_সেশন"': 'Tests with your login session cookie, so logged-in pages are covered',
+  // Scapy
+  'sudo scapy': 'Starts the Scapy interactive console (sudo needed to send packets)',
+  'ls()': 'Lists available protocols (IP, TCP, UDP, ICMP…)',
+  'IP()': 'Builds an IP packet — see its structure and defaults',
+  'IP(dst="192.168.1.1")/ICMP()': 'Builds a ping (ICMP) packet to your own router',
+  'sr1(IP(dst="192.168.1.1")/ICMP())': 'Sends the packet and waits for the reply',
+  'pkt = IP(dst="192.168.1.1")/TCP(dport=80, flags="S")': 'Builds a TCP SYN packet — the basis of port scanning',
+  'pkt.show()': 'Shows every field of the built packet',
+  'sniff(count=10)': 'Captures the first 10 packets on your interface',
+  'sniff(filter="icmp", count=5)': 'Captures only ICMP (ping) packets',
+  'arping("192.168.1.0/24")': 'Finds devices on your own Wi-Fi via ARP',
+  'wrpcap("capture.pcap", packets)': 'Saves captured packets to a .pcap file for Wireshark',
+  'rdpcap("capture.pcap")': 'Reads a saved .pcap file for analysis',
+  // ZAP / Burp / Wireshark / Hydra
+  zaproxy: 'Starts ZAP (graphical interface)',
+  'Quick Start → Automated Scan': 'Run an automated scan with your test site URL',
+  'Alerts ট্যাব': 'Vulnerabilities found appear in the Alerts tab',
+  burpsuite: 'Starts Burp Suite',
+  'Proxy → Intercept on': 'Intercept and view browser requests',
+  'Target → Site map': 'Maps the pages of sites you browse',
+  'sudo wireshark': 'Starts Wireshark, pick your interface',
+  http: 'Filter: show only HTTP packets',
+  'ip.addr == 192.168.1.1': 'Filter packets for one IP address',
+  'hydra -l admin -P passwords.txt ssh://192.168.1.10': 'Tests a password list against your lab SSH server',
+  'hydra -L users.txt -P passwords.txt ftp://192.168.1.10': 'Tests user + password lists against FTP',
+  // Aircrack-ng
+  iwconfig: 'Shows your Wi-Fi card name (wlan0) and status — first step',
+  'sudo airmon-ng check kill': 'Kills processes that block monitor mode',
+  'sudo airmon-ng start wlan0': 'Puts the card into monitor mode (wlan0mon)',
+  'sudo airodump-ng wlan0mon': 'Shows nearby Wi-Fi networks, channels, encryption, signal (Ctrl+C to stop)',
+  'sudo airodump-ng -c 6 --bssid AA:BB:CC:DD:EE:FF -w mywifi wlan0mon': 'Captures only your router (BSSID) packets to a file — use your channel',
+  'sudo aireplay-ng --deauth 5 -a AA:BB:CC:DD:EE:FF wlan0mon': 'Sends deauth to your own router to capture a handshake — own network only',
+  'aircrack-ng mywifi-01.cap': 'Checks whether the capture contains a handshake',
+  'aircrack-ng -w /usr/share/wordlists/rockyou.txt mywifi-01.cap': 'Tests if your password is in the wordlist — if cracked, change it',
+  'sudo airmon-ng stop wlan0mon': 'Stops monitor mode, back to normal',
+  'sudo systemctl restart NetworkManager': 'Restarts Wi-Fi normally',
+  // John
+  'echo -n "password123" | md5sum': 'Creates an MD5 hash of your test password',
+  'john --format=raw-md5 hash.txt': 'Tries to crack hashes in hash.txt (your own hashes)',
+  'john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt': 'Wordlist attack — weak passwords fall here',
+  'john --show hash.txt': 'Shows cracked passwords',
+  'zip2john myfile.zip > ziphash.txt': 'Extracts the hash from your password-protected ZIP',
+  'john --list=formats | head': 'Lists hash formats John supports',
+  // Gobuster
+  'gobuster dir -u http://localhost -w /usr/share/wordlists/dirb/common.txt': 'Finds hidden folders/pages on your local site',
+  'gobuster dir -u http://localhost -w wordlist.txt -x php,txt,html': 'Also searches those file extensions',
+  'gobuster dns -d example.local -w subdomains.txt': 'Finds subdomains of your lab domain',
+  'gobuster dir -u http://localhost -w wordlist.txt -t 50': 'Faster scan with 50 threads',
+  'gobuster dir -u http://localhost -w wordlist.txt -o result.txt': 'Saves results to a file',
+  'gobuster --help': 'Shows all modes and options',
+  // Nikto
+  'nikto -h http://localhost': 'Scans your local web server',
+  'nikto -h http://localhost -p 8080': 'Scans a specific port (8080)',
+  'nikto -h http://localhost -o report.html -Format htm': 'Saves the report as HTML',
+  'nikto -h http://localhost -Tuning 123': 'Runs only specific test types',
+  'nikto -Version': 'Shows Nikto version — keep tools updated',
+  // Netcat
+  'nc -lvnp 4444': 'Listens on port 4444 — connect from another terminal',
+  'nc 127.0.0.1 4444': 'Connects to port 4444 on your machine, then type messages',
+  'nc -zv 127.0.0.1 22 80 443': 'Checks if those ports are open on your machine',
+  'nc -l -p 4444 > received.txt': 'Saves incoming data to a file — file transfer practice',
+  'echo "Hello" | nc 127.0.0.1 4444': 'Sends a one-line message',
+  'nc -h': 'Shows all options',
+  // Wifite
+  'sudo wifite': 'Starts Wifite — scans networks, pick your own',
+  'sudo wifite --kill': 'Kills interfering processes first',
+  'sudo wifite -c 6': 'Scans only channel 6 (your router channel)',
+  'sudo wifite --wpa': 'Shows only WPA/WPA2 networks',
+  'sudo wifite --dict /usr/share/wordlists/rockyou.txt': 'Checks if your password is in the wordlist',
+  'wifite -h': 'Shows all options',
+  // theHarvester / guides
+  'theHarvester -d example.com -b duckduckgo': 'Public info about a domain from DuckDuckGo (use your own domain)',
+  'theHarvester -d example.com -b bing -l 100': 'Up to 100 results from Bing',
+  'theHarvester -d example.com -b crtsh': 'Finds subdomains from certificate records',
+  'theHarvester -d example.com -b duckduckgo -f report': 'Saves results to a report file',
+  'theHarvester -h': 'Shows all sources and options',
+  'openssl rand -base64 18': 'Generates a strong random password in terminal',
+  'pwgen -s 16 1': 'Generates a 16-character strong password (if pwgen installed)',
+}
+
+export const TOOL_DESC_EN = {
+  Nmap: 'The most popular tool to discover devices on a network and see which ports are open. Start learning here.',
+  Metasploit: 'A framework for testing vulnerabilities — practice only on your own vulnerable lab VM.',
+  SQLMap: 'Tests websites for SQL Injection flaws — only on your own test site (localhost). Steps in order: check vulnerability, then database → tables → columns → data.',
+  Scapy: 'A Python network tool — craft, send, sniff and analyse packets by hand. Wireshark only watches packets; Scapy can create them too, which makes it powerful and dangerous: spoofed packets, traffic sniffing and service disruption are all possible. Practice only on your own lab network (your router/VM), never on others’.',
+  'OWASP ZAP': 'Free web vulnerability scanner — learn by scanning your own local site.',
+  'Burp Suite': 'Sits between browser and website to view and modify requests — the core web hacking tool.',
+  Wireshark: 'Capture and analyse network traffic — the best way to understand how packets work.',
+  Hydra: 'Tests weak login passwords — only on your own lab server and accounts.',
+  'Aircrack-ng': 'The Kali Wi-Fi testing suite — a family of tools: airmon-ng (monitor mode), airodump-ng (view networks, capture packets), aireplay-ng (send packets), aircrack-ng (test your password strength from a captured handshake). Weak passwords can be cracked offline from a handshake — use a strong password with WPA2/WPA3. Test only your own Wi-Fi.',
+  'John the Ripper': 'Offline password-hash strength testing — practice on hashes you create or lab files. Lesson: weak passwords (123456, names, birthdays) crack in seconds; long passphrases are nearly impossible.',
+  Gobuster: 'Finds hidden pages/folders (like /admin, /backup) with a wordlist — run only on your own test site (localhost). Lesson: hiding a page name is not security; you need login and permissions.',
+  Nikto: 'Scans web servers for outdated software, misconfigurations and known flaws — run it on your local server and read the report.',
+  Netcat: 'The network “Swiss Army knife” — connect to ports, chat, send files, grab banners. Practice between your own terminals/VMs.',
+  Wifite: 'Automates the Aircrack-ng workflow — monitor mode, scanning and handshake capture arranged for you. Use it to audit your own Wi-Fi only, never others’.',
+  theHarvester: 'OSINT tool that gathers emails, subdomains and hosts from public sources — check your own domain to see how much of your info is public.',
+}
+
+export const GUIDE_EN = {
+  osint: {
+    title: 'OSINT Basics — Audit Your Own Footprint',
+    intro: 'OSINT means Open Source Intelligence — gathering publicly available information. Attackers collect intel this way before an attack, so learn to audit your own digital footprint.',
+    points: [
+      { title: 'Google your own name', text: 'Search your name, phone number and email to see what is public. Hide anything unnecessary in privacy settings.' },
+      { title: 'Social media privacy', text: 'Public birthdate, school/college and family info make password guessing and phishing easy. Set profile info to Friends-only.' },
+      { title: 'Photo metadata', text: 'Phone photos can contain GPS location. Turn off location tags before uploading.' },
+      { title: 'Check with theHarvester', text: 'If you have a domain, run theHarvester to see which emails/subdomains are public.' },
+      { title: 'Google dorking idea', text: 'Use the site: operator to see indexed pages of your site — remove any backup/config files uploaded by mistake.' },
+    ],
+    cmdDesc: ['Check public info about your domain', 'See if domain ownership info is public', 'See what DNS records reveal'],
+  },
+  phishing: {
+    title: 'Phishing Guide — The Red Flags',
+    intro: 'Phishing steals passwords or OTPs through fake messages/websites. If you see any of these signals, stop and verify.',
+    points: [
+      { title: 'Urgency and fear', text: '“Your account will be closed”, “click now” — scaring you out of thinking is the phishing trick.' },
+      { title: 'Misspelled domains', text: 'faceb00k.com instead of facebook.com, bkash-offer.xyz instead of bkash — check the domain letter by letter.' },
+      { title: 'Asking for OTP/password', text: 'Banks, bKash, Facebook — nobody asks for OTP or password by phone/message. If they do, it is a scammer.' },
+      { title: 'Unknown attachments', text: "Don't open ZIP/PDF/EXE files from unknown emails — they may carry malware." },
+      { title: 'Too-good offers', text: 'Free money, lottery, free phone — if it sounds too good to be true, it is a trap.' },
+      { title: 'How to verify', text: "Don't click the link; open the official app/website yourself. If in doubt, call the official number." },
+    ],
+    cmdDesc: [],
+  },
+  password: {
+    title: 'Password Security — Protect Your Accounts',
+    intro: 'Most account hacks happen because of weak or reused passwords. Follow these rules and the risk drops a lot.',
+    points: [
+      { title: 'Long passphrase', text: 'Use a 12+ character passphrase, e.g. four random words joined together. Length is strength.' },
+      { title: 'Different for every account', text: 'One password everywhere means one site leak puts every account in danger.' },
+      { title: 'Password manager', text: 'Keep passwords in a free manager like Bitwarden — remember just one master password.' },
+      { title: 'Turn on 2FA', text: 'Enable Two-Factor Authentication (authenticator app) on Gmail, Facebook, bKash and every important account.' },
+      { title: 'No personal info', text: "Don't use name, birthdate or phone number — OSINT finds these easily." },
+      { title: 'Check for leaks', text: 'Check your email on haveibeenpwned.com. If it appears in a leak, change that password.' },
+    ],
+    cmdDesc: [],
+  },
+}
+
+export const BLOG_EN = {
+  'kali-basic-commands': {
+    title: 'Kali Linux Basic Commands — Complete Beginner Guide',
+    excerpt: 'The first commands to learn in the terminal — from pwd, ls, cd to chmod and sudo, step by step.',
+    body: [
+      ['Why commands matter', 'Almost every Kali Linux tool runs from the terminal. You cannot learn hacking by clicking a mouse — know the commands and the tools obey you. No need to fear: 20–30 commands are enough to start.'],
+      ['The first five commands', 'pwd shows which folder you are in. ls lists files, ls -la includes hidden ones. cd Documents changes folder, cd .. goes one level up. clear cleans the screen. These five are what you will use most, every day.'],
+      ['Create and edit files', 'touch note.txt creates an empty file, nano note.txt edits inside the terminal, cat note.txt shows its contents. mkdir makes folders, cp copies, mv renames, rm deletes — careful with rm, deleted files do not come back.'],
+      ['Permissions and sudo', 'Every Linux file has an owner and permissions. chmod +x script.sh makes a file executable. sudo means acting as admin — sudo apt update refreshes the package list, sudo apt install nmap installs a tool.'],
+      ['Network basics', 'ip a shows your IP address, ping google.com checks your internet connection. These two open the door to networking.'],
+      ['How to practice', 'Do not memorise — type commands in the terminal every day. Practice only on your own computer. The Learning page has all commands with copy buttons, and you can download the cheatsheet to read offline.'],
+    ],
+  },
+  'sqlmap-lab-guide': {
+    title: 'Test SQL Injection in Your Own Lab with SQLMap — Step by Step',
+    excerpt: 'What SQL Injection is, why it is dangerous, and how to test it with SQLMap on your own test site (localhost).',
+    body: [
+      ['What is SQL Injection?', 'Injecting harmful SQL code into a database through a form or URL is SQL Injection. On a weak site an attacker can extract everything — usernames, password hashes, personal data. Every web developer must understand this.'],
+      ['Build a lab first', 'Never test other people’s websites — without permission it is a crime. Install XAMPP or an intentionally vulnerable test site like DVWA on your own computer and practice on localhost.'],
+      ['The first test', 'sqlmap -u "http://localhost/test.php?id=1" --batch — this automatically checks whether the id parameter is injectable. --batch means it will not stop to ask questions.'],
+      ['From database to tables', 'If vulnerable, --dbs lists database names, -D mydb --tables lists tables, -T users --columns lists columns. --current-db and --is-dba show how deep the access goes.'],
+      ['How to defend yourself', 'Prepared statements / parameterized queries make SQL Injection almost impossible. Input validation, a low-privilege database user, and hiding error messages are the core defences. Understand the attack and defence becomes easy.'],
+    ],
+  },
+  'scapy-intro': {
+    title: 'What Is Scapy? Craft Network Packets by Hand',
+    excerpt: 'Build, send and capture packets with Python-based Scapy — why it is powerful, and why it is dangerous.',
+    body: [
+      ['Meet Scapy', 'Scapy is a Python network tool. Wireshark can only watch packets, but Scapy can create and send them too. For deeply understanding how networks work, nothing beats it.'],
+      ['Your first packet', 'Open the console with sudo scapy. IP(dst="192.168.1.1")/ICMP() builds a ping packet to your own router, sr1() sends it and shows the reply. pkt.show() displays every field of the packet.'],
+      ['Capturing packets', 'sniff(count=10) captures 10 packets on your interface. Save them with wrpcap to a .pcap file and analyse in Wireshark. arping("192.168.1.0/24") shows devices on your own Wi-Fi.'],
+      ['Why it is dangerous', 'Sending spoofed packets, listening to others’ traffic, disrupting services — all possible with Scapy. Practice only on your own lab network. The more power, the more responsibility.'],
+    ],
+  },
+  'wifi-security-aircrack': {
+    title: 'How Safe Is Your Wi-Fi? Check Your Own Network with Aircrack-ng',
+    excerpt: 'Why weak Wi-Fi passwords are dangerous, and how to test your own router’s strength with the Aircrack-ng suite.',
+    body: [
+      ['The problem', 'Many people keep the default or an easy router password (12345678, their mobile number). Capture a WPA2 handshake and such passwords can be cracked offline with a wordlist — once in, your whole home network is at risk.'],
+      ['The Aircrack-ng suite', 'It is a family, not one tool: airmon-ng enables monitor mode, airodump-ng shows networks and encryption, aircrack-ng tests captured handshakes. Start with iwconfig to learn your Wi-Fi card name.'],
+      ['Test your own network', 'sudo airodump-ng wlan0mon shows whether your router uses WPA2/WPA3. Capture your own BSSID packets and test with a wordlist — if the password cracks, change it now. Doing this to others’ Wi-Fi is a crime; never do it.'],
+      ['A strong setup', 'At least a 12-character random password, WPA2 or WPA3 encryption, WPS off, and a changed router admin password — these four keep your Wi-Fi safe.'],
+    ],
+  },
+  'phishing-awareness': {
+    title: 'How to Spot Phishing: 7 Signs of Fake Links and Messages',
+    excerpt: 'People lose money every day to fake messages in the name of bKash, banks and Facebook. Know these signs and stay safe.',
+    body: [
+      ['What is phishing?', 'Pretending to be a real organisation with a fake website or message to steal passwords, OTPs or money is phishing. In Bangladesh it mostly happens in the name of bKash/Nagad and banks.'],
+      ['The 7 signs', 'One, unknown number or misspelled domain. Two, urgency — “account closed if you don’t act now”. Three, asking for OTP or PIN — real organisations never ask. Four, unexpected prizes or lottery. Five, pressure to click a link. Six, spelling and language mistakes. Seven, forms asking for personal information.'],
+      ['What to do', 'Do not click the link; type the official app or website address yourself. If in doubt, call the organisation’s hotline. Never give your OTP to anyone — teach this rule to your family too.'],
+      ['If you already fell for it', 'Change your password immediately, call your bank/mobile banking to freeze the account, and report to 999. Acting fast reduces the damage.'],
+    ],
+  },
+  'password-security': {
+    title: 'Strong Passwords and 2FA — The Easy Way to Protect Accounts',
+    excerpt: 'Using one password everywhere is the biggest mistake. Stay safe with passphrases, a password manager and 2FA.',
+    body: [
+      ['The risk of weak passwords', '123456, your name, your birthdate — such passwords crack in seconds. And if the same password is on every site, one leak hands over all your accounts.'],
+      ['Use a passphrase', 'Join four random words for a long yet memorable password, like “river-sky-book-moon-42”. Length is the real strength — keep 12+ characters, different for every account.'],
+      ['Password manager', 'Remembering everything is hard, so use a free manager like Bitwarden. One master password is enough; the manager creates and stores strong ones for the rest.'],
+      ['Turn on 2FA', 'With two-factor authentication, even knowing your password is not enough — the attacker also needs the code from your phone. Enable it today on Gmail, Facebook and banking. Test your password strength with the checker on our Utilities page.'],
+    ],
+  },
+}

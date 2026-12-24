@@ -2,30 +2,38 @@ import { useState } from 'react'
 import { ARTICLES } from '../data/blog.js'
 import { CHANNEL, watchUrl } from '../data/videos.js'
 import { PlayIcon } from './icons.jsx'
+import { useLang } from '../i18n.jsx'
+import { BLOG_EN } from '../data/en.js'
+
+function local(a, lang) {
+  if (lang !== 'en' || !BLOG_EN[a.slug]) return a
+  return { ...a, ...BLOG_EN[a.slug] }
+}
 
 export function BlogTeaser({ onNavigate }) {
+  const { L, lang, lp } = useLang()
   return (
     <section className="section">
       <div className="section-head reveal">
-        <span className="kicker">BLOG • লিখিত গাইড</span>
-        <h2>ব্লগ — পড়ে শেখো</h2>
-        <p>ভিডিওর পাশাপাশি লিখিত গাইড — Kali, SQLMap, Scapy, Wi-Fi সিকিউরিটি আর সচেতনতা নিয়ে বাংলায় আর্টিকেল।</p>
+        <span className="kicker">{L('BLOG • লিখিত গাইড', 'BLOG • WRITTEN GUIDES')}</span>
+        <h2>{L('ব্লগ — পড়ে শেখো', 'Blog — Learn by Reading')}</h2>
+        <p>{L('ভিডিওর পাশাপাশি লিখিত গাইড — Kali, SQLMap, Scapy, Wi-Fi সিকিউরিটি আর সচেতনতা নিয়ে বাংলায় আর্টিকেল।', 'Written guides alongside the videos — articles on Kali, SQLMap, Scapy, Wi-Fi security and awareness.')}</p>
       </div>
       <div className="blog-grid">
-        {ARTICLES.slice(0, 3).map((a) => (
+        {ARTICLES.slice(0, 3).map((raw) => { const a = local(raw, lang); return (
           <article key={a.slug} className="blog-card reveal">
             <span className="tool-tag">{a.tag}</span>
             <h3>{a.title}</h3>
             <p>{a.excerpt}</p>
-            <a href={`/blog/${a.slug}`} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
-              পড়ো →
+            <a href={lp(`/blog/${a.slug}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
+              {L('পড়ো →', 'Read →')}
             </a>
           </article>
-        ))}
+        ) })}
       </div>
       <div className="center">
-        <a className="btn btn-primary" href="/blog" onClick={(e) => { e.preventDefault(); onNavigate('/blog') }}>
-          সব আর্টিকেল দেখো
+        <a className="btn btn-primary" href={lp('/blog')} onClick={(e) => { e.preventDefault(); onNavigate('/blog') }}>
+          {L('সব আর্টিকেল দেখো', 'See All Articles')}
         </a>
       </div>
     </section>
@@ -33,8 +41,10 @@ export function BlogTeaser({ onNavigate }) {
 }
 
 export default function Blog({ slug, onNavigate }) {
+  const { L, lang, lp } = useLang()
   const [query, setQuery] = useState('')
-  const article = slug ? ARTICLES.find((a) => a.slug === slug) : null
+  const found = slug ? ARTICLES.find((a) => a.slug === slug) : null
+  const article = found ? local(found, lang) : null
 
   if (slug && article) {
     return (
@@ -53,10 +63,10 @@ export default function Blog({ slug, onNavigate }) {
           ))}
           <div className="blog-cta">
             <a className="btn btn-primary" href={article.videoId ? watchUrl(article.videoId) : CHANNEL.url} target="_blank" rel="noopener noreferrer">
-              <PlayIcon /> {article.videoId ? 'সম্পর্কিত ভিডিও দেখো' : 'চ্যানেলে ভিডিও দেখো'}
+              <PlayIcon /> {article.videoId ? L('সম্পর্কিত ভিডিও দেখো', 'Watch Related Video') : L('চ্যানেলে ভিডিও দেখো', 'Watch on the Channel')}
             </a>
-            <a className="btn btn-ghost" href="/blog" onClick={(e) => { e.preventDefault(); onNavigate('/blog') }}>
-              ← সব আর্টিকেল
+            <a className="btn btn-ghost" href={lp('/blog')} onClick={(e) => { e.preventDefault(); onNavigate('/blog') }}>
+              {L('← সব আর্টিকেল', '← All Articles')}
             </a>
           </div>
         </section>
@@ -66,40 +76,40 @@ export default function Blog({ slug, onNavigate }) {
 
   const q = query.trim().toLowerCase()
   const list = q
-    ? ARTICLES.filter((a) => `${a.title} ${a.tag} ${a.excerpt}`.toLowerCase().includes(q))
+    ? ARTICLES.filter((a) => `${a.title} ${a.tag} ${a.excerpt} ${BLOG_EN[a.slug]?.title || ''} ${BLOG_EN[a.slug]?.excerpt || ''}`.toLowerCase().includes(q))
     : ARTICLES
 
   return (
     <div className="learn-page">
       <header className="learn-hero">
-        <span className="badge">BLOG • বাংলায় লিখিত গাইড</span>
-        <h1>DARK WORLD ব্লগ</h1>
-        <p className="learn-sub">সাইবার সিকিউরিটি শেখার লিখিত গাইড — প্রতিটা আর্টিকেলের সঙ্গে সম্পর্কিত ভিডিওর লিংক।</p>
+        <span className="badge">{L('BLOG • বাংলায় লিখিত গাইড', 'BLOG • WRITTEN GUIDES')}</span>
+        <h1>{L('DARK WORLD ব্লগ', 'DARK WORLD Blog')}</h1>
+        <p className="learn-sub">{L('সাইবার সিকিউরিটি শেখার লিখিত গাইড — প্রতিটা আর্টিকেলের সঙ্গে সম্পর্কিত ভিডিওর লিংক।', 'Written cybersecurity guides — each article links to its related video.')}</p>
         <input
           className="blog-search"
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="আর্টিকেল খুঁজো… যেমন: sqlmap, wifi, ফিশিং"
-          aria-label="আর্টিকেল খুঁজো"
+          placeholder={L('আর্টিকেল খুঁজো… যেমন: sqlmap, wifi, ফিশিং', 'Search articles… e.g. sqlmap, wifi, phishing')}
+          aria-label={L('আর্টিকেল খুঁজো', 'Search articles')}
         />
       </header>
       <section className="section learn-section">
         {list.length === 0 ? (
-          <p className="center">কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজে দেখো।</p>
+          <p className="center">{L('কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজে দেখো।', 'Nothing found — try another word.')}</p>
         ) : (
           <div className="blog-grid">
-            {list.map((a) => (
+            {list.map((raw) => { const a = local(raw, lang); return (
               <article key={a.slug} className="blog-card">
                 <span className="tool-tag">{a.tag}</span>
                 <h3>{a.title}</h3>
                 <p>{a.excerpt}</p>
                 <span className="blog-date">{a.date}</span>
-                <a href={`/blog/${a.slug}`} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
-                  পড়ো →
+                <a href={lp(`/blog/${a.slug}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
+                  {L('পড়ো →', 'Read →')}
                 </a>
               </article>
-            ))}
+            ) })}
           </div>
         )}
       </section>

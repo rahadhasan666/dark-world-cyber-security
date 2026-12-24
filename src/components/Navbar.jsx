@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { CloseIcon, MenuIcon, ShieldIcon } from './icons.jsx'
+import { useLang } from '../i18n.jsx'
 
-export default function Navbar({ onSection, onNavigate }) {
+export default function Navbar({ onSection, onNavigate, lang, onSwitchLang }) {
+  const { L, lp } = useLang()
   const [open, setOpen] = useState(false)
 
   function section(id) {
@@ -25,7 +27,7 @@ export default function Navbar({ onSection, onNavigate }) {
       <div className="nav-inner">
         <a
           className="logo"
-          href="/"
+          href={lp('/')}
           onClick={(e) => {
             e.preventDefault()
             setOpen(false)
@@ -40,7 +42,7 @@ export default function Navbar({ onSection, onNavigate }) {
         <button
           className="nav-toggle"
           type="button"
-          aria-label={open ? 'মেনু বন্ধ করো' : 'মেনু খোলো'}
+          aria-label={open ? L('মেনু বন্ধ করো', 'Close menu') : L('মেনু খোলো', 'Open menu')}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
@@ -48,35 +50,39 @@ export default function Navbar({ onSection, onNavigate }) {
         </button>
         <div className={`nav-links${open ? ' open' : ''}`}>
           <a href="#learn" onClick={section('learn')}>
-            কী শিখবে
+            {L('কী শিখবে', 'What to Learn')}
           </a>
-          <a href="/learn" onClick={go('/learn')} className="nav-learn">
+          <a href={lp('/learn')} onClick={go('/learn')} className="nav-learn">
             Learning
           </a>
-          <a href="/tools" onClick={go('/tools')} className="nav-learn">
+          <a href={lp('/tools')} onClick={go('/tools')} className="nav-learn">
             Free Tools
           </a>
-          <a href="/blog" onClick={go('/blog')} className="nav-learn">
-            ব্লগ
+          <a href={lp('/blog')} onClick={go('/blog')} className="nav-learn">
+            {L('ব্লগ', 'Blog')}
           </a>
-          <a href="/utilities" onClick={go('/utilities')} className="nav-learn">
-            ইউটিলিটি
+          <a href={lp('/utilities')} onClick={go('/utilities')} className="nav-learn">
+            {L('ইউটিলিটি', 'Utilities')}
           </a>
           <a href="#latest" onClick={section('latest')}>
-            লেটেস্ট ভিডিও
+            {L('লেটেস্ট ভিডিও', 'Latest')}
           </a>
           <a href="#popular" onClick={section('popular')}>
-            জনপ্রিয়
+            {L('জনপ্রিয়', 'Popular')}
           </a>
           <a href="#all" onClick={section('all')}>
-            সব ভিডিও
+            {L('সব ভিডিও', 'All Videos')}
           </a>
           <a href="#achievements" onClick={section('achievements')}>
-            অর্জন
+            {L('অর্জন', 'Achievements')}
           </a>
           <a href="#about" onClick={section('about')}>
-            সম্পর্কে
+            {L('সম্পর্কে', 'About')}
           </a>
+          <span className="lang-toggle" role="group" aria-label="Language / ভাষা">
+            <button type="button" className={lang === 'bn' ? 'active' : ''} onClick={() => { setOpen(false); onSwitchLang('bn') }}>বাংলা</button>
+            <button type="button" className={lang === 'en' ? 'active' : ''} onClick={() => { setOpen(false); onSwitchLang('en') }}>EN</button>
+          </span>
           <a
             className="nav-cta"
             href="https://youtube.com/@darkworld45"
