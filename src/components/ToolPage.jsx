@@ -6,6 +6,7 @@ import { CHANNEL, watchUrl } from '../data/videos.js'
 import { useLang } from '../i18n.jsx'
 import { CMD_DESC_EN, TOOL_DESC_EN, BLOG_EN } from '../data/en.js'
 import { TOOL_PAGES, slugOf, toolFaq, toolNameBySlug } from '../data/toolPages.js'
+import AdSenseAd from './Ads.jsx'
 
 function CopyButton({ text }) {
   const { L } = useLang()
@@ -137,6 +138,8 @@ export default function ToolPage({ slug, onNavigate }) {
             {L('← সব টুল ও কমান্ড (Learning)', '← All Tools & Commands (Learning)')}
           </a>
         </div>
+
+        <AdSenseAd placement="learn-tool" />
 
         <h2>{L('সম্পর্কিত টুল — আরও শেখো', 'Related Tools — Keep Learning')}</h2>
         <div className="blog-grid">

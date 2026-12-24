@@ -2682,3 +2682,9 @@ a:hover{color:var(--accent-deep)}
 .legal-section a{font-weight:700;color:var(--ink)}
 .legal-contact-grid{margin-top:36px;text-align:left}
 .legal-contact-grid .card-note a{font-weight:800;color:var(--ink);word-break:break-all}
+
+/* ---------- Google AdSense display unit (2026-12-24) ---------- */
+.adsense-wrap{max-width:970px;margin:28px auto;padding:0 16px;text-align:center}
+.adsense-label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  opacity:.55;margin-bottom:6px;font-weight:700}
+.adsense-wrap ins.adsbygoogle{display:block;min-height:90px}

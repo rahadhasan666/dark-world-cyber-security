@@ -4,6 +4,7 @@ import { CHANNEL, watchUrl } from '../data/videos.js'
 import { PlayIcon } from './icons.jsx'
 import { useLang } from '../i18n.jsx'
 import { BLOG_EN } from '../data/en.js'
+import AdSenseAd from './Ads.jsx'
 
 const ARTICLE_TOOLS = {
   'kali-basic-commands': [['nmap', 'Nmap'], ['netcat', 'Netcat']],
@@ -70,6 +71,7 @@ export default function Blog({ slug, onNavigate }) {
               <p>{p}</p>
             </div>
           ))}
+          <AdSenseAd placement="blog-article" />
           <div className="blog-cta">
             <a className="btn btn-primary" href={article.videoId ? watchUrl(article.videoId) : CHANNEL.url} target="_blank" rel="noopener noreferrer">
               <PlayIcon /> {article.videoId ? L('সম্পর্কিত ভিডিও দেখো', 'Watch Related Video') : L('চ্যানেলে ভিডিও দেখো', 'Watch on the Channel')}

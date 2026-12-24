@@ -9,6 +9,7 @@ import { TOOLS as LEARN_TOOLS } from './data/learning.js'
 import { toolFaq, toolNameBySlug, toolSeo } from './data/toolPages.js'
 import Tools from './components/Tools.jsx'
 import Blog, { BlogTeaser } from './components/Blog.jsx'
+import AdSenseAd from './components/Ads.jsx'
 import Utilities from './components/Utilities.jsx'
 import Terminal from './components/Terminal.jsx'
 import { Glossary, GlossaryTerm, Roadmap, VideoPage } from './components/Explore.jsx'
@@ -930,12 +931,14 @@ export default function App() {
               <Categories />
             </div>
             <LatestVideos onNavigate={navigate} />
+            <AdSenseAd placement="home-after-latest" />
             <LearnBanner onNavigate={navigate} />
             <ExploreBanner onNavigate={navigate} />
             <ToolsBanner onNavigate={navigate} />
             <PopularVideos onNavigate={navigate} />
             <AllVideos onNavigate={navigate} />
             <BlogTeaser onNavigate={navigate} />
+            <AdSenseAd placement="home-after-blog" />
             <Achievements />
             <FaqSection />
             <NotifyBanner />

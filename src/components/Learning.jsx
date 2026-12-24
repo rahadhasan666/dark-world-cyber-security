@@ -4,6 +4,7 @@ import { COMMAND_GROUPS, GUIDE_SECTIONS, KALI_CLASS_VIDEO, LEARNING_PATH, TOOLS 
 import { useLang } from '../i18n.jsx'
 import { CMD_DESC_EN, GROUP_TITLE_EN, GUIDE_EN, LEARNING_PATH_EN, TOOL_DESC_EN } from '../data/en.js'
 import { slugOf } from '../data/toolPages.js'
+import AdSenseAd from './Ads.jsx'
 
 const descEn = (c) => CMD_DESC_EN[c.cmd] || c.desc
 
@@ -224,6 +225,8 @@ export default function Learning({ onNavigate }) {
           </a>
         </div>
       </header>
+
+      <AdSenseAd placement="learn-top" />
 
       <div id="learn-results">
         {searching && (
