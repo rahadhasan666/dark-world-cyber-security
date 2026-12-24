@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n.jsx'
+import LiveMachine from './LiveMachine.jsx'
 
 /*
   DARK WORLD — Terminal simulator + command builders.
@@ -406,6 +407,7 @@ export default function Terminal({ onNavigate }) {
   const [sudoPending, setSudoPending] = useState(false)
   const cwd = displayPath(cwdArr)
   const [history, setHistory] = useState([])
+  const [mode, setMode] = useState('sim')
   const histIdxRef = useRef(-1)
   const inputRef = useRef(null)
   const bodyRef = useRef(null)
@@ -1073,6 +1075,16 @@ export default function Terminal({ onNavigate }) {
         <p className="term-warn">{labWarning}</p>
       </div>
 
+      <div className="term-mode-toggle" role="tablist" aria-label={L('টার্মিনাল মোড', 'Terminal mode')}>
+        <button type="button" role="tab" aria-selected={mode === 'sim'} className={mode === 'sim' ? 'term-mode active' : 'term-mode'} onClick={() => setMode('sim')}>
+          🧪 {L('সিমুলেটর (ডেমো)', 'Simulator (demo)')}
+        </button>
+        <button type="button" role="tab" aria-selected={mode === 'live'} className={mode === 'live' ? 'term-mode active' : 'term-mode'} onClick={() => setMode('live')}>
+          🟢 {L('Live Machine (নিজের InstaBox)', 'Live Machine (your InstaBox)')}
+        </button>
+      </div>
+      {mode === 'live' && <LiveMachine />}
+      {mode === 'sim' && (<>
       {/* ---------- terminal window ---------- */}
       <div
         className="term-window"
@@ -1146,6 +1158,7 @@ export default function Terminal({ onNavigate }) {
         ))}
       </div>
 
+      </>)}
       <div className="term-links">
         {[
           ['/learn', L('📚 শেখার গাইড', '📚 Learning guides')],

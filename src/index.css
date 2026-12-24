@@ -2874,3 +2874,15 @@ a:hover{color:var(--accent-deep)}
 .mt-lesson strong{display:block;margin-bottom:3px}
 .mt-lesson small{color:#555;line-height:1.55;display:block}
 .mt-lesson.done strong{text-decoration:line-through;opacity:.6}
+
+/* Live Machine (visitor's own InstaBox) */
+.term-mode-toggle{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px auto}
+.term-mode{padding:10px 18px;border-radius:999px;border:2px solid #111;background:#fff;font-weight:700;cursor:pointer}
+.term-mode.active{background:#111;color:#7CFC9A}
+.live-machine{max-width:900px;margin:0 auto;text-align:left}
+.live-keyform{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.live-keyform input{flex:1;min-width:240px;padding:12px 14px;border:2px solid #111;border-radius:12px;font-family:monospace}
+.live-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.live-controls select{padding:10px;border:2px solid #111;border-radius:10px;max-width:100%}
+.live-status{font-weight:600;margin:8px 0 14px}
+.live-window{margin-top:6px}
