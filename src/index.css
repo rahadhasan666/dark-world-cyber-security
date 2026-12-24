@@ -2596,3 +2596,40 @@ a:hover{color:var(--accent-deep)}
   .page-transition{animation:none}
   .title-anim .title-word{opacity:1;transform:none;animation:none}
 }
+
+/* CTF + Quiz + keyless API tools (2026-12-24) */
+.ctf-float{position:fixed;right:18px;bottom:78px;z-index:80;display:inline-flex;align-items:center;gap:6px;
+  padding:11px 18px;border-radius:999px;border:2px solid var(--ink);
+  background:linear-gradient(120deg,var(--accent-a),var(--accent-b));color:var(--ink);
+  font-weight:900;font-size:14.5px;text-decoration:none;box-shadow:0 12px 32px var(--accent-glow-soft);
+  animation:ctf-pulse 2.2s ease-in-out infinite;transition:transform .2s ease}
+.ctf-float:hover{transform:translateY(-3px) scale(1.04)}
+@keyframes ctf-pulse{0%,100%{box-shadow:0 12px 32px var(--accent-glow-soft)}50%{box-shadow:0 12px 44px var(--accent-glow)}}
+@media (max-width:640px){.ctf-float{right:12px;bottom:70px;padding:9px 14px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.ctf-float{animation:none}}
+.ctf-tabs{margin-top:18px}
+.ctf-tabs .chip{font-size:15px;padding:10px 22px}
+.ctf-scorebar{max-width:720px;margin:0 auto 28px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--ink);border-radius:20px;padding:22px}
+.ctf-scorebar .strength-bar{margin:14px 0 8px}
+.ctf-scorebar .btn{margin:8px 4px 0}
+.ctf-card.solved{border-color:var(--accent-c);background:var(--accent-soft)}
+.ctf-pts{float:right;background:var(--accent-b);border:2px solid var(--ink);border-radius:999px;
+  padding:2px 10px;font-size:12px;font-weight:900}
+.ctf-data{word-break:break-all;white-space:pre-wrap}
+.ctf-hidden{color:#fff;user-select:text;background:#fff;border-radius:8px;padding:6px;font-size:14px}
+.ctf-hidden::selection{background:var(--accent-b);color:var(--ink)}
+.ctf-done{font-weight:800}
+.ctf-ok{color:var(--accent-deep);font-weight:800}
+.ctf-hint-btn{margin-top:10px;background:none;border:none;cursor:pointer;font-weight:800;
+  color:var(--accent-deep);font-size:14px;padding:4px 0}
+.ctf-hint{background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.quiz-opts{display:grid;gap:8px;margin-top:12px}
+.quiz-opt{text-align:left;border:2px solid var(--ink);background:#fff;border-radius:12px;
+  padding:11px 14px;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s ease,transform .15s ease}
+.quiz-opt:hover:not(:disabled){background:var(--accent-soft);transform:translateX(4px)}
+.quiz-opt.correct{background:var(--accent-b)}
+.quiz-opt.wrong{background:#fecaca}
+.quiz-opt:disabled{cursor:default;opacity:.92}
+.qr-out{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:14px}
+.qr-out img{border:2px solid var(--ink);border-radius:16px;background:#fff}

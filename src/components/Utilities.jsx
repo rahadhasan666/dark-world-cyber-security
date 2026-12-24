@@ -169,6 +169,164 @@ function IpTool() {
   )
 }
 
+// --- Free keyless-API tools (2026-12-24): no account, no API key. ---
+
+function BreachTool() {
+  const { L } = useLang()
+  const [pw, setPw] = useState('')
+  const [res, setRes] = useState(null)
+  const [busy, setBusy] = useState(false)
+  async function check() {
+    if (!pw) return
+    setBusy(true); setRes(null)
+    try {
+      // k-anonymity: only first 5 chars of the SHA-1 hash leave the browser.
+      const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(pw))
+      const hash = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase()
+      const r = await fetch(`https://api.pwnedpasswords.com/range/${hash.slice(0, 5)}`)
+      const text = await r.text()
+      const line = text.split('\n').find((l) => l.startsWith(hash.slice(5)))
+      setRes(line ? Number(line.split(':')[1]) : 0)
+    } catch { setRes(-1) }
+    setBusy(false)
+  }
+  return (
+    <article className="tool-card util-card">
+      <h3>{L('পাসওয়ার্ড লিক চেকার', 'Password Leak Checker')} 🔓</h3>
+      <p>{L('তোমার পাসওয়ার্ড কোনো ডেটা ব্রিচে ফাঁস হয়েছে কিনা দেখো (Have I Been Pwned)। পাসওয়ার্ড পাঠানো হয় না — শুধু হ্যাশের প্রথম ৫ অক্ষর যায়।',
+        'Check if your password appeared in a data breach (Have I Been Pwned). The password is never sent — only the first 5 hash characters.')}</p>
+      <div className="util-row">
+        <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder={L('পাসওয়ার্ড লিখো…', 'Type a password…')} aria-label={L('লিক চেক পাসওয়ার্ড', 'Leak check password')} autoComplete="off" onKeyDown={(e) => e.key === 'Enter' && check()} />
+        <button type="button" className="btn btn-primary" onClick={check} disabled={busy}>{busy ? L('দেখছি…', 'Checking…') : L('চেক করো', 'Check')}</button>
+      </div>
+      {res === 0 && <p className="ctf-ok">✅ {L('ভালো খবর! এই পাসওয়ার্ড কোনো পরিচিত ব্রিচে পাওয়া যায়নি।', 'Good news! This password was not found in any known breach.')}</p>}
+      {res > 0 && <p className="util-error">🚨 {L(`সতর্কতা! এই পাসওয়ার্ড ${res.toLocaleString()} বার ব্রিচে পাওয়া গেছে — এখনই বদলে ফেলো!`, `Warning! This password was found ${res.toLocaleString()} times in breaches — change it now!`)}</p>}
+      {res === -1 && <p className="util-error">{L('চেক করা যায়নি, আবার চেষ্টা করো।', 'Could not check, try again.')}</p>}
+    </article>
+  )
+}
+
+function QrTool() {
+  const { L } = useLang()
+  const [text, setText] = useState('')
+  const src = text.trim() ? `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=${encodeURIComponent(text.trim())}` : ''
+  return (
+    <article className="tool-card util-card">
+      <h3>{L('QR কোড জেনারেটর', 'QR Code Generator')} 📱</h3>
+      <p>{L('লিংক বা লেখা দিলে QR কোড বানিয়ে দেবে — ডাউনলোড করে শেয়ার করো।', 'Turn any link or text into a QR code — download and share it.')}</p>
+      <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder={L('লিংক বা লেখা লিখো…', 'Type a link or text…')} aria-label="QR text" />
+      {src && (
+        <div className="qr-out">
+          <img src={src} alt="QR code" width="220" height="220" />
+          <a className="btn btn-primary" href={src} download="dark-world-qr.png" target="_blank" rel="noopener noreferrer">⬇ {L('QR ডাউনলোড', 'Download QR')}</a>
+        </div>
+      )}
+    </article>
+  )
+}
+
+function GeoTool() {
+  const { L } = useLang()
+  const [ip, setIp] = useState('')
+  const [res, setRes] = useState(null)
+  const [busy, setBusy] = useState(false)
+  async function lookup() {
+    setBusy(true); setRes(null)
+    try {
+      const r = await fetch(`https://ipwho.is/${encodeURIComponent(ip.trim())}`)
+      const d = await r.json()
+      setRes(d.success ? d : { error: d.message || 'not found' })
+    } catch { setRes({ error: 'network' }) }
+    setBusy(false)
+  }
+  return (
+    <article className="tool-card util-card">
+      <h3>{L('IP লোকেশন চেকার', 'IP Location Checker')} 🌍</h3>
+      <p>{L('যেকোনো IP কোন দেশ/শহর থেকে আসছে দেখো। খালি রাখলে তোমার নিজের IP দেখাবে।', 'See which country/city any IP comes from. Leave empty for your own IP.')}</p>
+      <div className="util-row">
+        <input type="text" value={ip} onChange={(e) => setIp(e.target.value)} placeholder={L('IP লিখো… (খালি = নিজেরটা)', 'Enter IP… (empty = yours)')} aria-label="IP address" onKeyDown={(e) => e.key === 'Enter' && lookup()} />
+        <button type="button" className="btn btn-primary" onClick={lookup} disabled={busy}>{busy ? L('খুঁজছি…', 'Looking…') : L('দেখো', 'Check')}</button>
+      </div>
+      {res?.error && <p className="util-error">{L('তথ্য পাওয়া যায়নি — IP ঠিক আছে কিনা দেখো।', 'No info found — check the IP.')}</p>}
+      {res && !res.error && (
+        <div className="util-result">
+          <p><strong>{res.ip}</strong> {res.flag?.emoji || ''}</p>
+          <p>{L('দেশ', 'Country')}: <strong>{res.country}</strong> • {L('শহর', 'City')}: <strong>{res.city}</strong> • {L('অঞ্চল', 'Region')}: {res.region}</p>
+          <p>ISP: {res.connection?.isp || '—'} • {L('টাইমজোন', 'Timezone')}: {res.timezone?.id || '—'}</p>
+        </div>
+      )}
+    </article>
+  )
+}
+
+function HeadersTool() {
+  const { L } = useLang()
+  const [domain, setDomain] = useState('')
+  const [res, setRes] = useState(null)
+  const [busy, setBusy] = useState(false)
+  async function check() {
+    const name = domain.trim().replace(/^https?:\/\//, '').split('/')[0]
+    if (!name) return
+    setBusy(true); setRes(null)
+    try {
+      const r = await fetch(`https://api.hackertarget.com/httpheaders/?q=${encodeURIComponent(name)}`)
+      const text = await r.text()
+      if (/error|exceeded/i.test(text) && text.length < 200) throw new Error(text)
+      const wanted = ['strict-transport-security', 'content-security-policy', 'x-frame-options', 'x-content-type-options', 'referrer-policy', 'permissions-policy']
+      const lower = text.toLowerCase()
+      setRes({ raw: text.trim(), checks: wanted.map((h) => [h, lower.includes(h + ':')]) })
+    } catch { setRes({ error: true }) }
+    setBusy(false)
+  }
+  return (
+    <article className="tool-card util-card">
+      <h3>{L('ওয়েবসাইট সিকিউরিটি হেডার চেকার', 'Website Security Headers Checker')} 🛡️</h3>
+      <p>{L('যেকোনো ওয়েবসাইটের সিকিউরিটি হেডার আছে কিনা দেখো — HSTS, CSP, X-Frame-Options ইত্যাদি।', 'Check if a website sends security headers — HSTS, CSP, X-Frame-Options and more.')}</p>
+      <div className="util-row">
+        <input type="text" value={domain} onChange={(e) => setDomain(e.target.value)} placeholder={L('ডোমেইন লিখো… যেমন: darkworld.cv', 'Enter a domain… e.g. darkworld.cv')} aria-label={L('হেডার চেক ডোমেইন', 'Headers check domain')} onKeyDown={(e) => e.key === 'Enter' && check()} />
+        <button type="button" className="btn btn-primary" onClick={check} disabled={busy}>{busy ? L('দেখছি…', 'Checking…') : L('চেক করো', 'Check')}</button>
+      </div>
+      {res?.error && <p className="util-error">{L('চেক করা যায়নি (ফ্রি লিমিট শেষ হতে পারে) — একটু পরে আবার চেষ্টা করো।', 'Could not check (free limit may be reached) — try again later.')}</p>}
+      {res && !res.error && (
+        <div className="util-result">
+          {res.checks.map(([h, ok]) => <p key={h}>{ok ? '✅' : '❌'} <code>{h}</code></p>)}
+          <p><strong>{L('স্কোর', 'Score')}: {res.checks.filter(([, ok]) => ok).length}/{res.checks.length}</strong></p>
+        </div>
+      )}
+    </article>
+  )
+}
+
+function ShortenerTool() {
+  const { L } = useLang()
+  const [url, setUrl] = useState('')
+  const [res, setRes] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function shorten() {
+    const u = url.trim()
+    if (!/^https?:\/\//i.test(u)) { setRes('!'); return }
+    setBusy(true); setRes('')
+    try {
+      const r = await fetch(`https://is.gd/create.php?format=simple&url=${encodeURIComponent(u)}`)
+      const text = (await r.text()).trim()
+      setRes(text.startsWith('http') ? text : '!')
+    } catch { setRes('!') }
+    setBusy(false)
+  }
+  return (
+    <article className="tool-card util-card">
+      <h3>{L('URL শর্টনার', 'URL Shortener')} 🔗</h3>
+      <p>{L('লম্বা লিংক ছোট করো (is.gd) — অ্যাকাউন্ট লাগবে না।', 'Shorten long links (is.gd) — no account needed.')}</p>
+      <div className="util-row">
+        <input type="text" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" aria-label="URL to shorten" onKeyDown={(e) => e.key === 'Enter' && shorten()} />
+        <button type="button" className="btn btn-primary" onClick={shorten} disabled={busy}>{busy ? L('করছি…', 'Working…') : L('ছোট করো', 'Shorten')}</button>
+      </div>
+      {res === '!' && <p className="util-error">{L('সঠিক https:// লিংক দাও।', 'Enter a valid https:// link.')}</p>}
+      {res && res !== '!' && <div className="util-line"><code>{res}</code><CopyBtn text={res} /></div>}
+    </article>
+  )
+}
+
 export default function Utilities() {
   const { L } = useLang()
   return (
@@ -176,14 +334,19 @@ export default function Utilities() {
       <header className="learn-hero">
         <span className="badge">{L('UTILITIES • ব্রাউজারেই চলে', 'UTILITIES • RUNS IN YOUR BROWSER')}</span>
         <h1>{L('ইউটিলিটি টুলস', 'Utility Tools')}</h1>
-        <p className="learn-sub">{L('পাসওয়ার্ড চেকার, Hash, Base64 আর IP/DNS চেকার — সব তোমার ব্রাউজারেই, কোনো ডেটা সার্ভারে যায় না।', 'Password checker, Hash, Base64 and IP/DNS checker — all in your browser, no data goes to a server.')}</p>
+        <p className="learn-sub">{L('পাসওয়ার্ড চেকার, লিক চেকার, Hash, Base64, QR, IP লোকেশন, সিকিউরিটি হেডার আর URL শর্টনার — অ্যাকাউন্ট ছাড়াই ফ্রি। পাসওয়ার্ড কখনোই পাঠানো হয় না।', 'Password checker, leak checker, Hash, Base64, QR, IP location, security headers and URL shortener — free, no account. Passwords are never sent.')}</p>
       </header>
       <section className="section learn-section">
         <div className="tools-grid">
           <PasswordChecker />
+          <BreachTool />
           <HashTool />
           <Base64Tool />
+          <QrTool />
           <IpTool />
+          <GeoTool />
+          <HeadersTool />
+          <ShortenerTool />
         </div>
       </section>
     </div>
