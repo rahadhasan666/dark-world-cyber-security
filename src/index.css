@@ -2881,7 +2881,9 @@ a:hover{color:var(--accent-deep)}
 .term-mode.active{background:#111;color:#7CFC9A}
 .live-window{margin-top:6px}
 
-.live-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.live-chip{padding:6px 12px;border-radius:999px;border:2px solid #111;background:#fff;font-family:monospace;font-weight:700;cursor:pointer}.live-chip:hover{background:#111;color:#7CFC9A}
+.live-machine .term-warn{text-align:center;max-width:900px;margin:12px auto}
+.live-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;text-align:center;margin:12px auto}
+.term-quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;margin:12px auto}.live-chip{padding:6px 12px;border-radius:999px;border:2px solid #111;background:#fff;font-family:monospace;font-weight:700;cursor:pointer}.live-chip:hover{background:#111;color:#7CFC9A}
 .term-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;max-width:1000px;margin:28px auto}
 .term-builder-head{text-align:center;margin-left:auto;margin-right:auto}
 .term-builder-head .kicker,.term-builder-head h2,.term-builder-head p{margin-left:auto;margin-right:auto;text-align:center}
