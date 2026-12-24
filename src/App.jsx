@@ -30,6 +30,7 @@ import Ctf from './components/Ctf.jsx'
 import Typing from './components/Typing.jsx'
 import { AboutPage, ContactPage, PrivacyPage, TermsPage } from './components/Legal.jsx'
 import { InstallPrompt, SoundToggle, useClickSound, useMagneticSpotlight, useScrollParallax } from './components/Fx.jsx'
+import { HologramLauncher, HologramPad } from './components/Hologram.jsx'
 
 const SITE = 'https://www.darkworld.cv'
 
@@ -643,6 +644,20 @@ export default function App() {
   // (useScrollParallax) — using it earlier throws a TDZ ReferenceError
   // and blanks the whole app after the splash (2026-12-24 bug).
   const [lang, setLang] = useState(() => langFromPath(window.location.pathname))
+  // Hologram Mode (2026-12-24): opt-in sci-fi hologram skin for the
+  // whole site. Default is the normal design; choice persists.
+  const [hologram, setHologram] = useState(() => {
+    try { return window.localStorage.getItem('dw-hologram') === '1' } catch { return false }
+  })
+  const [holoOpen, setHoloOpen] = useState(false)
+  useEffect(() => {
+    document.documentElement.classList.toggle('hologram', hologram)
+    try { window.localStorage.setItem('dw-hologram', hologram ? '1' : '0') } catch { /* ignore */ }
+    if (!hologram) setHoloOpen(false)
+  }, [hologram])
+  const toggleHologram = () => {
+    if (hologram) { setHologram(false) } else { setHologram(true); setHoloOpen(true) }
+  }
   useCardTilt()
   useMagneticSpotlight()
   useScrollParallax(`${route}-${lang}`)
@@ -679,6 +694,14 @@ export default function App() {
     }
     setRoute(getRoute())
     window.scrollTo(0, 0)
+  }
+
+  function openHoloPage(path) {
+    setHoloOpen(false)
+    navigate(path)
+    // Zoom-in: the chosen panel rushes toward the viewer into the page.
+    document.documentElement.classList.add('holo-zoom-in')
+    window.setTimeout(() => document.documentElement.classList.remove('holo-zoom-in'), 750)
   }
 
   function switchLang(next) {
@@ -879,6 +902,18 @@ export default function App() {
   return (
     <LangContext.Provider value={lang}>
     <div className="app">
+      <div className="holo-fx holo-gridfloor" aria-hidden="true" />
+      <div className="holo-fx holo-scanlines" aria-hidden="true" />
+      <div className="holo-fx holo-vignette" aria-hidden="true" />
+      <button
+        type="button"
+        className={`holo-toggle${hologram ? ' on' : ''}`}
+        aria-pressed={hologram}
+        aria-label={lang === 'en' ? 'Toggle hologram mode' : 'হলোগ্রাম মোড চালু বা বন্ধ করো'}
+        onClick={toggleHologram}
+      >
+        ◈ {lang === 'en' ? 'HOLOGRAM' : 'হলোগ্রাম'}
+      </button>
       <ScrollProgress />
       <Cursor />
       <GravityCanvas />
@@ -964,6 +999,15 @@ export default function App() {
       <SoundToggle />
       <InstallPrompt />
       <MusicPlayer />
+      {hologram && !holoOpen && <HologramPad lang={lang} onOpen={() => setHoloOpen(true)} />}
+      {hologram && holoOpen && (
+        <HologramLauncher
+          lang={lang}
+          onClose={() => setHoloOpen(false)}
+          onExit={() => setHologram(false)}
+          onOpenPage={openHoloPage}
+        />
+      )}
       <GlobalSearch onNavigate={navigate} />
     </div>
     </LangContext.Provider>

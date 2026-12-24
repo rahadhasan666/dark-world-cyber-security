@@ -6,6 +6,14 @@ import { applyTheme } from './theme.js'
 
 applyTheme()
 
+// Hologram Mode: apply the persisted choice before first paint so a
+// returning hologram visitor never sees a flash of the normal design.
+try {
+  if (window.localStorage.getItem('dw-hologram') === '1') {
+    document.documentElement.classList.add('hologram')
+  }
+} catch { /* ignore */ }
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />

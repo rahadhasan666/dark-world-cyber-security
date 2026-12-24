@@ -246,6 +246,7 @@ function MusicParticles({ playing, audioRef }) {
     if (!ctx) return undefined
     const st = stateRef.current
     const COLORS = [THEME.b, THEME.a, THEME.c, '#ffffff']
+    const HOLO_COLORS = ['#22d3ee', '#a5f3fc', '#2dd4bf', '#e0fbff']
     let W = 0; let H = 0
 
     const resize = () => {
@@ -261,7 +262,7 @@ function MusicParticles({ playing, audioRef }) {
           r: 1 + Math.random() * 2.6,
           vx: (Math.random() - 0.5) * 0.22, vy: -(0.08 + Math.random() * 0.3),
           ph: Math.random() * Math.PI * 2, sw: 0.4 + Math.random() * 0.9,
-          c: COLORS[Math.floor(Math.random() * COLORS.length)],
+          ci: Math.floor(Math.random() * COLORS.length),
           tw: 0.5 + Math.random(),
         })
       }
@@ -291,8 +292,9 @@ function MusicParticles({ playing, audioRef }) {
         const a = st.alpha * tw * (0.16 + pulse * 0.5)
         const r = p.r * (1 + pulse * 0.85)
         ctx.globalAlpha = a
-        ctx.fillStyle = p.c
-        ctx.shadowColor = p.c
+        const col = (document.documentElement.classList.contains('hologram') ? HOLO_COLORS : COLORS)[p.ci]
+        ctx.fillStyle = col
+        ctx.shadowColor = col
         ctx.shadowBlur = 6 + pulse * 14
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill()
       }
