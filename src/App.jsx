@@ -650,6 +650,31 @@ export default function App() {
     }
   }, [route])
 
+  // Click water-ripple effect (2026-12-24): rings spread from the click
+  // point, pointer-events none, removed after the animation.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const onClick = (e) => {
+      for (let i = 0; i < 3; i += 1) {
+        const ring = document.createElement('span')
+        ring.className = 'click-ripple'
+        ring.style.left = `${e.clientX}px`
+        ring.style.top = `${e.clientY}px`
+        ring.style.animationDelay = `${i * 0.14}s`
+        document.body.appendChild(ring)
+        window.setTimeout(() => ring.remove(), 1100 + i * 140)
+      }
+      const drop = document.createElement('span')
+      drop.className = 'click-drop'
+      drop.style.left = `${e.clientX}px`
+      drop.style.top = `${e.clientY}px`
+      document.body.appendChild(drop)
+      window.setTimeout(() => drop.remove(), 500)
+    }
+    window.addEventListener('click', onClick, { passive: true })
+    return () => window.removeEventListener('click', onClick)
+  }, [])
+
   function goSection(id) {
     if (route !== 'home') navigate('/')
     window.setTimeout(() => {

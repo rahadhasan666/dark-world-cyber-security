@@ -2202,3 +2202,17 @@ button.thumb:focus-visible {
  .hero-bg,.hero-shape,.hero-ring,.hero-premium .wordmark-dot,.hero-premium .hero-photo-glow{animation:none}
  .hero-premium .btn::after{display:none}
 }
+
+/* Cyber sword cursor + click water ripple (2026-12-24) */
+body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M3%203%20L19%2013%20L15.5%2016.5%20L6.5%209%20Z%27%20fill%3D%27%23e8f5c8%27%20stroke%3D%27%230b0b0b%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M3%203%20L15.5%2016.5%27%20stroke%3D%27%238fc31a%27%20stroke-width%3D%271.4%27%2F%3E%3Cpath%20d%3D%27M14%2018%20L18%2014%20L20.5%2016.5%20L16.5%2020.5%20Z%27%20fill%3D%27%230b0b0b%27%2F%3E%3Cpath%20d%3D%27M17.5%2019.5%20L25%2027%27%20stroke%3D%27%230b0b0b%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2729%27%20r%3D%272.6%27%20fill%3D%27%23c6f135%27%20stroke%3D%27%230b0b0b%27%20stroke-width%3D%271.4%27%2F%3E%3C%2Fsvg%3E") 3 3,auto}
+a,button,[role="button"],summary,label,select,.btn,.card,.video-card{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M3%203%20L19%2013%20L15.5%2016.5%20L6.5%209%20Z%27%20fill%3D%27%23c6f135%27%20stroke%3D%27%230b0b0b%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M3%203%20L15.5%2016.5%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.4%27%2F%3E%3Cpath%20d%3D%27M14%2018%20L18%2014%20L20.5%2016.5%20L16.5%2020.5%20Z%27%20fill%3D%27%230b0b0b%27%2F%3E%3Cpath%20d%3D%27M17.5%2019.5%20L25%2027%27%20stroke%3D%27%230b0b0b%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2729%27%20r%3D%272.6%27%20fill%3D%27%23c6f135%27%20stroke%3D%27%230b0b0b%27%20stroke-width%3D%271.4%27%2F%3E%3C%2Fsvg%3E") 3 3,pointer}
+input,textarea,[contenteditable="true"],.term-body,.term-input,.nano-body{cursor:text}
+.click-ripple{position:fixed;z-index:9999;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;
+ border:2.5px solid rgba(156,203,29,.85);box-shadow:0 0 0 1px rgba(34,211,238,.35),inset 0 0 12px rgba(34,211,238,.35);
+ animation:click-ripple-spread .95s cubic-bezier(.16,.7,.3,1) forwards}
+.click-drop{position:fixed;z-index:9999;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(198,241,53,.95),rgba(34,211,238,.55) 70%,transparent);
+ animation:click-drop-pop .45s ease-out forwards}
+@keyframes click-ripple-spread{0%{transform:scale(.35);opacity:.95}70%{opacity:.45}100%{transform:scale(7.5);opacity:0}}
+@keyframes click-drop-pop{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.click-ripple,.click-drop{display:none}}
