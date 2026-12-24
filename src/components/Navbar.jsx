@@ -46,6 +46,17 @@ export default function Navbar({ onSection, onNavigate, lang, onSwitchLang }) {
           </span>
           DARK WORLD <span className="logo-accent">| CYBER SECURITY</span>
         </a>
+        <div className="nav-search-bar" role="search">
+          <SearchIcon />
+          <input
+            type="search"
+            aria-label={L('সার্চ করো', 'Search')}
+            placeholder={L('সার্চ করো... ভিডিও, টুল, ব্লগ', 'Search... videos, tools, blog')}
+            onFocus={() => { setOpen(false); window.dispatchEvent(new CustomEvent('dw-search-open')) }}
+            onChange={(e) => window.dispatchEvent(new CustomEvent('dw-search-open', { detail: { q: e.target.value } }))}
+          />
+          <kbd>Ctrl K</kbd>
+        </div>
         <button
           className="nav-search-btn"
           type="button"

@@ -100,7 +100,7 @@ export function GlobalSearch({ onNavigate }) {
   const inputRef = useRef(null)
 
   useEffect(() => {
-    const onOpen = () => { setOpen(true); setQ(''); setActive(0) }
+    const onOpen = (e) => { setOpen(true); setQ(e?.detail?.q || ''); setActive(0) }
     const onKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); onOpen() }
       if (e.key === 'Escape') setOpen(false)

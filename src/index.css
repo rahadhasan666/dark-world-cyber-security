@@ -2312,3 +2312,26 @@ input,textarea,[contenteditable="true"],.term-body,.term-input,.nano-body{cursor
   .thumb-img{transition:none;opacity:1}
   .back-to-top,.nav,.nav-inner{transition:none}
 }
+
+/* Popular grid centering + navbar search bar (2026-12-24) */
+/* Laptop: 3 equal columns filling full width (popular=3, latest=6,
+   blog teaser=3) — no 4th empty column squeezing cards to the left. */
+@media (min-width:1025px){
+  .video-grid,.video-grid.three,.blog-grid{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:center}
+}
+/* Expanded navbar search bar (laptop); icon button on smaller screens */
+.nav-search-bar{display:none}
+@media (min-width:1240px){
+  .nav-search-btn{display:none}
+  .nav-search-bar{display:flex;align-items:center;gap:8px;flex:0 1 260px;min-width:160px;
+    background:#f2f2f2;border:1.5px solid transparent;border-radius:999px;padding:0 12px;height:42px;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .nav-search-bar:focus-within{background:#fff;border-color:var(--lime-deep);box-shadow:0 8px 24px rgba(11,11,11,.14)}
+  .nav-search-bar svg{width:18px;height:18px;flex:none;color:var(--muted)}
+  .nav-search-bar input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:13.5px;color:var(--ink)}
+  .nav-search-bar input::placeholder{color:var(--muted)}
+  .nav-search-bar kbd{flex:none;font-family:inherit;font-size:10.5px;font-weight:700;color:var(--muted);
+    background:#fff;border:1px solid #e2e2e2;border-radius:6px;padding:2px 6px}
+}
+@media (min-width:1240px) and (max-width:1399px){.nav-search-bar{flex-basis:185px}.nav-search-bar kbd{display:none}}
+@media (min-width:1400px) and (max-width:1599px){.nav-search-bar{flex-basis:225px}}
