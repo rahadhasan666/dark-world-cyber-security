@@ -132,8 +132,22 @@ export function PopularVideos() {
   )
 }
 
+const VIDEO_CATEGORIES = [
+  { id: 'all', label: 'সব', test: () => true },
+  { id: 'kali', label: 'Kali Linux', test: (t) => t.includes('kali') },
+  { id: 'web', label: 'Web Security', test: (t) => /sql|burp|zap|nuclei|injection|svg|website/.test(t) },
+  { id: 'wifi', label: 'Wi-Fi ও নেটওয়ার্ক', test: (t) => /wifi|wi-fi|bettercap|mitm|ngrok/.test(t) },
+  { id: 'osint', label: 'OSINT', test: (t) => /spiderfoot|osint|recon|strombreaker/.test(t) },
+  { id: 'awareness', label: 'সচেতনতা', test: (t) => /social engineering|cyber attack|remote access|রক্ষা/.test(t) },
+]
+
 export function AllVideos() {
   const [playingId, setPlayingId] = useState(null)
+  const [query, setQuery] = useState('')
+  const [cat, setCat] = useState('all')
+  const q = query.trim().toLowerCase()
+  const active = VIDEO_CATEGORIES.find((c) => c.id === cat) || VIDEO_CATEGORIES[0]
+  const list = VIDEOS.filter((v) => active.test(v.title.toLowerCase()) && (!q || v.title.toLowerCase().includes(q)))
   return (
     <section className="section" id="all">
       <div className="section-head reveal">
@@ -142,6 +156,28 @@ export function AllVideos() {
         <p>চ্যানেলের {VIDEOS.length}টি লং ভিডিওর পুরো তালিকা। নতুন ভিডিও আসলে এখানে যোগ হবে।</p>
         <ViewsUpdatedNote />
       </div>
+      <div className="video-search">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="ভিডিও খুঁজো… যেমন: kali, wifi, sql"
+          aria-label="ভিডিও খুঁজো"
+        />
+        <div className="chip-row">
+          {VIDEO_CATEGORIES.map((c) => (
+            <button key={c.id} type="button" className={`chip${cat === c.id ? ' active' : ''}`} onClick={() => setCat(c.id)}>
+              {c.label}
+            </button>
+          ))}
+        </div>
+        {(q || cat !== 'all') && (
+          <p className="views-updated">{list.length}টি ভিডিও পাওয়া গেছে <button type="button" className="chip" onClick={() => { setQuery(''); setCat('all') }}>সার্চ মুছো</button></p>
+        )}
+      </div>
+      {list.length === 0 ? (
+        <p className="center">কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজে দেখো।</p>
+      ) : (
       <div className="table-wrap reveal">
         <table className="archive-table">
           <thead>
@@ -154,7 +190,7 @@ export function AllVideos() {
             </tr>
           </thead>
           <tbody>
-            {VIDEOS.map((v, i) => (
+            {list.map((v, i) => (
               <Fragment key={v.id}>
                 <tr>
                   <td>{i + 1}</td>
@@ -195,6 +231,7 @@ export function AllVideos() {
           </tbody>
         </table>
       </div>
+      )}
     </section>
   )
 }

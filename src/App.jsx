@@ -5,12 +5,14 @@ import Hero from './components/Hero.jsx'
 import Categories from './components/Categories.jsx'
 import Learning from './components/Learning.jsx'
 import Tools from './components/Tools.jsx'
+import Blog, { BlogTeaser } from './components/Blog.jsx'
+import Utilities from './components/Utilities.jsx'
 import { FacebookIcon, MessengerIcon } from './components/icons.jsx'
 import { AllVideos, LatestVideos, PopularVideos } from './components/Videos.jsx'
 import Achievements from './components/Achievements.jsx'
 import { LeaderboardAd, MidPageAds, NativeAd, SideAds } from './components/Ads.jsx'
 import { About, Footer } from './components/About.jsx'
-import { LATEST_VIDEOS, watchUrl } from './data/videos.js'
+import { CHANNEL, LATEST_VIDEOS, viewsUpdatedLabel, watchUrl } from './data/videos.js'
 import { TOOLS } from './data/tools.js'
 
 const SITE = 'https://dark-world-cyber-security.vercel.app'
@@ -33,6 +35,16 @@ const ROUTE_SEO = {
       'DARK WORLD-এর ফ্রি টুলস স্টোর — DARK TOOLS, SEO Analyzer, Win10 Lite ISO সহ APK, ISO, ZIP ফাইল এক ক্লিকে ডাউনলোড করো, সম্পূর্ণ ফ্রি। সব ফাইল সরাসরি GitHub থেকে।',
     canonical: `${SITE}/tools`,
   },
+  blog: {
+    title: 'ব্লগ — বাংলায় সাইবার সিকিউরিটি গাইড | DARK WORLD',
+    description: 'Kali Linux, SQLMap, Scapy, Wi-Fi সিকিউরিটি, ফিশিং সচেতনতা আর পাসওয়ার্ড সিকিউরিটি নিয়ে বাংলায় লিখিত গাইড — DARK WORLD ব্লগ।',
+    canonical: `${SITE}/blog`,
+  },
+  utilities: {
+    title: 'ইউটিলিটি টুলস — পাসওয়ার্ড চেকার, Hash, Base64, IP চেকার | DARK WORLD',
+    description: 'ব্রাউজারেই চলা ফ্রি ইউটিলিটি: পাসওয়ার্ড স্ট্রেংথ চেকার, SHA Hash জেনারেটর, Base64 এনকোড/ডিকোড, IP ও DNS চেকার।',
+    canonical: `${SITE}/utilities`,
+  },
   learn: {
     title: 'Cyber Security Learning — Kali Linux বেসিক কমান্ড ও টুল গাইড (বাংলায়) | DARK WORLD',
     description:
@@ -42,13 +54,18 @@ const ROUTE_SEO = {
 }
 
 function getRoute() {
-  // Legacy hash routes (#/tools, #/learn) still resolve, then redirect.
-  if (window.location.hash === '#/learn') return 'learn'
-  if (window.location.hash === '#/tools') return 'tools'
   const path = window.location.pathname.replace(/\/$/, '') || '/'
   if (path === '/learn') return 'learn'
   if (path === '/tools') return 'tools'
+  if (path === '/blog') return 'blog'
+  if (path.startsWith('/blog/')) return 'blog-article'
+  if (path === '/utilities') return 'utilities'
   return 'home'
+}
+
+function blogSlug() {
+  const path = window.location.pathname.replace(/\/$/, '')
+  return path.startsWith('/blog/') ? decodeURIComponent(path.slice(6)) : null
 }
 
 function setMeta(attr, key, value) {
@@ -227,6 +244,45 @@ function LearnBanner({ onNavigate }) {
   )
 }
 
+function SubscriberBand() {
+  return (
+    <section className="section">
+      <div className="subscriber-band reveal">
+        <div>
+          <span className="kicker">CHANNEL STATS</span>
+          <h2>{CHANNEL.subscribers}+ সাবস্ক্রাইবার • {CHANNEL.totalVideos} ভিডিও • {CHANNEL.totalViews.toLocaleString()}+ ভিউ</h2>
+          <p>সর্বশেষ আপডেট: {viewsUpdatedLabel()} (প্রতি ঘণ্টায় সিঙ্ক হয়)</p>
+        </div>
+        <a className="btn btn-primary" href={`${CHANNEL.url}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer">
+          Subscribe করো
+        </a>
+      </div>
+    </section>
+  )
+}
+
+function NotifyBanner() {
+  return (
+    <section className="section">
+      <div className="learn-banner reveal">
+        <div className="learn-banner-text">
+          <span className="kicker">নতুন ভিডিওর খবর পাও</span>
+          <h2>নতুন ভিডিও এলে সবার আগে জানো</h2>
+          <p>YouTube-এ Subscribe করে বেল আইকন চালু করো, আর Messenger গ্রুপে জয়েন করো — নতুন ভিডিও ও টিপস সরাসরি পেয়ে যাবে।</p>
+        </div>
+        <div className="btn-row">
+          <a className="btn btn-primary" href={`${CHANNEL.url}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer">
+            YouTube Subscribe
+          </a>
+          <a className="btn btn-ghost" href={MESSENGER_GROUP_URL} target="_blank" rel="noopener noreferrer">
+            <MessengerIcon /> Messenger গ্রুপ
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function App() {
   const [route, setRoute] = useState(getRoute)
 
@@ -255,7 +311,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    applySeo(route)
+    applySeo(route === 'blog-article' ? 'blog' : route)
   }, [route])
 
   useEffect(() => {
@@ -298,9 +354,14 @@ export default function App() {
           <Learning />
         ) : route === 'tools' ? (
           <Tools />
+        ) : route === 'blog' || route === 'blog-article' ? (
+          <Blog slug={blogSlug()} onNavigate={navigate} />
+        ) : route === 'utilities' ? (
+          <Utilities />
         ) : (
           <>
             <Hero />
+            <SubscriberBand />
             <LeaderboardAd />
             <div className="dark-band">
               <Categories />
@@ -313,6 +374,8 @@ export default function App() {
             <PopularVideos />
             <AllVideos />
             <Achievements />
+            <BlogTeaser onNavigate={navigate} />
+            <NotifyBanner />
             <MessengerBanner />
             <SideAds />
             <About />

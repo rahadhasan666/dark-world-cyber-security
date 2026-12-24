@@ -56,6 +56,12 @@ export default function Navbar({ onSection, onNavigate }) {
           <a href="/tools" onClick={go('/tools')} className="nav-learn">
             Free Tools
           </a>
+          <a href="/blog" onClick={go('/blog')} className="nav-learn">
+            ব্লগ
+          </a>
+          <a href="/utilities" onClick={go('/utilities')} className="nav-learn">
+            ইউটিলিটি
+          </a>
           <a href="#latest" onClick={section('latest')}>
             লেটেস্ট ভিডিও
           </a>
