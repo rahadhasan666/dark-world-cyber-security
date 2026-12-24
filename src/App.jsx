@@ -689,7 +689,7 @@ export default function App() {
           <VideoPage id={videoId()} onNavigate={navigate} />
         ) : (
           <>
-            <Hero />
+            <Hero onNavigate={navigate} />
             <SubscriberBand />
             <LeaderboardAd />
             <div className="dark-band">

@@ -2136,3 +2136,15 @@ button.thumb:focus-visible {
 .video-page-player .inline-player{width:100%;aspect-ratio:16/9;border-radius:18px;border:2px solid #111}
 .video-card-img{width:100%;height:auto;border-radius:12px}
 @media (max-width:640px){.term-body{height:340px;font-size:12.5px}.roadmap-body{padding-left:18px}}
+
+/* Hero terminal highlight button + nano editor (2026-12-24) */
+.btn-terminal{background:var(--lime);color:var(--ink);border:2px solid var(--ink);box-shadow:0 10px 26px rgba(156,203,29,.45);animation:term-pulse 2.2s ease-in-out infinite}
+.btn-terminal:hover{background:var(--dark);color:var(--lime)}
+@keyframes term-pulse{0%,100%{box-shadow:0 10px 26px rgba(156,203,29,.45)}50%{box-shadow:0 10px 38px rgba(156,203,29,.85)}}
+@media (prefers-reduced-motion:reduce){.btn-terminal{animation:none}}
+.term-window{position:relative}
+.nano-overlay{position:absolute;inset:0;background:#0b0f0c;display:flex;flex-direction:column;z-index:5}
+.nano-head{background:#e8e8e8;color:#111;font-family:monospace;font-size:13px;padding:6px 14px;text-align:center}
+.nano-body{flex:1;background:#0b0f0c;color:#d7ffd7;border:0;outline:0;resize:none;padding:16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+.nano-foot{display:flex;gap:10px;align-items:center;background:#1a1f1b;color:#c8f7c5;padding:8px 14px;font-size:13px;flex-wrap:wrap}
+.nano-foot button{background:var(--lime);color:#111;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer}

@@ -91,8 +91,8 @@ function Counter({ target, suffix = '' }) {
   )
 }
 
-export default function Hero() {
-  const { L, lang } = useLang()
+export default function Hero({ onNavigate }) {
+  const { L, lang, lp } = useLang()
   const typed = useTypewriter(lang)
   const latest = LATEST_VIDEOS[0]
   return (
@@ -166,6 +166,13 @@ export default function Hero() {
           rel="noopener noreferrer"
         >
           <YoutubeIcon /> {L('YouTube-এ Subscribe করো', 'Subscribe on YouTube')}
+        </a>
+        <a
+          className="btn btn-terminal"
+          href={lp('/terminal')}
+          onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/terminal') } }}
+        >
+          💻 {L('Terminal Simulator — ব্রাউজারেই Kali টার্মিনাল চালাও', 'Terminal Simulator — run a Kali terminal in your browser')}
         </a>
         <a
           className="btn btn-ghost"
