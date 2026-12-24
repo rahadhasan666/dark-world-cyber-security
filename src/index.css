@@ -2886,3 +2886,5 @@ a:hover{color:var(--accent-deep)}
 .live-controls select{padding:10px;border:2px solid #111;border-radius:10px;max-width:100%}
 .live-status{font-weight:600;margin:8px 0 14px}
 .live-window{margin-top:6px}
+
+.live-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.live-chip{padding:6px 12px;border-radius:999px;border:2px solid #111;background:#fff;font-family:monospace;font-weight:700;cursor:pointer}.live-chip:hover{background:#111;color:#7CFC9A}

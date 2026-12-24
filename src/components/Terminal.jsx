@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n.jsx'
 import LiveMachine from './LiveMachine.jsx'
+import LiveDemo from './LiveDemo.jsx'
 
 /*
   DARK WORLD — Terminal simulator + command builders.
@@ -407,7 +408,7 @@ export default function Terminal({ onNavigate }) {
   const [sudoPending, setSudoPending] = useState(false)
   const cwd = displayPath(cwdArr)
   const [history, setHistory] = useState([])
-  const [mode, setMode] = useState('sim')
+  const [mode, setMode] = useState('demo')
   const histIdxRef = useRef(-1)
   const inputRef = useRef(null)
   const bodyRef = useRef(null)
@@ -1079,10 +1080,14 @@ export default function Terminal({ onNavigate }) {
         <button type="button" role="tab" aria-selected={mode === 'sim'} className={mode === 'sim' ? 'term-mode active' : 'term-mode'} onClick={() => setMode('sim')}>
           🧪 {L('সিমুলেটর (ডেমো)', 'Simulator (demo)')}
         </button>
+        <button type="button" role="tab" aria-selected={mode === 'demo'} className={mode === 'demo' ? 'term-mode active' : 'term-mode'} onClick={() => setMode('demo')}>
+          🟢 {L('Live Demo (সবার জন্য)', 'Live Demo (for everyone)')}
+        </button>
         <button type="button" role="tab" aria-selected={mode === 'live'} className={mode === 'live' ? 'term-mode active' : 'term-mode'} onClick={() => setMode('live')}>
           🟢 {L('Live Machine (নিজের InstaBox)', 'Live Machine (your InstaBox)')}
         </button>
       </div>
+      {mode === 'demo' && <LiveDemo />}
       {mode === 'live' && <LiveMachine />}
       {mode === 'sim' && (<>
       {/* ---------- terminal window ---------- */}
