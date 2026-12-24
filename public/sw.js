@@ -1,19 +1,7 @@
-/* Monetag (2026-12-24): push-notification ads. This block must stay at
-   the top of the root /sw.js so Monetag verification finds it. Wrapped
-   in try/catch so a Monetag outage can never break the PWA below. */
-self.options = {
-    "domain": "3nbf4.com",
-    "zoneId": 12558142
-}
-self.lary = ""
-try {
-  importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw')
-} catch (e) { /* Monetag unreachable: PWA keeps working */ }
-
 /* DARK WORLD service worker (2026-12-24): PWA install + offline shell.
    Network-first for pages (fresh content/ads), cache-first for static
    assets. Cross-origin (ads, YouTube, APIs) is never cached. */
-const CACHE = 'darkworld-v2'
+const CACHE = 'darkworld-v3'
 const SHELL = ['/', '/logo.jpg', '/icon-192.png', '/icon-512.png', '/manifest.webmanifest']
 
 self.addEventListener('install', (e) => {
