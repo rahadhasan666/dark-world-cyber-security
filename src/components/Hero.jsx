@@ -120,8 +120,8 @@ export default function Hero() {
           <div className="hero-photo-glow" aria-hidden="true" />
           <img
             className="hero-photo"
-            src="/rahad.jpg"
-            alt="Rahad Hasan — DARK WORLD"
+            src="/logo.jpg"
+            alt="DARK WORLD channel logo"
             loading="eager"
           />
         </div>
