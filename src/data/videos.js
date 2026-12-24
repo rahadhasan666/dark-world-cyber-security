@@ -5,7 +5,7 @@ export const CHANNEL = {
   tagline: 'LEARN | EXPLORE | SECURE',
   subscribers: 73,
   totalVideos: 25,
-  totalViews: 11351,
+  totalViews: 11362,
   github: 'https://github.com/rahadhasan666',
   portfolio: 'https://rahadhasan.iam.bd',
   email: 'rahad.mondal@vbd.com.bd',
@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-24T05:44:42Z'
+export const VIEWS_UPDATED = '2026-12-24T06:44:45Z'
 
 export function viewsUpdatedLabel() {
   try {
