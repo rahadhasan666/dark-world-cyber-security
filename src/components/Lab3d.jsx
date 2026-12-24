@@ -73,7 +73,7 @@ const EDGES = [
   ['kali', 'cloud'], ['cloud', 'router'], ['kali', 'router'],
   ['router', 'firewall'],
   ['firewall', 'web'], ['firewall', 'mail'], ['firewall', 'user'], ['firewall', 'admin'],
-  ['web', 'db'], ['admin', 'db'], ['admin', 'web'], ['user', 'mail'],
+  ['web', 'db'], ['admin', 'db'], ['admin', 'web'], ['user', 'mail'], ['admin', 'mail'],
 ]
 
 const SCENARIOS = [
@@ -119,6 +119,9 @@ const SCENARIOS = [
 ]
 
 const nodeById = (id) => NODES.find((n) => n.id === id)
+// Cable anchor height per model so lines land on the device (rack top,
+// desk monitors, router body, shield) instead of its centre/floor.
+const ANCHOR_Y = { kali: 0.8, cloud: 1.3, router: 0.55, firewall: 1.4, web: 1.2, db: 1.3, mail: 1.2, admin: 0.8, user: 0.8 }
 
 export default function Lab3d() {
   const { L, lang } = useLang()
@@ -132,7 +135,7 @@ export default function Lab3d() {
   const [playing, setPlaying] = useState(false)
   const [autoRotate, setAutoRotate] = useState(true)
   const stateRef = useRef({})
-  const camRef = useRef({ yaw: -0.32, pitch: 0.62, zoom: 1, focus: [0, 0, 0], targetFocus: [0, 0, 0], targetZoom: 1 })
+  const camRef = useRef({ yaw: -0.28, pitch: 0.72, targetYaw: -0.28, targetPitch: 0.72, zoom: 1, focus: [0, 0, 0], targetFocus: [0, 0, 0], targetZoom: 1 })
   const animRef = useRef({ stepT: 0, last: 0 })
   const scenario = SCENARIOS.find((s) => s.id === scenarioId) || null
   const curStep = scenario ? scenario.steps[Math.min(step, scenario.steps.length - 1)] : null
@@ -164,7 +167,7 @@ export default function Lab3d() {
     setSelected(null)
     camRef.current.targetFocus = [0, 0, 0]
     camRef.current.targetZoom = 1
-    camRef.current.yaw = -0.32; camRef.current.pitch = 0.62
+    camRef.current.targetYaw = -0.28; camRef.current.targetPitch = 0.72
   }
   function startScenario(id) {
     setScenarioId(id); setStep(0); setPlaying(true); animRef.current.stepT = 0
@@ -196,9 +199,9 @@ export default function Lab3d() {
       const x1 = x * cy - z * sy; const z1 = x * sy + z * cy
       const cp = Math.cos(cam.pitch); const sp = Math.sin(cam.pitch)
       const y2 = y * cp - z1 * sp; const z2 = y * sp + z1 * cp
-      const scale = (Math.min(W, H * 1.5) / 11) * cam.zoom
+      const scale = Math.min(W / 14.2, H / 7.4) * cam.zoom
       const persp = 14 / (14 + z2)
-      return { x: W / 2 + x1 * scale * persp, y: H * 0.56 - y2 * scale * persp, z: z2, s: scale * persp }
+      return { x: W / 2 + x1 * scale * persp, y: H * 0.54 - y2 * scale * persp, z: z2, s: scale * persp }
     }
 
     const draw = (now) => {
@@ -206,7 +209,9 @@ export default function Lab3d() {
       const cam = camRef.current
       const dt = Math.min(0.05, (now - (animRef.current.last || now)) / 1000)
       animRef.current.last = now
-      if (st.autoRotate && !reduced && !dragRef.current) cam.yaw += dt * 0.12
+      if (st.autoRotate && !reduced && !dragRef.current) { cam.targetYaw += dt * 0.12; cam.yaw = cam.targetYaw }
+      cam.yaw += (cam.targetYaw - cam.yaw) * 0.14
+      cam.pitch += (cam.targetPitch - cam.pitch) * 0.14
       cam.focus = cam.focus.map((v, i) => v + (cam.targetFocus[i] - v) * 0.06)
       cam.zoom += (cam.targetZoom - cam.zoom) * 0.06
 
@@ -293,12 +298,12 @@ export default function Lab3d() {
       const hl = st.scenario ? (st.scenario.steps[Math.min(st.step, st.scenario.steps.length - 1)].hl || []) : []
       for (const [aId, bId] of EDGES) {
         const a = nodeById(aId); const b = nodeById(bId)
-        const pa = P([a.pos[0], 0.55, a.pos[2]]); const pb = P([b.pos[0], 0.55, b.pos[2]])
+        const pa = P([a.pos[0], ANCHOR_Y[aId] ?? 0.7, a.pos[2]]); const pb = P([b.pos[0], ANCHOR_Y[bId] ?? 0.7, b.pos[2]])
         const active = hl.includes(aId) && hl.includes(bId)
         ctx.strokeStyle = active ? THEME.b : 'rgba(125,211,252,.38)'
         ctx.lineWidth = active ? 2.6 : 1.4
         ctx.shadowColor = active ? THEME.b : 'transparent'; ctx.shadowBlur = active ? 10 : 0
-        const mx=(pa.x+pb.x)/2, my=Math.max(pa.y,pb.y)+Math.abs(pb.x-pa.x)*0.10+14
+        const mx=(pa.x+pb.x)/2, my=Math.min(pa.y,pb.y)-Math.hypot(pb.x-pa.x,pb.y-pa.y)*0.07-8
         ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.quadraticCurveTo(mx,my,pb.x,pb.y); ctx.stroke()
         ctx.shadowBlur = 0
         if (!reduced) {
@@ -306,7 +311,7 @@ export default function Lab3d() {
             const f = ((t * 0.22 + k * 0.5 + (aId.length + bId.length) * 0.07) % 1)
             ctx.fillStyle = active ? '#fff' : 'rgba(165,243,252,.9)'
             ctx.beginPath()
-            ctx.arc((1-f)*(1-f)*pa.x+2*(1-f)*f*((pa.x+pb.x)/2)+f*f*pb.x, (1-f)*(1-f)*pa.y+2*(1-f)*f*(Math.max(pa.y,pb.y)+Math.abs(pb.x-pa.x)*0.10+14)+f*f*pb.y, active ? 3.4 : 2.2, 0, Math.PI * 2)
+            ctx.arc((1-f)*(1-f)*pa.x+2*(1-f)*f*mx+f*f*pb.x, (1-f)*(1-f)*pa.y+2*(1-f)*f*my+f*f*pb.y, active ? 3.4 : 2.2, 0, Math.PI * 2)
             ctx.fill()
           }
         }
@@ -315,7 +320,7 @@ export default function Lab3d() {
       // scenario packet
       if (st.scenario) {
         const s = st.scenario.steps[Math.min(st.step, st.scenario.steps.length - 1)]
-        const pts = s.path.map((id) => { const n = nodeById(id); return [n.pos[0], 0.55, n.pos[2]] })
+        const pts = s.path.map((id) => { const n = nodeById(id); return [n.pos[0], ANCHOR_Y[id] ?? 0.7, n.pos[2]] })
         const segs = []
         let total = 0
         for (let i = 0; i < pts.length - 1; i += 1) {
@@ -328,7 +333,7 @@ export default function Lab3d() {
         for (let i = 0; i < segs.length; i += 1) {
           if (dist <= segs[i]) {
             const f = segs[i] ? dist / segs[i] : 0
-            pos = [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, 0.55, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * f]
+            pos = [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * f]
             break
           }
           dist -= segs[i]
@@ -491,7 +496,7 @@ export default function Lab3d() {
       const pts = [...pointersRef.current.values()]
       const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y)
       if (dragRef.current?.pinch) {
-        camRef.current.targetZoom = Math.max(0.55, Math.min(2.4, camRef.current.targetZoom * (d / dragRef.current.pinch)))
+        camRef.current.targetZoom = Math.max(0.7, Math.min(2.2, camRef.current.targetZoom * (d / dragRef.current.pinch)))
       }
       if (dragRef.current) { dragRef.current.pinch = d; dragRef.current.moved = 99 }
       return
@@ -499,8 +504,8 @@ export default function Lab3d() {
     if (!dragRef.current) return
     const dx = e.clientX - prev.x; const dy = e.clientY - prev.y
     dragRef.current.moved += Math.abs(dx) + Math.abs(dy)
-    camRef.current.yaw += dx * 0.008
-    camRef.current.pitch = Math.max(0.18, Math.min(1.25, camRef.current.pitch + dy * 0.006))
+    camRef.current.targetYaw += dx * 0.009
+    camRef.current.targetPitch = Math.max(0.32, Math.min(1.12, camRef.current.targetPitch - dy * 0.0075))
   }
   function onPointerUp(e) {
     pointersRef.current.delete(e.pointerId)
@@ -513,7 +518,7 @@ export default function Lab3d() {
     if (hit) pickNode(hit.id)
   }
   function onWheel(e) {
-    camRef.current.targetZoom = Math.max(0.55, Math.min(2.4, camRef.current.targetZoom * (e.deltaY < 0 ? 1.1 : 0.9)))
+    camRef.current.targetZoom = Math.max(0.7, Math.min(2.2, camRef.current.targetZoom * (e.deltaY < 0 ? 1.1 : 0.9)))
   }
 
   const sel = selected ? nodeById(selected) : null
@@ -534,8 +539,8 @@ export default function Lab3d() {
           onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onWheel={onWheel}
           aria-label={L('ইন্টারঅ্যাক্টিভ 3D ল্যাব নেটওয়ার্ক', 'Interactive 3D lab network')} />
         <div className="lab3d-controls">
-          <button type="button" onClick={() => { camRef.current.targetZoom = Math.min(2.4, camRef.current.targetZoom * 1.2) }} aria-label="Zoom in">＋</button>
-          <button type="button" onClick={() => { camRef.current.targetZoom = Math.max(0.55, camRef.current.targetZoom * 0.83) }} aria-label="Zoom out">－</button>
+          <button type="button" onClick={() => { camRef.current.targetZoom = Math.min(2.2, camRef.current.targetZoom * 1.2) }} aria-label="Zoom in">＋</button>
+          <button type="button" onClick={() => { camRef.current.targetZoom = Math.max(0.7, camRef.current.targetZoom * 0.83) }} aria-label="Zoom out">－</button>
           <button type="button" className={autoRotate ? 'on' : ''} onClick={() => setAutoRotate((v) => !v)}>
             {autoRotate ? '⏸' : '▶'} {L('ঘূর্ণন', 'Rotate')}
           </button>
