@@ -2074,3 +2074,7 @@ button.thumb:focus-visible {
   .nav-links a{padding:12px 10px;border-radius:12px;font-size:15px}
   .nav-cta{text-align:center;margin-top:8px}
 }
+
+/* Blog article title centred (2026-12-24) */
+.blog-title{margin-left:auto;margin-right:auto;text-align:center}
+.blog-article .blog-date{display:block;text-align:center}
