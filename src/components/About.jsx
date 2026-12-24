@@ -72,6 +72,8 @@ export function Footer({ onNavigate }) {
             <a href={lp('/tools')} onClick={go('/tools')}>Free Tools</a>
             <a href={lp('/utilities')} onClick={go('/utilities')}>{L('ইউটিলিটি', 'Utilities')}</a>
             <a href={lp('/terminal')} onClick={go('/terminal')}>{L('টার্মিনাল সিমুলেটর', 'Terminal Simulator')}</a>
+            <a href={lp('/ctf')} onClick={go('/ctf')}>{L('CTF খেলো', 'Play CTF')}</a>
+            <a href={lp('/typing')} onClick={go('/typing')}>{L('টাইপিং টেস্ট', 'Typing Test')}</a>
             <a href={lp('/roadmap')} onClick={go('/roadmap')}>{L('রোডম্যাপ', 'Roadmap')}</a>
             <a href={lp('/glossary')} onClick={go('/glossary')}>{L('গ্লোসারি', 'Glossary')}</a>
           </nav>

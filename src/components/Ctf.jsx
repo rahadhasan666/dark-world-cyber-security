@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../i18n.jsx'
 import { THEME } from '../theme.js'
+import { confettiBurst, playSfx } from './Fx.jsx'
 
 // CTF + Quiz (2026-12-24): beginner challenges + cyber MCQ, playable in
 // Bangla and English. RANDOMIZED per load/refresh (Rahad): CTF flags are
@@ -286,6 +287,8 @@ export default function Ctf() {
     const prev = prevDone.current
     prevDone.current = now
     if (prev.quiz < quiz.length && now.quiz === quiz.length) {
+      if (quizScore >= quiz.length * 10 * 0.7) confettiBurst(true)
+      playSfx('success')
       downloadScoreImage({ L, title: L('🧠 কুইজ স্কোর', '🧠 Quiz Score'), score: quizScore, total: quiz.length * 10, pct: Math.round(quizScore / (quiz.length * 10) * 100) })
     }
     if (prev.ctf < challenges.length && now.ctf === challenges.length) {
@@ -297,9 +300,10 @@ export default function Ctf() {
   function submit(ch) {
     const val = (inputs[ch.id] || '').trim()
     if (val === ch.flag) {
-      if (!solved.includes(ch.id)) setSolved([...solved, ch.id])
+      if (!solved.includes(ch.id)) { setSolved([...solved, ch.id]); confettiBurst(solved.length + 1 === challenges.length); playSfx('success') }
       setMsg({ ...msg, [ch.id]: ['ok', L(`🎉 সঠিক! +${ch.pts} পয়েন্ট`, `🎉 Correct! +${ch.pts} points`)] })
     } else {
+      playSfx('error')
       setMsg({ ...msg, [ch.id]: ['err', L('❌ ভুল ফ্ল্যাগ, আবার চেষ্টা করো', '❌ Wrong flag, try again')] })
     }
   }
@@ -388,7 +392,7 @@ export default function Ctf() {
                       const state = picked === undefined ? '' : idx === q[5] ? ' correct' : picked === idx ? ' wrong' : ''
                       return (
                         <button key={oi} type="button" className={`quiz-opt${state}`} disabled={picked !== undefined}
-                          onClick={() => setAnswers({ ...answers, [i]: idx })}>
+                          onClick={() => { setAnswers({ ...answers, [i]: idx }); playSfx(idx === q[5] ? 'success' : 'error'); }}>
                           {lang === 'en' ? ['A', 'B', 'C', 'D'][idx] : ['ক', 'খ', 'গ', 'ঘ'][idx]}. {L(q[oi][0], q[oi][1])}
                           {state === ' correct' ? ' ✅' : state === ' wrong' ? ' ❌' : ''}
                         </button>

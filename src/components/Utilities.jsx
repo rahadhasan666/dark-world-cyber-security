@@ -327,6 +327,53 @@ function ShortenerTool() {
   )
 }
 
+// Hacker name generator (2026-12-24): fun leetspeak handles, copy/share.
+function HackerNameTool() {
+  const { L } = useLang()
+  const [name, setName] = useState('')
+  const [out, setOut] = useState([])
+  const A = ['Shadow', 'Cyber', 'Dark', 'Ghost', 'Neon', 'Silent', 'Crimson', 'Quantum', 'Rogue', 'Stealth', 'Phantom', 'Cipher', 'Zero', 'Void', 'Iron', 'Lunar']
+  const B = ['Hunter', 'Breaker', 'Walker', 'Ninja', 'Wizard', 'Knight', 'Dragon', 'Wolf', 'Viper', 'Blade', 'Shield', 'Reaper', 'Fox', 'Eagle', 'Storm', 'Byte']
+  const leet = (s) => s.replace(/a/gi, '4').replace(/e/gi, '3').replace(/i/gi, '1').replace(/o/gi, '0').replace(/s/gi, '5').replace(/t/gi, '7')
+  const rnd = (arr) => arr[Math.floor(Math.random() * arr.length)]
+  function gen() {
+    const base = name.trim().replace(/\s+/g, '')
+    const names = new Set()
+    while (names.size < 6) {
+      const n = Math.floor(Math.random() * 90 + 10)
+      const combos = [
+        `${rnd(A)}${rnd(B)}${n}`,
+        `xX${rnd(A)}_${rnd(B)}Xx`,
+        leet(`${rnd(A)}${rnd(B)}`),
+        base ? `${leet(base)}_${rnd(B)}${n}` : `${rnd(A)}_${rnd(B)}_${n}`,
+        `The${rnd(A)}${rnd(B)}`,
+        `${rnd(B)}Of${rnd(A)}${n}`,
+      ]
+      names.add(rnd(combos))
+    }
+    setOut([...names])
+  }
+  async function share(text) {
+    if (navigator.share) { try { await navigator.share({ title: 'DARK WORLD', text: `${text} — darkworld.cv` }); return } catch { /* fall through */ } }
+    try { await navigator.clipboard.writeText(text) } catch { /* ignore */ }
+  }
+  return (
+    <article className="tool-card util-card">
+      <h3>🥷 {L('হ্যাকার নেম জেনারেটর', 'Hacker Name Generator')}</h3>
+      <p>{L('মজার হ্যাকার নাম বানাও — নিজের নাম দিলে সেটা মিশিয়েও বানাবে। পছন্দেরটা কপি বা শেয়ার করো!', 'Generate a cool hacker handle — add your name and it mixes it in. Copy or share your favourite!')}</p>
+      <div className="util-row">
+        <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={L('তোমার নাম (ঐচ্ছিক)…', 'Your name (optional)…')} aria-label={L('তোমার নাম', 'Your name')} />
+        <button type="button" className="btn btn-primary" onClick={gen}>🎲 {L('নাম বানাও', 'Generate')}</button>
+      </div>
+      {out.map((n) => (
+        <div key={n} className="util-line"><code>{n}</code><CopyBtn text={n} />
+          <button type="button" className="copy-btn" onClick={() => share(n)}>{L('শেয়ার', 'Share')}</button>
+        </div>
+      ))}
+    </article>
+  )
+}
+
 export default function Utilities() {
   const { L } = useLang()
   return (
@@ -347,6 +394,7 @@ export default function Utilities() {
           <GeoTool />
           <HeadersTool />
           <ShortenerTool />
+          <HackerNameTool />
         </div>
       </section>
     </div>

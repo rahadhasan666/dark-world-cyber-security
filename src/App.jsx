@@ -27,6 +27,8 @@ import { LangContext, langFromPath, stripLang, useLang } from './i18n.jsx'
 import { BackToTop, GlobalSearch, MusicPlayer, ScrollProgress, useCardTilt } from './components/Polish.jsx'
 import Cursor from './components/Cursor.jsx'
 import Ctf from './components/Ctf.jsx'
+import Typing from './components/Typing.jsx'
+import { InstallPrompt, SoundToggle, useClickSound, useMagneticSpotlight, useScrollParallax } from './components/Fx.jsx'
 
 const SITE = 'https://www.darkworld.cv'
 
@@ -78,6 +80,11 @@ const ROUTE_SEO = {
     description: 'বাংলায় বিগিনার CTF চ্যালেঞ্জ — Base64, Caesar, Hex, ROT13, Binary, Morse ফ্ল্যাগ ধরো, পয়েন্ট জমাও, স্কোরের ছবি শেয়ার করো। সঙ্গে ১৫ প্রশ্নের সাইবার কুইজ।',
     canonical: `${SITE}/ctf`,
   },
+  typing: {
+    title: 'টাইপিং স্পিড টেস্ট — বাংলা ও English WPM | DARK WORLD',
+    description: 'টার্মিনাল স্টাইলে টাইপিং স্পিড টেস্ট — ৬০ সেকেন্ডে বাংলা ও English টাইপ করে WPM আর নির্ভুলতা দেখো, স্কোরের ছবি শেয়ার করো।',
+    canonical: `${SITE}/typing`,
+  },
   learn: {
     title: 'Cyber Security Learning — Kali Linux বেসিক কমান্ড ও টুল গাইড (বাংলায়) | DARK WORLD',
     description:
@@ -95,6 +102,7 @@ function getRoute() {
   if (path.startsWith('/blog/')) return 'blog-article'
   if (path === '/utilities') return 'utilities'
   if (path === '/ctf') return 'ctf'
+  if (path === '/typing') return 'typing'
   if (path === '/terminal') return 'terminal'
   if (path === '/roadmap') return 'roadmap'
   if (path === '/glossary') return 'glossary'
@@ -148,6 +156,7 @@ const ROUTE_SEO_EN = {
   roadmap: { title: 'Cyber Security Roadmap — Zero to Hero | DARK WORLD', description: 'A 7-step cybersecurity learning roadmap: basics, networking, Kali Linux, tools, web security, lab practice and career — step by step.', path: '/en/roadmap' },
   glossary: { title: 'Cyber Security Glossary — What Is Phishing, Malware, VPN? | DARK WORLD', description: 'Simple explanations of 50+ cybersecurity terms — what is phishing, malware, VPN, hash, DDoS — all on one page with search.', path: '/en/glossary' },
   ctf: { title: 'Play CTF — Capture the Flag & Cyber Quiz | DARK WORLD', description: 'Beginner CTF challenges — Base64, Caesar, Hex, ROT13, Binary, Morse. Capture flags, earn points, download your score image. Plus a 15-question cyber quiz.', path: '/en/ctf' },
+  typing: { title: 'Typing Speed Test — Bangla & English WPM | DARK WORLD', description: 'Terminal-style typing speed test — type Bangla and English for 60 seconds, see your WPM and accuracy, download your score image.', path: '/en/typing' },
   learn: { title: 'Cyber Security Learning — Kali Linux Commands & Tool Guides | DARK WORLD', description: 'Learn cybersecurity from zero — Kali Linux basic commands and guides to Nmap, Metasploit, SQLMap and more, with copyable commands.', path: '/en/learn' },
 }
 
@@ -602,6 +611,20 @@ function NotFound({ onNavigate }) {
 export default function App() {
   const [route, setRoute] = useState(getRoute)
   useCardTilt()
+  useMagneticSpotlight()
+  useScrollParallax(route)
+  useClickSound()
+
+  // Loading screen: fade the inline splash out once the app is up.
+  useEffect(() => {
+    const el = document.getElementById('dw-loader')
+    if (!el) return undefined
+    const t = window.setTimeout(() => {
+      el.classList.add('dw-loader-hide')
+      window.setTimeout(() => el.remove(), 550)
+    }, 650)
+    return () => window.clearTimeout(t)
+  }, [])
   const [lang, setLang] = useState(() => langFromPath(window.location.pathname))
 
   // Legacy hash URLs (#/tools, #/learn) -> real paths, no reload.
@@ -816,6 +839,8 @@ export default function App() {
           <Utilities />
         ) : route === 'ctf' ? (
           <Ctf />
+        ) : route === 'typing' ? (
+          <Typing />
         ) : route === 'terminal' ? (
           <Terminal onNavigate={navigate} />
         ) : route === 'roadmap' ? (
@@ -867,6 +892,8 @@ export default function App() {
         </a>
       )}
       <BackToTop />
+      <SoundToggle />
+      <InstallPrompt />
       <MusicPlayer />
       <GlobalSearch onNavigate={navigate} />
     </div>

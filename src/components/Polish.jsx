@@ -95,6 +95,8 @@ const PAGES = [
   { path: '/utilities', bn: 'ইউটিলিটি টুলস', en: 'Utility Tools', keys: 'utilities password hash base64 ip dns' },
   { path: '/terminal', bn: 'টার্মিনাল সিমুলেটর', en: 'Terminal Simulator', keys: 'terminal simulator kali practice টার্মিনাল' },
   { path: '/roadmap', bn: 'রোডম্যাপ', en: 'Roadmap', keys: 'roadmap path রোডম্যাপ' },
+  { path: '/ctf', bn: 'CTF খেলো', en: 'Play CTF', keys: 'ctf quiz flag challenge কুইজ' },
+  { path: '/typing', bn: 'টাইপিং স্পিড টেস্ট', en: 'Typing Speed Test', keys: 'typing speed wpm test টাইপিং' },
   { path: '/glossary', bn: 'গ্লোসারি', en: 'Glossary', keys: 'glossary terms meaning গ্লোসারি' },
 ]
 

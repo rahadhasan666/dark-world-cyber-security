@@ -11,3 +11,11 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+// PWA (2026-12-24): service worker for installability + offline shell.
+// Registered after load so it never competes with first paint or ads.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => { /* ignore */ })
+  })
+}
