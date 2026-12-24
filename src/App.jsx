@@ -28,6 +28,7 @@ import { BackToTop, GlobalSearch, MusicPlayer, ScrollProgress, useCardTilt } fro
 import Cursor from './components/Cursor.jsx'
 import Ctf from './components/Ctf.jsx'
 import Typing from './components/Typing.jsx'
+import Lab3d from './components/Lab3d.jsx'
 import { AboutPage, ContactPage, PrivacyPage, TermsPage } from './components/Legal.jsx'
 import { InstallPrompt, SoundToggle, useClickSound, useMagneticSpotlight, useScrollParallax } from './components/Fx.jsx'
 
@@ -81,6 +82,11 @@ const ROUTE_SEO = {
     description: 'বাংলায় বিগিনার CTF চ্যালেঞ্জ — Base64, Caesar, Hex, ROT13, Binary, Morse ফ্ল্যাগ ধরো, পয়েন্ট জমাও, স্কোরের ছবি শেয়ার করো। সঙ্গে ১৫ প্রশ্নের সাইবার কুইজ।',
     canonical: `${SITE}/ctf`,
   },
+  lab3d: {
+    title: '3D ল্যাব — ইন্টারঅ্যাক্টিভ সার্ভার রুম ও ফায়ারওয়াল সিমুলেশন | DARK WORLD',
+    description: '3D ল্যাবে ঘুরে দেখো সার্ভার রুম: Kali ল্যাপটপ, রাউটার, ফায়ারওয়াল, ওয়েব/ডাটাবেস/মেইল সার্ভার কীভাবে যুক্ত। Nmap, SQLMap ও Metasploit আক্রমণ ফায়ারওয়াল কীভাবে আটকায় — ধাপে ধাপে অ্যানিমেশনে, বাংলায়।',
+    canonical: `${SITE}/lab3d`,
+  },
   typing: {
     title: 'টাইপিং স্পিড টেস্ট — বাংলা ও English WPM | DARK WORLD',
     description: 'টার্মিনাল স্টাইলে টাইপিং স্পিড টেস্ট — ৬০ সেকেন্ডে বাংলা ও English টাইপ করে WPM আর নির্ভুলতা দেখো, স্কোরের ছবি শেয়ার করো।',
@@ -124,6 +130,7 @@ function getRoute() {
   if (path === '/utilities') return 'utilities'
   if (path === '/ctf') return 'ctf'
   if (path === '/typing') return 'typing'
+  if (path === '/lab3d') return 'lab3d'
   if (path === '/terminal') return 'terminal'
   if (path === '/roadmap') return 'roadmap'
   if (path === '/glossary') return 'glossary'
@@ -181,6 +188,7 @@ const ROUTE_SEO_EN = {
   roadmap: { title: 'Cyber Security Roadmap — Zero to Hero | DARK WORLD', description: 'A 7-step cybersecurity learning roadmap: basics, networking, Kali Linux, tools, web security, lab practice and career — step by step.', path: '/en/roadmap' },
   glossary: { title: 'Cyber Security Glossary — What Is Phishing, Malware, VPN? | DARK WORLD', description: 'Simple explanations of 50+ cybersecurity terms — what is phishing, malware, VPN, hash, DDoS — all on one page with search.', path: '/en/glossary' },
   ctf: { title: 'Play CTF — Capture the Flag & Cyber Quiz | DARK WORLD', description: 'Beginner CTF challenges — Base64, Caesar, Hex, ROT13, Binary, Morse. Capture flags, earn points, download your score image. Plus a 15-question cyber quiz.', path: '/en/ctf' },
+  lab3d: { title: '3D Lab — Interactive Server Room & Firewall Simulation | DARK WORLD', description: 'Explore a 3D server room: how a Kali laptop, router, firewall and web/database/mail servers connect. Watch step-by-step how the firewall stops Nmap, SQLMap and Metasploit-style attacks.', path: '/en/lab3d' },
   typing: { title: 'Typing Speed Test — Bangla & English WPM | DARK WORLD', description: 'Terminal-style typing speed test — type Bangla and English for 60 seconds, see your WPM and accuracy, download your score image.', path: '/en/typing' },
   learn: { title: 'Cyber Security Learning — Kali Linux Commands & Tool Guides | DARK WORLD', description: 'Learn cybersecurity from zero — Kali Linux basic commands and guides to Nmap, Metasploit, SQLMap and more, with copyable commands.', path: '/en/learn' },
   privacy: { title: 'Privacy Policy | DARK WORLD Cyber Security', description: 'Privacy policy of DARK WORLD (darkworld.cv) — cookies, Google AdSense advertising, localStorage and how your information is handled.', path: '/en/privacy' },
@@ -528,7 +536,7 @@ function ExploreBanner({ onNavigate }) {
     <section className="section">
       <div className="learn-banner reveal">
         <div className="learn-banner-text">
-          <span className="kicker">INTERACTIVE • TERMINAL • ROADMAP • GLOSSARY</span>
+          <span className="kicker">INTERACTIVE • 3D LAB • TERMINAL • ROADMAP • GLOSSARY</span>
           <h2>{L('হাতে-কলমে প্র্যাকটিস করো', 'Practice Hands-On')}</h2>
           <p>{L('Kali টার্মিনাল সিমুলেটরে কমান্ড চালাও, রোডম্যাপ ধরে ধাপে ধাপে শেখো, আর গ্লোসারিতে যেকোনো শব্দের মানে খুঁজে নাও।', 'Run commands in the Kali terminal simulator, follow the step-by-step roadmap, and look up any term in the glossary.')}</p>
         </div>
@@ -536,6 +544,7 @@ function ExploreBanner({ onNavigate }) {
           <a className="btn btn-primary" href={lp('/terminal')} onClick={go('/terminal')}>{L('টার্মিনাল খোলো', 'Open Terminal')}</a>
           <a className="btn btn-ghost" href={lp('/roadmap')} onClick={go('/roadmap')}>{L('রোডম্যাপ', 'Roadmap')}</a>
           <a className="btn btn-ghost" href={lp('/glossary')} onClick={go('/glossary')}>{L('গ্লোসারি', 'Glossary')}</a>
+          <a className="btn btn-ghost" href={lp('/lab3d')} onClick={go('/lab3d')}>🧪 {L('3D ল্যাব', '3D Lab')}</a>
         </div>
       </div>
     </section>
@@ -907,6 +916,8 @@ export default function App() {
           <Ctf />
         ) : route === 'typing' ? (
           <Typing />
+        ) : route === 'lab3d' ? (
+          <Lab3d />
         ) : route === 'terminal' ? (
           <Terminal onNavigate={navigate} />
         ) : route === 'roadmap' ? (
