@@ -5,7 +5,7 @@ export const CHANNEL = {
   tagline: 'LEARN | EXPLORE | SECURE',
   subscribers: 74,
   totalVideos: 25,
-  totalViews: 11380,
+  totalViews: 11362,
   github: 'https://github.com/rahadhasan666',
   portfolio: 'https://rahadhasan.iam.bd',
   email: 'rahad.mondal@vbd.com.bd',
@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-24T15:44:43Z'
+export const VIEWS_UPDATED = '2026-12-24T16:44:57Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -33,10 +33,10 @@ export function viewsUpdatedLabel() {
 
 // All long-form videos, newest first. Source: YouTube channel, auto-synced 24 Dec 2026.
 export const VIDEOS = [
-  { id: 'FeS53Dsy-X4', title: 'SVG File দিয়ে কি সত্যিই Browser Hack করা সম্ভব? 😱 | Cyber Security Bangla', date: '21 Dec 2026', views: 32, likes: 0, duration: '2:46' },
-  { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 103, likes: 1, duration: '4:42' },
+  { id: 'FeS53Dsy-X4', title: 'SVG File দিয়ে কি সত্যিই Browser Hack করা সম্ভব? 😱 | Cyber Security Bangla', date: '21 Dec 2026', views: 41, likes: 0, duration: '2:46' },
+  { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 104, likes: 1, duration: '4:42' },
   { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 235, likes: 5, duration: '1:43' },
-  { id: 'NrUbzKRH6Is', title: 'Nuclei Vulnerability Scanner in Kali Linux 🔥 | Website Security Testing Hindi #02', date: '28 Oct 2026', views: 85, likes: 0, duration: '2:56' },
+  { id: 'NrUbzKRH6Is', title: 'Nuclei Vulnerability Scanner in Kali Linux 🔥 | Website Security Testing Hindi #02', date: '28 Oct 2026', views: 84, likes: 0, duration: '2:56' },
   { id: '4_p2rzNMCZ4', title: 'OWASP ZAP Tutorial Bangla 🔥 Website Vulnerability Scanning | Cyber Security #01', date: '21 Oct 2026', views: 129, likes: 4, duration: '3:26' },
   { id: 'qC54vxV8CrI', title: 'Kali Linux Zero to Hero Class 01 🔥 Basic Commands Tutorial in Bangla', date: '14 Oct 2026', views: 241, likes: 4, duration: '8:34' },
   { id: 'Xn2T8p_dpHQ', title: 'This is how hackers gain remote access to a system. Let\'s break it down', date: '2 Oct 2026', views: 54, likes: 2, duration: '2:34' },
@@ -54,7 +54,7 @@ export const VIDEOS = [
   { id: 'dI6Z4ZNqGA4', title: 'Kali Linux WiFi Hacking #hackingguide', date: '23 May 2025', views: 128, likes: 2, duration: '2:52' },
   { id: 'Q1a2HMMLUcQ', title: 'How to install ngrok on Kali Linux 2025 | ngrok installation Kali Linux 2025 | Updated in 2025', date: '20 May 2025', views: 194, likes: 4, duration: '4:41' },
   { id: '7jwAbTOeSOw', title: 'Spiderfoot Guide | OSINT & Recon | Kali Linux', date: '29 Apr 2025', views: 126, likes: 3, duration: '9:25' },
-  { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 192, likes: 10, duration: '5:23' },
+  { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 193, likes: 10, duration: '5:23' },
   { id: '8AOu_uGxgGM', title: 'MITM Attack Kali Linux Bettercap', date: '18 Apr 2025', views: 181, likes: 7, duration: '3:23' },
 ]
 
