@@ -104,6 +104,7 @@ export default function Blog({ slug, onNavigate }) {
               </article>
             ) })}
           </div>
+          <AdSenseAd placement="blog-multiplex" format="autorelaxed" slot="5729733466" />
         </section>
       </div>
     )

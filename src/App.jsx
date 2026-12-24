@@ -943,6 +943,7 @@ export default function App() {
             <FaqSection />
             <NotifyBanner />
             <MessengerBanner />
+            <AdSenseAd placement="home-multiplex" format="autorelaxed" slot="5729733466" />
             <About />
           </>
         )}

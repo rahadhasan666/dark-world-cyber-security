@@ -430,6 +430,8 @@ export default function Learning({ onNavigate }) {
           </a>
         </div>
       </section>
+
+      <AdSenseAd placement="learn-multiplex" format="autorelaxed" slot="5729733466" />
     </div>
   )
 }

@@ -2688,3 +2688,6 @@ a:hover{color:var(--accent-deep)}
 .adsense-label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   opacity:.55;margin-bottom:6px;font-weight:700}
 .adsense-wrap ins.adsbygoogle{display:block;min-height:90px}
+/* Multiplex (autorelaxed) grid needs more room than a display banner */
+.adsense-multiplex{max-width:1100px}
+.adsense-multiplex ins.adsbygoogle{min-height:280px}
