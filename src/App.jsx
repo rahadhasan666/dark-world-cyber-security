@@ -235,6 +235,18 @@ const FAQ = {
   ],
 }
 
+// Full ISO 8601 datetime with Bangladesh timezone (+06:00) for structured
+// data — Google Search Console flags date-only uploadDate values.
+// Parses '21 Dec 2026' by hand so locale/timezone never shifts the day.
+const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' }
+function isoDateTimeBD(dateStr) {
+  const m = String(dateStr || '').trim().match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})$/)
+  if (m && MONTHS[m[2]]) return `${m[3]}-${MONTHS[m[2]]}-${m[1].padStart(2, '0')}T00:00:00+06:00`
+  const iso = String(dateStr || '').trim().match(/^(\d{4}-\d{2}-\d{2})$/)
+  if (iso) return `${iso[1]}T00:00:00+06:00`
+  return '2026-12-24T00:00:00+06:00'
+}
+
 function applySeo(route, lang = 'bn', slug = null, tSlug = null, gSlug = null, vId = null) {
   const base = ROUTE_SEO[route] || ROUTE_SEO.home
   let seo = lang === 'en'
@@ -330,8 +342,8 @@ function applySeo(route, lang = 'bn', slug = null, tSlug = null, gSlug = null, v
           headline: loc.title,
           description: loc.excerpt,
           inLanguage: lang,
-          datePublished: '2026-12-24',
-          dateModified: '2026-12-24',
+          datePublished: '2026-12-24T00:00:00+06:00',
+          dateModified: '2026-12-24T00:00:00+06:00',
           mainEntityOfPage: seo.canonical,
           image: `${SITE}/og-image.jpg`,
           author: { '@type': 'Person', name: 'Rahad Hasan', url: 'https://rahadhasan.iam.bd' },
@@ -358,8 +370,8 @@ function applySeo(route, lang = 'bn', slug = null, tSlug = null, gSlug = null, v
           headline: seo.title,
           description: seo.description,
           inLanguage: lang,
-          datePublished: '2026-12-24',
-          dateModified: '2026-12-24',
+          datePublished: '2026-12-24T00:00:00+06:00',
+          dateModified: '2026-12-24T00:00:00+06:00',
           mainEntityOfPage: seo.canonical,
           image: SITE + (tool.img || '/og-image.jpg'),
           author: { '@type': 'Person', name: 'Rahad Hasan', url: 'https://rahadhasan.iam.bd' },
@@ -399,7 +411,7 @@ function applySeo(route, lang = 'bn', slug = null, tSlug = null, gSlug = null, v
   } else if (video) {
     data = { '@context': 'https://schema.org', '@type': 'VideoObject', name: video.title, description: seo.description,
       thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`, contentUrl: watchUrl(video.id),
-      embedUrl: `https://www.youtube.com/embed/${video.id}`, uploadDate: new Date(video.date).toISOString().slice(0, 10),
+      embedUrl: `https://www.youtube.com/embed/${video.id}`, uploadDate: isoDateTimeBD(video.date),
       duration: 'PT' + video.duration.split(':').map((p, i, a) => p + (i === a.length - 1 ? 'S' : a.length - i === 3 ? 'H' : 'M')).join(''),
       publisher: { '@id': `${SITE}/#org` } }
   } else if (route === 'roadmap') {
@@ -436,7 +448,7 @@ function applySeo(route, lang = 'bn', slug = null, tSlug = null, gSlug = null, v
           thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
           contentUrl: watchUrl(v.id),
           embedUrl: `https://www.youtube.com/embed/${v.id}`,
-          uploadDate: new Date(v.date).toISOString().slice(0, 10),
+          uploadDate: isoDateTimeBD(v.date),
           description: v.title,
         },
       })),
