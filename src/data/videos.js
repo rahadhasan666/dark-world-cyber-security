@@ -5,7 +5,7 @@ export const CHANNEL = {
   tagline: 'LEARN | EXPLORE | SECURE',
   subscribers: 76,
   totalVideos: 25,
-  totalViews: 11432,
+  totalViews: 11451,
   github: 'https://github.com/rahadhasan666',
   portfolio: 'https://rahadhasan.iam.bd',
   email: 'rahad.mondal@vbd.com.bd',
@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-26T16:44:55Z'
+export const VIEWS_UPDATED = '2026-12-26T17:44:46Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -51,7 +51,7 @@ export const VIDEOS = [
   { id: '9aSLjD-RAug', title: 'Cyber Attack থেকে নিজেকে রক্ষা করুন', date: '26 Aug 2025', views: 62, likes: 3, duration: '2:50' },
   { id: 'Y8NJw0QXAnU', title: 'StromBreaker Complete Tutorial', date: '10 Jun 2025', views: 46, likes: 0, duration: '5:25' },
   { id: '9j9IKvg2Mm8', title: 'How To Jam wifi Network Full Tutorial', date: '27 May 2025', views: 148, likes: 5, duration: '3:53' },
-  { id: 'dI6Z4ZNqGA4', title: 'Kali Linux WiFi Hacking #hackingguide', date: '23 May 2025', views: 129, likes: 2, duration: '2:52' },
+  { id: 'dI6Z4ZNqGA4', title: 'Kali Linux WiFi Hacking #hackingguide', date: '23 May 2025', views: 128, likes: 2, duration: '2:52' },
   { id: 'Q1a2HMMLUcQ', title: 'How to install ngrok on Kali Linux 2025 | ngrok installation Kali Linux 2025 | Updated in 2025', date: '20 May 2025', views: 195, likes: 4, duration: '4:41' },
   { id: '7jwAbTOeSOw', title: 'Spiderfoot Guide | OSINT & Recon | Kali Linux', date: '29 Apr 2025', views: 126, likes: 3, duration: '9:25' },
   { id: 'VUQIiUkTSA8', title: 'Bettercap Kali Linux Full Tutorial #cybersecurity', date: '22 Apr 2025', views: 194, likes: 10, duration: '5:23' },
