@@ -323,6 +323,39 @@ export const GUIDE_EN = {
 }
 
 export const BLOG_EN = {
+  'bangladesh-bank-hack-services-resume-2026-12-27': {
+    title: 'Digital Banking Returns After the Attacks — About Tk 54 Crore Stolen, Tk 27 Crore From Krishi Bank Alone',
+    excerpt: 'More than half of Bangladesh\'s banks have restored online services, but preliminary figures put thefts at about Tk 54 crore across four banks and Nagad. Here is how to keep your account safe.',
+    body: [
+      ['What happened', 'After cyberattacks forced at least 34 banks to suspend or limit online banking from 20 December, the Dhaka Tribune reported on 27 December that more than half of banks have restored digital services in phases, some with temporary transaction limits. bKash and Nagad are fully running. Bangladesh Bank says full resumption must wait for clearance from the National Cyber Security Agency.'],
+      ['How much was taken', 'Preliminary figures reported by The Business Standard put thefts at about Tk 54 crore from four banks and Nagad, with about Tk 20 crore recovered or blocked. The largest loss was at state-owned Bangladesh Krishi Bank: about Tk 27 crore taken from roughly 3,600 customer accounts on 16–17 December, with only about Tk 1.24 crore recovered. Bangladesh Bank has directed banks to repay affected customers.'],
+      ['How the hack worked', 'Investigators found the stolen money was split into small amounts and pushed through about 4,000 mobile banking (MFS) accounts, then withdrawn. Many of those accounts were opened with incomplete identity details, making the money hard to trace. Bangladesh Bank\'s initial assessment describes a coordinated attack launched from inside the country, possibly using AI — but no technical evidence of AI use has been published yet, and the investigation continues.'],
+      ['How to stay safe', 'One, keep your bank and mobile banking details (NID, address) updated — Bangladesh Bank has ordered transactions suspended in accounts with incomplete details. Two, never open or rent out a bKash/Nagad account in your name for someone else — crime money will move under your name and the liability is yours. Three, report any unfamiliar transaction to the official hotline immediately. Four, never give your OTP or PIN to anyone calling in the bank\'s name — banks never ask. Five, update banking apps only from the official Play Store/App Store.'],
+      ['Sources', 'Dhaka Tribune (27 December 2026), The Business Standard and Prothom Alo reports. Figures are preliminary and may change in Bangladesh Bank\'s final report.'],
+    ],
+  },
+  'china-payment-firms-ai-hack-2026-12-27': {
+    title: 'AI-Assisted Hack Hits 50+ Chinese Payment Firms — Fake Transfer Orders Sent to Banks',
+    excerpt: 'Attackers broke into internal management software, changed code and sent unauthorised payment instructions to banks. One firm lost several million yuan.',
+    body: [
+      ['What happened', 'Settlement accounts at more than 50 third-party payment firms in China were attacked. The Daily Star reported on 27 December, citing Chinese outlet Caixin, that the wave came on Thursday night and one company lost several million yuan. Financial regulators warned institutions on Friday to strengthen their defences.'],
+      ['How the hack worked', 'According to Caixin\'s sources, attackers used AI tools to find weaknesses in the firms\' internal management systems (ERP/office automation software), broke in, changed code and sent unauthorised transfer orders to banks. The bank\'s door was not broken — the firm\'s own software was made to send fake orders that looked legitimate to the bank.'],
+      ['Why it matters for everyone', 'AI is also being mentioned in the Bangladesh bank attacks. AI speeds attackers up — finding weaknesses and preparing attacks is now much faster. But the core weaknesses are old ones: unpatched software, weak passwords, and large transfers approved by a single person.'],
+      ['How to stay safe', 'For businesses: keep accounting/ERP software updated, require dual approval for large transfers, use strong passwords and 2FA on admin accounts, and reconcile daily transaction reports. As a customer: report unfamiliar mobile-banking transactions to the hotline fast, never share your OTP, and log in only through official apps.'],
+      ['Sources', 'The Daily Star (27 December 2026), citing Caixin.'],
+    ],
+  },
+  'samsung-supplier-hack-2026-12-27': {
+    title: 'Samsung Supplier Hacked — 1,625 Employee Records Exposed After Certificate Theft',
+    excerpt: 'The attacker stole a digital certificate from a supplier\'s code repository and used it to download files from Samsung\'s internal cloud platform.',
+    body: [
+      ['What happened', 'South Korean newspapers Hankyoreh and Kyunghyang Shinmun reported on 27 December that a supplier to Samsung Electronics\' semiconductor division was hacked, exposing 1,625 personal data records of Samsung executives and employees — mostly mobile and work phone numbers. The Personal Information Protection Commission opened an investigation on 23 December.'],
+      ['How the hack worked', 'The attacker first broke into the supplier\'s source code repository and stole a digital certificate used to access Samsung\'s internal systems. With it, they entered a document-sharing platform on Samsung\'s cloud and downloaded files. The breach lasted about 53 hours from 6 to 8 December; Samsung discovered it on the evening of 9 December and notified authorities on 11 December. The stolen certificate was replaced and external access restricted.'],
+      ['Why it matters', 'Breaking a small supplier instead of the big company is a supply-chain attack. If a supplier\'s security is weak, the keys it holds — certificates, passwords, API keys — open the big company\'s doors. Leaked phone numbers can later be used for fake calls and phishing messages.'],
+      ['How to stay safe', 'For developers: never store passwords, API keys or certificates in code repositories; give every key an expiry and limited permissions, and rotate immediately on suspicion of a leak. For everyone: if an unknown number calls or messages in a company\'s name, do not click links or share OTPs — leaked numbers are usually followed by fraud attempts.'],
+      ['Sources', 'Kyunghyang Shinmun and Hankyoreh (27 December 2026), citing Personal Information Protection Commission documents.'],
+    ],
+  },
   'kali-basic-commands': {
     title: 'Kali Linux Basic Commands — Complete Beginner Guide',
     excerpt: 'The first commands to learn in the terminal — from pwd, ls, cd to chmod and sudo, step by step.',
