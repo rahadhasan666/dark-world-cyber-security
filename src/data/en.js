@@ -323,6 +323,39 @@ export const GUIDE_EN = {
 }
 
 export const BLOG_EN = {
+  'vodafone-uk-bank-data-breach-2026-12-28': {
+    title: 'Unauthorised Access to Vodafone UK Customer Bank Details — Fewer Than 25,000 Customers Affected',
+    excerpt: 'Vodafone detected unauthorised access on 22 December, shut the system down and emailed affected customers on 27 December. Bank account numbers and sort codes may have been accessed.',
+    body: [
+      ['What happened', 'Vodafone in the UK says fewer than 25,000 customers had their data accessed without authorisation. The company detected the incident on 22 December, shut down the affected system, and emailed affected customers on 27 December. BleepingComputer reported the story on 27 December.'],
+      ['What data is at risk', 'According to Vodafone, email and contact details, bank account numbers and sort codes, and in some cases partial card details may have been accessed. The company says PINs, passwords and online banking logins were not involved. How the attacker got in has not been disclosed yet.'],
+      ['Where the real danger lies', 'After a data breach, the biggest danger is fraud. With your name, email and partial bank details, an attacker can send convincing fake calls or texts claiming to be your bank — even quoting part of your account number to sound genuine. Mobile banking fraud in Bangladesh works exactly this way.'],
+      ['How to stay safe', 'One, never click links or share an OTP or PIN when a call, text or email arrives in the name of a bank or company — banks never ask for them. Two, if in doubt, open the official app yourself or call the official number on the back of your card; never call a number given in the message. Three, after any breach news, check your bank statement and mobile banking transactions, and report anything unfamiliar to the hotline at once. Four, do not reuse passwords, and keep 2FA on for important accounts.'],
+      ['Sources', 'BleepingComputer (27 December 2026), based on the Vodafone customer notification.'],
+    ],
+  },
+  'rajasthan-gov-websites-ransomware-threat-2026-12-28': {
+    title: 'Suspected Ransomware Threat Shuts 120+ Rajasthan Government Websites — Most Services Restored',
+    excerpt: 'As a precaution against a suspected ransomware threat, the Rajasthan government shut more than 120 websites. Officials said on 27 December that over 60% of services were back.',
+    body: [
+      ['What happened', 'In the Indian state of Rajasthan, a suspected ransomware threat led the government to shut down more than 120 government websites as a precaution. News9Live reported that officials said on 27 December that over 60% of services had been restored, and claimed no government data was stolen. Cooperative banking and property registration were among the disrupted services.'],
+      ['What ransomware is, and why it is feared', 'Ransomware is malware that locks (encrypts) an organisation\'s files and systems and demands payment to unlock them. When hospitals, banks or government services stop, ordinary people suffer most. In Rajasthan, services had to be shut on a suspected threat alone — even without a confirmed attack, the whole system must pause to avoid the risk.'],
+      ['The lesson', 'When every service lives in one place (one data centre), a single threat can halt an entire state. This is a real-world example of why organisations need offline backups, copies in separate locations, and manual fallback processes for emergencies.'],
+      ['How to stay safe', 'For organisations and businesses: follow the 3-2-1 backup rule — 3 copies of important data, on 2 types of media, 1 offline or offsite; test backups regularly, keep software updated, and never open attachments from unknown emails. As a citizen: when government services are down, beware fake alternative links or sites asking for fees or OTPs — use only official websites and offices. Keep a separate copy of your own important photos and documents too.'],
+      ['Sources', 'News9Live (27 December 2026). The claim that no data was stolen comes from officials and has not been independently verified.'],
+    ],
+  },
+  'japan-post-bank-data-leak-2026-12-28': {
+    title: 'Data Leak at Japan Post Bank Overseas Transfer Site — About 45,000 Senders at Risk',
+    excerpt: 'The bank confirmed leaks affecting 379 senders and 360 recipients, with about 45,000 registered senders potentially at risk. The site has been closed since 24 December.',
+    body: [
+      ['What happened', 'Japan Post Bank says customer data leaked from its website for sending money overseas (international remittance). Leaks affecting 379 senders and 360 recipients are confirmed, and about 45,000 registered senders may be at risk. The site has been closed since 24 December.'],
+      ['What data leaked', 'Names, addresses and account numbers are involved. According to the bank, leaks of balances, PINs or passwords have not been confirmed. Details of how the leak happened have not been disclosed yet.'],
+      ['Why remittance data is sensitive', 'Who sends money to whom, and from where — leaking this exposes the financial map of expatriates and their families. Targeted fraud can follow: fake calls or messages saying your transfer is stuck and asking you to verify through a link. For the millions of Bangladeshi expatriate families, this is a directly relevant lesson.'],
+      ['How to stay safe', 'One, never click links or share an OTP or PIN from calls or messages in the name of a remittance service or bank. Two, check transfer status through the official app or branch yourself, not a number given in a message. Three, warn family members about this fraud pattern in advance — scammers often target elderly parents. Four, report any unfamiliar account transaction to the bank hotline immediately.'],
+      ['Sources', 'KyberKit (27 December 2026), based on the Japan Post Bank announcement.'],
+    ],
+  },
   'bangladesh-bank-hack-services-resume-2026-12-27': {
     title: 'Digital Banking Returns After the Attacks — About Tk 54 Crore Stolen, Tk 27 Crore From Krishi Bank Alone',
     excerpt: 'More than half of Bangladesh\'s banks have restored online services, but preliminary figures put thefts at about Tk 54 crore across four banks and Nagad. Here is how to keep your account safe.',
