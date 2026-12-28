@@ -5,7 +5,7 @@ export const CHANNEL = {
   tagline: 'LEARN | EXPLORE | SECURE',
   subscribers: 77,
   totalVideos: 25,
-  totalViews: 11484,
+  totalViews: 11474,
   github: 'https://github.com/rahadhasan666',
   portfolio: 'https://rahadhasan.iam.bd',
   email: 'rahad.mondal@vbd.com.bd',
@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-28T15:45:00Z'
+export const VIEWS_UPDATED = '2026-12-28T17:45:03Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -33,7 +33,7 @@ export function viewsUpdatedLabel() {
 
 // All long-form videos, newest first. Source: YouTube channel, auto-synced 28 Dec 2026.
 export const VIDEOS = [
-  { id: 'FeS53Dsy-X4', title: 'SVG File দিয়ে কি সত্যিই Browser Hack করা সম্ভব? 😱 | Cyber Security Bangla', date: '21 Dec 2026', views: 47, likes: 0, duration: '2:46' },
+  { id: 'FeS53Dsy-X4', title: 'SVG File দিয়ে কি সত্যিই Browser Hack করা সম্ভব? 😱 | Cyber Security Bangla', date: '21 Dec 2026', views: 48, likes: 0, duration: '2:46' },
   { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 115, likes: 2, duration: '4:42' },
   { id: 'auRXWXE-I0w', title: 'Localhost এ Free Domain সেটআপ! 😱 টাকা ছাড়াই নিজের Custom Domain | Hosts File Tutorial', date: '24 Nov 2026', views: 237, likes: 5, duration: '1:43' },
   { id: 'NrUbzKRH6Is', title: 'Nuclei Vulnerability Scanner in Kali Linux 🔥 | Website Security Testing Hindi #02', date: '28 Oct 2026', views: 85, likes: 0, duration: '2:56' },
