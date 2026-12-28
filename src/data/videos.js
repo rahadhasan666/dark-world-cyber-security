@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-27T23:44:56Z'
+export const VIEWS_UPDATED = '2026-12-28T00:44:43Z'
 
 export function viewsUpdatedLabel() {
   try {
@@ -47,7 +47,7 @@ export const VIDEOS = [
   { id: 'B4gYTHxDqiM', title: 'Metasploit Full Course in Bangla #metasploitframework', date: '18 Mar 2026', views: 352, likes: 10, duration: '25:21' },
   { id: 'l-Kh0_tfVKw', title: 'Social Engineering Toolkit Tutorial', date: '20 Feb 2026', views: 30, likes: 2, duration: '7:37' },
   { id: 'nRj87CUIG3A', title: 'Post Data SQLi Advance Tutorial | Web Hacking | DARK WORLD', date: '23 Dec 2025', views: 63, likes: 5, duration: '3:59' },
-  { id: 'jCR3LQyhKd4', title: 'Find SMS Sending API Using BurpSuite & DeepSeek Ai', date: '28 Oct 2025', views: 76, likes: 5, duration: '5:51' },
+  { id: 'jCR3LQyhKd4', title: 'Find SMS Sending API Using BurpSuite & DeepSeek Ai', date: '28 Oct 2025', views: 77, likes: 5, duration: '5:51' },
   { id: '9aSLjD-RAug', title: 'Cyber Attack থেকে নিজেকে রক্ষা করুন', date: '26 Aug 2025', views: 62, likes: 3, duration: '2:50' },
   { id: 'Y8NJw0QXAnU', title: 'StromBreaker Complete Tutorial', date: '10 Jun 2025', views: 46, likes: 0, duration: '5:25' },
   { id: '9j9IKvg2Mm8', title: 'How To Jam wifi Network Full Tutorial', date: '27 May 2025', views: 148, likes: 5, duration: '3:53' },
