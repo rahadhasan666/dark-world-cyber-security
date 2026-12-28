@@ -3,7 +3,7 @@
 //   { id: 'slug', name: 'Tool Name', desc: 'ছোট বর্ণনা', type: 'APK',
 //     size: '49.2 MB', repo: 'repo-name',
 //     url: 'https://github.com/rahadhasan666/<repo>/releases/download/...' }
-// Source: rahadhasan666-এর GitHub, auto-synced 27 Dec 2026। শুধু .apk / .iso / .zip।
+// Source: rahadhasan666-এর GitHub, auto-synced 28 Dec 2026। শুধু .apk / .iso / .zip।
 // শুধু .apk / .iso আর আসল ডাউনলোডযোগ্য টুলই এখানে থাকে — সোর্স কোড নয়।
 
 export const TOOLS = [
@@ -87,6 +87,15 @@ export const TOOLS = [
     size: '81.2 MB',
     repo: 'spntbd',
     url: 'https://github.com/rahadhasan666/spntbd/releases/download/V1/SPN.apk',
+  },
+  {
+    id: 'spn-v1-apk',
+    name: 'SPN V1',
+    desc: 'GitHub-এ নতুন যোগ হওয়া APK ফাইল — spntbd রিপো থেকে।',
+    type: 'APK',
+    size: '80.5 MB',
+    repo: 'spntbd',
+    url: 'https://github.com/rahadhasan666/spntbd/releases/download/V1/SPN_V1.apk',
   },
 ]
 
