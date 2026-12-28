@@ -3,7 +3,7 @@ export const CHANNEL = {
   handle: '@darkworld45',
   url: 'https://youtube.com/@darkworld45',
   tagline: 'LEARN | EXPLORE | SECURE',
-  subscribers: 76,
+  subscribers: 77,
   totalVideos: 25,
   totalViews: 11474,
   github: 'https://github.com/rahadhasan666',
@@ -14,7 +14,7 @@ export const CHANNEL = {
 // Last time the view/like counts below were refreshed from YouTube
 // (hourly auto-sync, scripts/sync_views.py). Shown under each video
 // section so visitors know how fresh the numbers are.
-export const VIEWS_UPDATED = '2026-12-28T09:45:24Z'
+export const VIEWS_UPDATED = '2026-12-28T11:45:00Z'
 
 export function viewsUpdatedLabel() {
   try {
