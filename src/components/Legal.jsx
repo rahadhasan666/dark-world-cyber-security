@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { CHANNEL } from '../data/videos.js'
 import { useLang } from '../i18n.jsx'
 import { FacebookIcon, GithubIcon, GlobeIcon, MailIcon, MessengerIcon, YoutubeIcon } from './icons.jsx'
@@ -14,8 +15,8 @@ const PAGES = {
     kicker: 'PRIVACY POLICY',
     title: ['গোপনীয়তা নীতি', 'Privacy Policy'],
     sub: [
-      'DARK WORLD (darkworld.cv) তোমার তথ্য কীভাবে ব্যবহার করে — সহজ ভাষায়। শেষ আপডেট: ২৪ ডিসেম্বর ২০২৬।',
-      'How DARK WORLD (darkworld.cv) handles your information — in plain language. Last updated: 24 December 2026.',
+      'DARK WORLD (darkworld.cv) তোমার তথ্য কীভাবে ব্যবহার করে — সহজ ভাষায়। শেষ আপডেট: ২৯ ডিসেম্বর ২০২৬।',
+      'How DARK WORLD (darkworld.cv) handles your information — in plain language. Last updated: 29 December 2026.',
     ],
     sections: [
       [
@@ -33,11 +34,23 @@ const PAGES = {
         [
           'এই সাইটে Google AdSense-এর বিজ্ঞাপন দেখানো হতে পারে। Google সহ তৃতীয় পক্ষের বিজ্ঞাপনদাতারা কুকিজ (যেমন DoubleClick DART কুকি) ব্যবহার করে তোমার এই ওয়েবসাইট ও অন্যান্য ওয়েবসাইটে ভিজিটের ভিত্তিতে বিজ্ঞাপন দেখাতে পারে।',
           'তুমি চাইলে Google-এর Ads Settings (adssettings.google.com) থেকে ব্যক্তিগতকৃত বিজ্ঞাপন বন্ধ করতে পারো, অথবা aboutads.info থেকে তৃতীয় পক্ষের কুকিজ নিয়ন্ত্রণ করতে পারো। ব্রাউজারের সেটিংস থেকেও সব কুকিজ বন্ধ বা মুছে ফেলা যায় — তবে তাতে কিছু ফিচার ঠিকমতো কাজ নাও করতে পারে।',
+          'Google কীভাবে বিজ্ঞাপনের জন্য তথ্য ব্যবহার করে, তা জানতে Google-এর নীতি পড়ো: policies.google.com/technologies/ads । ইউরোপীয় অর্থনৈতিক এলাকা (EEA) বা যুক্তরাজ্য থেকে ভিজিট করলে, বিজ্ঞাপনের কুকিজ ব্যবহারের আগে তোমার সম্মতি চাওয়া হবে — সম্মতি না দিলে ব্যক্তিগতকৃত বিজ্ঞাপন দেখানো হবে না।',
         ],
         [
           'This site may show ads from Google AdSense. Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on your visits to this and other websites.',
           'You can opt out of personalised advertising in Google Ads Settings (adssettings.google.com), or control third-party cookies at aboutads.info. You can also block or delete cookies in your browser settings, though some features may then work less well.',
+          'To learn how Google uses information for advertising, read Google’s policy at policies.google.com/technologies/ads . If you visit from the European Economic Area (EEA) or the UK, you will be asked for consent before advertising cookies are used — without consent, ads will not be personalised.',
         ],
+      ],
+      [
+        'লগ ডেটা ও হোস্টিং', 'Log Data and Hosting',
+        ['এই ওয়েবসাইট Vercel-এ হোস্ট করা। অন্য সব ওয়েবসাইটের মতো হোস্টিং সার্ভার স্বয়ংক্রিয়ভাবে কিছু প্রযুক্তিগত তথ্য লগ করতে পারে — যেমন IP ঠিকানা, ব্রাউজারের ধরন, কোন পেজ দেখা হয়েছে ও সময়। এই লগ শুধু সাইট চালানো, নিরাপত্তা ও সমস্যা খুঁজে বের করার জন্য ব্যবহার হয়, কাউকে বিক্রি করা হয় না।'],
+        ['This website is hosted on Vercel. Like all websites, the hosting server may automatically log technical information — such as IP address, browser type, pages viewed and time. These logs are used only to run the site, keep it secure and diagnose problems, and are never sold.'],
+      ],
+      [
+        'তোমার অধিকার ও পছন্দ', 'Your Rights and Choices',
+        ['তুমি যেকোনো সময় ব্রাউজার থেকে কুকিজ মুছে ফেলতে, ব্যক্তিগতকৃত বিজ্ঞাপন বন্ধ করতে (adssettings.google.com) এবং localStorage পরিষ্কার করতে পারো। আমাদের কাছে তোমার কোনো তথ্য থাকলে তা দেখতে বা মুছে ফেলতে চাইলে নিচের ইমেইলে যোগাযোগ করো — যুক্তিসংগত সময়ের মধ্যে ব্যবস্থা নেব।'],
+        ['You can delete cookies, turn off personalised ads (adssettings.google.com) and clear localStorage at any time. If we hold any information about you and you want to see or delete it, contact us at the email below — we will act within a reasonable time.'],
       ],
       [
         'ব্রাউজারে সংরক্ষিত তথ্য (localStorage)', 'Data Stored in Your Browser (localStorage)',
@@ -106,8 +119,8 @@ const PAGES = {
     kicker: 'TERMS OF USE',
     title: ['ব্যবহারের শর্তাবলি', 'Terms of Use'],
     sub: [
-      'darkworld.cv ব্যবহার করলে নিচের শর্তগুলো মেনে নিচ্ছ বলে ধরে নেওয়া হবে। শেষ আপডেট: ২৪ ডিসেম্বর ২০২৬।',
-      'By using darkworld.cv you agree to the terms below. Last updated: 24 December 2026.',
+      'darkworld.cv ব্যবহার করলে নিচের শর্তগুলো মেনে নিচ্ছ বলে ধরে নেওয়া হবে। শেষ আপডেট: ২৯ ডিসেম্বর ২০২৬।',
+      'By using darkworld.cv you agree to the terms below. Last updated: 29 December 2026.',
     ],
     sections: [
       [
@@ -142,6 +155,52 @@ const PAGES = {
       ],
     ],
   },
+  disclaimer: {
+    kicker: 'DISCLAIMER',
+    title: ['দায়মুক্তি ঘোষণা', 'Disclaimer'],
+    sub: [
+      'DARK WORLD-এর কন্টেন্ট কী উদ্দেশ্যে, আর কোথায় আমাদের দায়িত্ব শেষ — স্পষ্ট ভাষায়। শেষ আপডেট: ২৯ ডিসেম্বর ২০২৬।',
+      'What DARK WORLD content is for, and where our responsibility ends — in plain language. Last updated: 29 December 2026.',
+    ],
+    sections: [
+      [
+        'শুধু শিক্ষা ও সচেতনতার জন্য', 'For Education and Awareness Only',
+        ['এই ওয়েবসাইট ও DARK WORLD | CYBER SECURITY চ্যানেলের সব টিউটোরিয়াল, গাইড, কমান্ড ও ডেমো শুধুমাত্র শিক্ষা, সচেতনতা ও আত্মরক্ষার জন্য। উদ্দেশ্য হলো তুমি যেন বুঝতে পারো আক্রমণ কীভাবে কাজ করে, যাতে নিজেকে ও নিজের সিস্টেমকে সুরক্ষিত রাখতে পারো।'],
+        ['All tutorials, guides, commands and demos on this website and the DARK WORLD | CYBER SECURITY channel are for education, awareness and self-defence only. The goal is that you understand how attacks work so you can protect yourself and your own systems.'],
+      ],
+      [
+        'অনুমতি ছাড়া টেস্ট করা নিষেধ', 'No Testing Without Permission',
+        ['এখানে দেখানো কোনো টেকনিক অন্যের ওয়েবসাইট, অ্যাকাউন্ট, ডিভাইস বা নেটওয়ার্কে অনুমতি ছাড়া ব্যবহার করা অবৈধ এবং আইনত দণ্ডনীয়। সব প্র্যাকটিস শুধু নিজের ল্যাবে — localhost, ভার্চুয়াল মেশিন বা নিজের ডিভাইসে — অথবা লিখিত অনুমতি নিয়ে করবে। কোনো অপব্যবহারের জন্য DARK WORLD বা মোহাম্মদ রাহাদ হাসান দায়ী থাকবেন না; দায় সম্পূর্ণ ব্যবহারকারীর।'],
+        ['Using any technique shown here on someone else’s website, account, device or network without permission is illegal and punishable by law. Practise only in your own lab — localhost, virtual machines or your own devices — or with written permission. DARK WORLD and Mohammad Rahad Hasan are not responsible for any misuse; responsibility lies entirely with the user.'],
+      ],
+      [
+        'তথ্যের নির্ভুলতা', 'Accuracy of Information',
+        ['আমরা সঠিক ও হালনাগাদ তথ্য দেওয়ার চেষ্টা করি, তবে প্রযুক্তি দ্রুত বদলায় — কোনো তথ্য পুরনো বা ভুল হতে পারে। গুরুত্বপূর্ণ সিদ্ধান্তের আগে নিজে যাচাই করে নাও। সাইবার নিউজ আর্টিকেলে সূত্রের নাম উল্লেখ করা থাকে; সেসব খবরের দায় সংশ্লিষ্ট সূত্রের।'],
+        ['We try to provide accurate, up-to-date information, but technology changes fast — some information may become outdated or contain errors. Verify before making important decisions. Cyber news articles name their sources; responsibility for those reports lies with the original sources.'],
+      ],
+      [
+        'ডাউনলোড ও বাইরের লিংক', 'Downloads and External Links',
+        ['Free Tools স্টোরের ফাইল ও সাইটের বাইরের লিংকগুলো "যেমন আছে" ভিত্তিতে দেওয়া হয়। ডাউনলোডের আগে নিজে যাচাই করো; ব্যবহারে কোনো ক্ষতি হলে আমরা দায়ী থাকব না। বাইরের ওয়েবসাইটের কন্টেন্টের জন্য সংশ্লিষ্ট সাইটই দায়ী।'],
+        ['Files in the Free Tools store and external links on this site are provided “as is”. Check files yourself before downloading; we are not liable for any damage from their use. External websites are responsible for their own content.'],
+      ],
+      [
+        'বিজ্ঞাপন', 'Advertising',
+        ['সাইটে Google AdSense-সহ তৃতীয় পক্ষের বিজ্ঞাপন দেখানো হতে পারে। বিজ্ঞাপনে দেখানো পণ্য বা সেবার জন্য আমরা দায়ী নই এবং সেগুলো আমাদের সুপারিশ নয়। কুকিজ ও বিজ্ঞাপন সম্পর্কে বিস্তারিত গোপনীয়তা নীতিতে আছে।'],
+        ['The site may display third-party advertising, including Google AdSense. We are not responsible for products or services shown in ads, and they are not our endorsement. See the Privacy Policy for details on cookies and advertising.'],
+      ],
+    ],
+  },
+}
+
+// Turn the opt-out / policy domains mentioned in the legal text into
+// real clickable links (AdSense reviewers check these work).
+const LINK_RE = /(adssettings\.google\.com|aboutads\.info|policies\.google\.com\/technologies\/ads)/g
+function linkify(text) {
+  return text.split(LINK_RE).map((part, i) =>
+    /^(adssettings\.google\.com|aboutads\.info|policies\.google\.com\/technologies\/ads)$/.test(part)
+      ? <a key={i} href={`https://${part}`} target="_blank" rel="noopener noreferrer">{part}</a>
+      : part,
+  )
 }
 
 function LegalPage({ page }) {
@@ -158,7 +217,7 @@ function LegalPage({ page }) {
         {data.sections.map(([bnH, enH, bnPs, enPs]) => (
           <article key={enH} className="legal-section reveal">
             <h2>{L(bnH, enH)}</h2>
-            {(L(bnPs, enPs)).map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+            {(L(bnPs, enPs)).map((p) => <p key={p.slice(0, 40)}>{linkify(p)}</p>)}
           </article>
         ))}
         <article className="legal-section reveal">
@@ -176,6 +235,40 @@ function LegalPage({ page }) {
 export function PrivacyPage() { return <LegalPage page="privacy" /> }
 export function AboutPage() { return <LegalPage page="about" /> }
 export function TermsPage() { return <LegalPage page="terms" /> }
+export function DisclaimerPage() { return <LegalPage page="disclaimer" /> }
+
+// Cookie consent notice (2026-12-29, AdSense readiness): shown once,
+// choice kept in localStorage, links to the Privacy Policy. Styling
+// reuses the site's black pill look — no design change.
+export function CookieConsent({ onNavigate }) {
+  const { L, lp } = useLang()
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    try { if (!localStorage.getItem('dw-cookie-consent')) setShow(true) } catch { /* private mode */ }
+  }, [])
+  if (!show) return null
+  const choose = (v) => {
+    try { localStorage.setItem('dw-cookie-consent', v) } catch { /* ignore */ }
+    setShow(false)
+  }
+  return (
+    <div role="dialog" aria-label={L('কুকিজ সম্মতি', 'Cookie consent')}
+      style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 9998, maxWidth: 640, margin: '0 auto', background: '#0b0b0b', color: '#fff', borderRadius: 18, padding: '16px 18px', boxShadow: '0 12px 40px rgba(0,0,0,.35)', fontSize: 14, lineHeight: 1.55 }}>
+      <p style={{ margin: '0 0 12px' }}>
+        {L('এই সাইটে Google AdSense বিজ্ঞাপন ও কুকিজ ব্যবহার হতে পারে। বিস্তারিত জানতে ', 'This site may use Google AdSense ads and cookies. See our ')}
+        <a href={lp('/privacy')} style={{ color: '#c6f135' }}
+          onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('/privacy') } }}>
+          {L('গোপনীয়তা নীতি', 'Privacy Policy')}
+        </a>
+        {L(' পড়ো।', '.')}
+      </p>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <button type="button" className="btn btn-primary" onClick={() => choose('accepted')}>{L('ঠিক আছে', 'Accept')}</button>
+        <button type="button" className="btn btn-ghost" style={{ color: '#fff', borderColor: '#555' }} onClick={() => choose('declined')}>{L('ব্যক্তিগতকৃত বিজ্ঞাপন নয়', 'No personalised ads')}</button>
+      </div>
+    </div>
+  )
+}
 
 export function ContactPage() {
   const { L } = useLang()

@@ -31,7 +31,7 @@ import Typing from './components/Typing.jsx'
 import LabSim from './components/LabSim.jsx'
 import LabHub, { KaliLab } from './components/Lab.jsx'
 import Mikrotik from './components/Mikrotik.jsx'
-import { AboutPage, ContactPage, PrivacyPage, TermsPage } from './components/Legal.jsx'
+import { AboutPage, ContactPage, CookieConsent, DisclaimerPage, PrivacyPage, TermsPage } from './components/Legal.jsx'
 import { InstallPrompt, SoundToggle, useClickSound, useMagneticSpotlight, useScrollParallax } from './components/Fx.jsx'
 
 const SITE = 'https://www.darkworld.cv'
@@ -51,7 +51,7 @@ const ROUTE_SEO = {
   tools: {
     title: 'Free Tools — APK, ISO, ZIP ফ্রি ডাউনলোড | DARK WORLD Cyber Security',
     description:
-      'DARK WORLD-এর ফ্রি টুলস স্টোর — DARK TOOLS, SEO Analyzer, Win10 Lite ISO সহ APK, ISO, ZIP ফাইল এক ক্লিকে ডাউনলোড করো, সম্পূর্ণ ফ্রি। সব ফাইল সরাসরি GitHub থেকে।',
+      'DARK WORLD-এর ফ্রি টুলস স্টোর — DARK TOOLS, SEO Analyzer, RSSS Blood সহ APK ও ZIP ফাইল এক ক্লিকে ডাউনলোড করো, সম্পূর্ণ ফ্রি। সব ফাইল সরাসরি GitHub থেকে।',
     canonical: `${SITE}/tools`,
   },
   blog: {
@@ -135,6 +135,11 @@ const ROUTE_SEO = {
     description: 'darkworld.cv ব্যবহারের শর্তাবলি — শিক্ষামূলক ব্যবহার, অনুমোদিত টেস্টিং, ডাউনলোড ও বিজ্ঞাপন সংক্রান্ত নিয়ম।',
     canonical: `${SITE}/terms`,
   },
+  disclaimer: {
+    title: 'দায়মুক্তি ঘোষণা — Disclaimer | DARK WORLD',
+    description: 'DARK WORLD-এর দায়মুক্তি ঘোষণা — সব কন্টেন্ট শুধু শিক্ষা ও সচেতনতার জন্য, অনুমতি ছাড়া টেস্ট করা নিষেধ।',
+    canonical: `${SITE}/disclaimer`,
+  },
 }
 
 function getRoute() {
@@ -160,6 +165,7 @@ function getRoute() {
   if (path === '/about') return 'about'
   if (path === '/contact') return 'contact'
   if (path === '/terms') return 'terms'
+  if (path === '/disclaimer') return 'disclaimer'
   if (path === '/') return 'home'
   // Fun trap (2026-12-24): admin/config probing gets a playful
   // AI-agent warning instead of the friendly 404.
@@ -201,7 +207,7 @@ function setMeta(attr, key, value) {
 
 const ROUTE_SEO_EN = {
   home: { title: 'DARK WORLD Cyber Security | Rahad Hasan — Kali Linux & Ethical Hacking', description: 'DARK WORLD Cyber Security — learn cybersecurity: Kali Linux, ethical hacking and cyber awareness tutorials, plus free tools (APK, ISO, ZIP) to download. LEARN | EXPLORE | SECURE — Rahad Hasan.', path: '/en' },
-  tools: { title: 'Free Tools — APK, ISO, ZIP Free Download | DARK WORLD Cyber Security', description: 'The DARK WORLD free tools store — DARK TOOLS, SEO Analyzer, Win10 Lite ISO and more APK, ISO, ZIP files, one-click free download straight from GitHub.', path: '/en/tools' },
+  tools: { title: 'Free Tools — APK, ISO, ZIP Free Download | DARK WORLD Cyber Security', description: 'The DARK WORLD free tools store — DARK TOOLS, SEO Analyzer, RSSS Blood and more APK and ZIP files, one-click free download straight from GitHub.', path: '/en/tools' },
   blog: { title: 'Blog — Cybersecurity Guides | DARK WORLD', description: 'Written guides on Kali Linux, SQLMap, Scapy, Wi-Fi security, phishing awareness and password security — the DARK WORLD blog.', path: '/en/blog' },
   utilities: { title: 'Utility Tools — Password Checker, Hash, Base64, IP Checker | DARK WORLD', description: 'Free in-browser utilities: password strength checker, SHA hash generator, Base64 encode/decode, IP and DNS checker.', path: '/en/utilities' },
   terminal: { title: 'Kali Linux Terminal Simulator Online — Practice Commands | DARK WORLD', description: 'A Kali Linux terminal simulator in your browser — type nmap, sqlmap, ls, sudo and see demo output, plus Nmap and SQLMap command builders. Safe demo, no install.', path: '/en/terminal' },
@@ -218,6 +224,7 @@ const ROUTE_SEO_EN = {
   about: { title: 'About DARK WORLD | Rahad Hasan', description: 'About DARK WORLD | CYBER SECURITY — an educational cybersecurity channel and website from Bangladesh by Mohammad Rahad Hasan. LEARN | EXPLORE | SECURE.', path: '/en/about' },
   contact: { title: 'Contact Us | DARK WORLD Cyber Security', description: 'Contact DARK WORLD — email, YouTube, Messenger group, Facebook and GitHub.', path: '/en/contact' },
   terms: { title: 'Terms of Use | DARK WORLD Cyber Security', description: 'Terms of use for darkworld.cv — educational use, authorised testing, downloads and advertising.', path: '/en/terms' },
+  disclaimer: { title: 'Disclaimer | DARK WORLD Cyber Security', description: 'DARK WORLD disclaimer — all content is for education and awareness only; no testing without permission.', path: '/en/disclaimer' },
 }
 
 const FAQ = {
@@ -474,7 +481,7 @@ function ToolsBanner({ onNavigate }) {
           <span className="kicker">NEW • FREE TOOLS STORE</span>
           <h2>{L('ফ্রি টুলস — এক ক্লিকে ডাউনলোড', 'Free Tools — One-Click Download')}</h2>
           <p>
-            {L('DARK WORLD-এর তৈরি অ্যাপ আর টুল — DARK TOOLS, SEO Analyzer, Win10 Lite ISO সহ সবকিছু সম্পূর্ণ ফ্রি, সরাসরি GitHub থেকে।', 'Apps and tools by DARK WORLD — DARK TOOLS, SEO Analyzer, Win10 Lite ISO and more, completely free, straight from GitHub.')}
+            {L('DARK WORLD-এর তৈরি অ্যাপ আর টুল — DARK TOOLS, SEO Analyzer, RSSS Blood সহ সবকিছু সম্পূর্ণ ফ্রি, সরাসরি GitHub থেকে।', 'Apps and tools by DARK WORLD — DARK TOOLS, SEO Analyzer, RSSS Blood and more, completely free, straight from GitHub.')}
           </p>
         </div>
         <a
@@ -977,6 +984,8 @@ export default function App() {
           <ContactPage />
         ) : route === 'terms' ? (
           <TermsPage />
+        ) : route === 'disclaimer' ? (
+          <DisclaimerPage />
         ) : (
           <>
             <Hero onNavigate={navigate} />
@@ -1008,6 +1017,7 @@ export default function App() {
         </div>
       </main>
       <Footer onNavigate={navigate} />
+      <CookieConsent onNavigate={navigate} />
       {route !== 'ctf' && (
         <a className="ctf-float" href={lang === 'en' ? '/en/ctf' : '/ctf'}
           onClick={(e) => { e.preventDefault(); navigate('/ctf') }}>

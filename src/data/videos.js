@@ -85,7 +85,7 @@ export const CATEGORIES = [
     icon: 'eye',
     title: 'Social Engineering Awareness',
     text: 'সোশ্যাল ইঞ্জিনিয়ারিং কী, কীভাবে কাজ করে, আর কীভাবে নিজেকে বাঁচাবে — সচেতনতামূলক ভিডিও, নিরাপদ ল্যাব ডেমোসহ।',
-    note: '▶ শীঘ্রই আসছে — Safe Lab Demo',
+    note: '▶ সচেতনতামূলক ভিডিও — Safe Lab Demo',
   },
   {
     icon: 'compass',

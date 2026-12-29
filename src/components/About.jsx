@@ -102,6 +102,7 @@ export function Footer({ onNavigate }) {
             <a href={lp('/contact')} onClick={go('/contact')}>{L('যোগাযোগ', 'Contact')}</a>
             <a href={lp('/privacy')} onClick={go('/privacy')}>{L('গোপনীয়তা নীতি', 'Privacy Policy')}</a>
             <a href={lp('/terms')} onClick={go('/terms')}>{L('ব্যবহারের শর্তাবলি', 'Terms of Use')}</a>
+            <a href={lp('/disclaimer')} onClick={go('/disclaimer')}>{L('দায়মুক্তি ঘোষণা', 'Disclaimer')}</a>
           </nav>
           <nav className="footer-col" aria-label={L('সোশ্যাল', 'Social')}>
             <h3>{L('সোশ্যাল', 'Social')}</h3>

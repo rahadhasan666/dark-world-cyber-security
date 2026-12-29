@@ -16,7 +16,7 @@ export const CATEGORY_EN = {
   },
   'Social Engineering Awareness': {
     text: 'What social engineering is, how it works, and how to protect yourself — awareness videos with safe lab demos.',
-    note: '▶ Coming soon — Safe Lab Demo',
+    note: '▶ Awareness videos — Safe Lab Demo',
   },
   'OSINT & Recon': {
     text: 'Spiderfoot, Bettercap, MITM attacks — information gathering and network analysis tools explained simply.',
@@ -36,11 +36,8 @@ export const ACHIEVEMENT_EN = {
 export const STORE_TOOL_EN = {
   'dark-tools': "DARK WORLD's own tools app — all the essential tools in one app.",
   'seo-analyzer': 'Check and analyse the SEO of any website.',
-  'easy-earn': 'An online earning app — Easy Earn.',
   'ae-flasher': 'Android phone flashing tool — AE Flasher.',
   'rsss-blood': 'Blood donation app — find blood donors in an emergency.',
-  'win10-lite': 'Lightweight Windows 10 — runs fast even on old or low-RAM PCs.',
-  'fifa-live': 'Live match streaming app — football and live sports.',
   'rsss-app-apk': 'Newly added APK from GitHub — from the rsssap repo.',
 }
 
@@ -432,6 +429,8 @@ export const BLOG_EN = {
       ['Permissions and sudo', 'Every Linux file has an owner and permissions. chmod +x script.sh makes a file executable. sudo means acting as admin — sudo apt update refreshes the package list, sudo apt install nmap installs a tool.'],
       ['Network basics', 'ip a shows your IP address, ping google.com checks your internet connection. These two open the door to networking.'],
       ['How to practice', 'Do not memorise — type commands in the terminal every day. Practice only on your own computer. The Learning page has all commands with copy buttons, and you can download the cheatsheet to read offline.'],
+      ['Common mistakes and fixes', 'Beginners make three classic mistakes: mixing up capital and small letters (Documents and documents are different in Linux), forgetting quotes around folder names with spaces, and putting sudo everywhere when they see “permission denied”. When something fails, the terminal itself tells you why — read the error message carefully, the fix is usually inside it. For details on any command, type man ls to read its manual and press q to exit.'],
+      ['A one-week practice routine', 'Days one and two: only pwd, ls, cd, clear. Day three: creating, copying and deleting files. Day four: writing with nano. Day five: chmod and sudo. Day six: ip a and ping. Day seven: combine everything and build a small folder structure yourself. Just 20 minutes a day — within a week the terminal will stop feeling scary. Always practise on your own computer.'],
     ],
   },
   'sqlmap-lab-guide': {
@@ -443,6 +442,8 @@ export const BLOG_EN = {
       ['The first test', 'sqlmap -u "http://localhost/test.php?id=1" --batch — this automatically checks whether the id parameter is injectable. --batch means it will not stop to ask questions.'],
       ['From database to tables', 'If vulnerable, --dbs lists database names, -D mydb --tables lists tables, -T users --columns lists columns. --current-db and --is-dba show how deep the access goes.'],
       ['How to defend yourself', 'Prepared statements / parameterized queries make SQL Injection almost impossible. Input validation, a low-privilege database user, and hiding error messages are the core defences. Understand the attack and defence becomes easy.'],
+      ['Why only in your own lab', 'The point of learning SQL injection is to protect your own websites. Running SQLMap against someone else’s site without permission is a crime — IPs are logged and getting caught is easy. For practice, install a deliberately vulnerable lab app like DVWA or bWAPP on your own computer. Test there as much as you like; nobody will stop you, and the learning is real.'],
+      ['Defence as a developer', 'If you build websites, there is one rule against SQL injection: never put user input directly into an SQL query. Use prepared statements or parameterized queries — PDO in PHP, placeholders in Python’s psycopg, ORM bindings in Node. Also give the database account minimal privileges, never show raw error messages to users, and validate input. These three habits stop most attacks.'],
     ],
   },
   'scapy-intro': {
@@ -453,6 +454,8 @@ export const BLOG_EN = {
       ['Your first packet', 'Open the console with sudo scapy. IP(dst="192.168.1.1")/ICMP() builds a ping packet to your own router, sr1() sends it and shows the reply. pkt.show() displays every field of the packet.'],
       ['Capturing packets', 'sniff(count=10) captures 10 packets on your interface. Save them with wrpcap to a .pcap file and analyse in Wireshark. arping("192.168.1.0/24") shows devices on your own Wi-Fi.'],
       ['Why it is dangerous', 'Sending spoofed packets, listening to others’ traffic, disrupting services — all possible with Scapy. Practice only on your own lab network. The more power, the more responsibility.'],
+      ['Build your first packet', 'The best way to start with Scapy is building a packet on your own computer. Open Python and write IP(dst="127.0.0.1")/ICMP() — that creates a ping packet. Use show() to see its fields, then sr1() to send it and check the reply — all on your own machine, safely. Once you understand packet structure hands-on, half the fear of networking disappears.'],
+      ['Safe-use boundaries', 'Never send packets or scan other people’s networks with Scapy without permission. Your own lab, your own router, your own virtual machines — experiment freely inside that boundary. Another good habit: capture your own packets with Wireshark and see what defenders see on a network. Learning both attack and defence is what makes complete security knowledge.'],
     ],
   },
   'wifi-security-aircrack': {
@@ -463,6 +466,8 @@ export const BLOG_EN = {
       ['The Aircrack-ng suite', 'It is a family, not one tool: airmon-ng enables monitor mode, airodump-ng shows networks and encryption, aircrack-ng tests captured handshakes. Start with iwconfig to learn your Wi-Fi card name.'],
       ['Test your own network', 'sudo airodump-ng wlan0mon shows whether your router uses WPA2/WPA3. Capture your own BSSID packets and test with a wordlist — if the password cracks, change it now. Doing this to others’ Wi-Fi is a crime; never do it.'],
       ['A strong setup', 'At least a 12-character random password, WPA2 or WPA3 encryption, WPS off, and a changed router admin password — these four keep your Wi-Fi safe.'],
+      ['Protect your own Wi-Fi', 'Knowing how Aircrack-ng works teaches you how to protect your own Wi-Fi. First, use WPA2 or WPA3, never old WEP. Second, keep the password long and random — at least 12 characters, not a name or birthdate. Third, change the router admin password and keep firmware updated. Turn WPS off if it is on, because it is a separate weakness. These four steps defeat most attacks.'],
+      ['The legal boundary', 'Testing or trying to crack a neighbour’s or anyone else’s Wi-Fi without permission is a crime. If you want to practise, set up your own old router as an isolated lab without internet. Testing your own network, finding weaknesses and fixing them — that is ethical hacking, and the real purpose of learning this tool.'],
     ],
   },
   'phishing-awareness': {
@@ -473,6 +478,8 @@ export const BLOG_EN = {
       ['The 7 signs', 'One, unknown number or misspelled domain. Two, urgency — “account closed if you don’t act now”. Three, asking for OTP or PIN — real organisations never ask. Four, unexpected prizes or lottery. Five, pressure to click a link. Six, spelling and language mistakes. Seven, forms asking for personal information.'],
       ['What to do', 'Do not click the link; type the official app or website address yourself. If in doubt, call the organisation’s hotline. Never give your OTP to anyone — teach this rule to your family too.'],
       ['If you already fell for it', 'Change your password immediately, call your bank/mobile banking to freeze the account, and report to 999. Acting fast reduces the damage.'],
+      ['Common phishing traps in Bangladesh', 'Most phishing in Bangladesh targets mobile banking — messages like “your bKash/Nagad account will be closed, click this link to verify”. Remember: no bank or mobile-banking company ever asks you to click a link and enter your PIN or OTP. Sharing an OTP means handing over your account. If in doubt, open the official app yourself or call the helpline — never use the link in the message.'],
+      ['Teach your family', 'The biggest phishing victims are elderly people and new internet users. Teach your parents three rules: no clicking unknown links, never share OTP/PIN with anyone, and always verify by phone before sending money. Teaching one person keeps the whole family safe — awareness is the strongest defence here.'],
     ],
   },
   'password-security': {
@@ -483,6 +490,8 @@ export const BLOG_EN = {
       ['Use a passphrase', 'Join four random words for a long yet memorable password, like “river-sky-book-moon-42”. Length is the real strength — keep 12+ characters, different for every account.'],
       ['Password manager', 'Remembering everything is hard, so use a free manager like Bitwarden. One master password is enough; the manager creates and stores strong ones for the rest.'],
       ['Turn on 2FA', 'With two-factor authentication, even knowing your password is not enough — the attacker also needs the code from your phone. Enable it today on Gmail, Facebook and banking. Test your password strength with the checker on our Utilities page.'],
+      ['Use a password manager', 'Nobody can remember a different long password for every account — that is what password managers are for. A free manager like Bitwarden locks all your passwords behind one strong master password and generates random passwords for every site. Keep only the master password long, and never write it down. Even if one account leaks, the rest stay safe.'],
+      ['Two-factor authentication (2FA)', 'Alongside passwords, turn on two-factor authentication for every important account — Gmail, Facebook, banking apps. An authenticator app (Google Authenticator/Authy) is safer than SMS. With 2FA, even a stolen password is not enough to break in, because the second code lives only on your phone. Take five minutes today and switch it on.'],
     ],
   },
   'kali-linux-install-virtualbox': {
@@ -495,6 +504,8 @@ export const BLOG_EN = {
       ['Step 4: Attach the ISO and install', 'In Settings → Storage attach the downloaded ISO, then Start. Choose Graphical Install, set language, username and password. For partitioning, Guided — use entire disk is fine (it is a virtual disk; your real data is safe).'],
       ['Step 5: First login and update', 'Restart and log in. Open a terminal and run sudo apt update && sudo apt upgrade -y to update all packages. Then start learning basic commands from the Learning page.'],
       ['Common problems', 'If VirtualBox complains about VT-x/AMD-V, enable virtualization in BIOS. If the screen is small, install Guest Additions. With low RAM, close other apps while running Kali.'],
+      ['First steps after installing', 'Right after installing Kali, update the system: sudo apt update && sudo apt upgrade. Then install VirtualBox Guest Additions for a bigger screen and copy-paste. Take a snapshot — if anything goes wrong you can roll back in one click. Snapshots are the biggest advantage of a virtual machine, so make it a habit before every big experiment.'],
+      ['Understand network modes', 'Two VirtualBox network modes matter most: NAT and Host-only. With NAT, Kali gets internet but stays invisible from outside — the safe choice for learning. To test against other virtual machines in your own lab, use Host-only or Internal Network so traffic never touches your real network. Keeping the lab isolated is the first rule of safe practice.'],
     ],
   },
   'kali-linux-basic-commands-guide': {
@@ -507,6 +518,8 @@ export const BLOG_EN = {
       ['Permissions and admin', 'chmod +x script.sh (make executable), chown (change owner), sudo command (as admin), whoami, id (user info).'],
       ['Network and system', 'ip a (IP address), ping (check connection), ss -tulpn (open ports), ps aux (processes), top (resources), df -h (disk), free -h (RAM), uname -a (kernel info).'],
       ['Package management', 'sudo apt update, sudo apt install nmap, sudo apt upgrade, apt search. Type commands daily to practice — try our terminal simulator and download the cheatsheet for offline study.'],
+      ['How to remember commands', 'You do not need to memorise commands, you need the habit of using them. Every time you learn a new command, immediately do a small task with it — learn grep, then search a word in your own file. The up arrow brings back previous commands, and Tab completes names automatically. These two shortcuts double your speed and cut mistakes.'],
+      ['Pipes and redirection', 'The real power of Linux is combining small commands. ls | grep txt means taking the output of ls and filtering only txt files. cat file.txt > copy.txt writes output into a file. Once you understand pipe (|) and redirection (>), you can do big jobs in one line — that is the magic of the terminal, and how you organise every tool’s output.'],
     ],
   },
   'ethical-hacking-start-roadmap': {
@@ -519,6 +532,8 @@ export const BLOG_EN = {
       ['Step 4: Tools one by one', 'Nmap, Wireshark, Burp Suite, SQLMap — one deeply at a time. The Learning page has guides for 15 tools.'],
       ['Step 5: Lab practice', 'Practice hands-on with DVWA, TryHackMe and Hack The Box free labs. At least one hour daily — consistency is everything.'],
       ['Step 6: Career', 'Security+ certification, bug bounty, SOC analyst roles — paths open once the foundation is strong. See the full roadmap page for details.'],
+      ['How long it takes and how to progress', 'Ethical hacking is not learned in a week — it is a journey of months. Month one: computer and networking basics. Month two: Linux. Month three: one tool at a time. Rushing to learn every tool at once means learning none deeply. One hour of practice daily, one revision day a week — that rhythm lasts. Note your progress down; it keeps frustration away.'],
+      ['Career and certificates', 'Think about the future while you learn. Free resources are enough at the start — TryHackMe, HackTheBox free labs, YouTube tutorials. Later, certificates like CompTIA Security+ or CEH can help with jobs, but hands-on skill comes before certificates. Sharing what you learn in a blog or videos builds a portfolio — that is exactly how DARK WORLD grew.'],
     ],
   },
   'wifi-security-tips': {
@@ -529,6 +544,8 @@ export const BLOG_EN = {
       ['1–3: Passwords and encryption', 'One, change the router default admin password. Two, use a Wi-Fi passphrase of 12+ characters — not your name or phone number. Three, use WPA3 encryption (or WPA2-AES), and disable WEP/WPS.'],
       ['4–6: Router settings', 'Four, keep router firmware updated. Five, disable remote management. Six, enable a separate Guest Network for visitors.'],
       ['7–10: Extra caution', 'Seven, check who is connected now and then (you can learn to scan your own network with Nmap). Eight, never bank on public Wi-Fi; use a VPN. Nine, keep devices updated. Ten, if you shared the password, change it later.'],
+      ['Check your router settings', 'Log into your router admin panel today and check three things: is the admin password still default, is the firmware updated, and are there unknown connected devices? Most routers show a connected-devices list. If you see an unknown device, change the Wi-Fi password immediately. Checking once a month prevents most trouble.'],
+      ['A separate network for guests', 'When guests visit, enable the guest network instead of sharing your main Wi-Fi password — almost every modern router has this feature. Guests then cannot see your computer, printer or smart devices. Keeping work devices and smart TVs/cameras on separate networks means one compromised device cannot reach the rest. This small habit makes a home network much safer.'],
     ],
   },
 }

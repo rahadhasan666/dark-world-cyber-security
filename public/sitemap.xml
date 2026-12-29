@@ -1792,4 +1792,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/lab/kali"/>
     <lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://www.darkworld.cv/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/disclaimer"/>
+  </url>
+  <url>
+    <loc>https://www.darkworld.cv/en/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.darkworld.cv/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.darkworld.cv/en/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.darkworld.cv/disclaimer"/>
+  </url>
 </urlset>

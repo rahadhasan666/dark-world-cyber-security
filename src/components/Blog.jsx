@@ -63,6 +63,7 @@ export default function Blog({ slug, onNavigate }) {
           <span className="badge">{article.tag} • {article.date}</span>
           <h1 className="blog-title">{article.title}</h1>
           <p className="learn-sub">{article.excerpt}</p>
+          <p className="learn-sub">{L('লেখক: মোহাম্মদ রাহাদ হাসান', 'By Mohammad Rahad Hasan')} • {article.date}</p>
         </header>
         <section className="section learn-section blog-article">
           {article.body.map(([h, p]) => (
