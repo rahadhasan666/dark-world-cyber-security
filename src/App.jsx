@@ -352,7 +352,7 @@ function applySeo(route, lang = 'bn', slug = null, tSlug = null, gSlug = null, v
           datePublished: '2026-12-24T00:00:00+06:00',
           dateModified: '2026-12-24T00:00:00+06:00',
           mainEntityOfPage: seo.canonical,
-          image: `${SITE}/og-image.jpg`,
+          image: article.image ? `${SITE}${article.image}` : `${SITE}/og-image.jpg`,
           author: { '@type': 'Person', name: 'Rahad Hasan', url: 'https://rahadhasan.iam.bd' },
           publisher: { '@id': `${SITE}/#org` },
         },

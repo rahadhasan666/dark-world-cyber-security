@@ -3,6 +3,7 @@
 export const ARTICLES = [
   {
     slug: 'princess-cruises-phishing-real-booking-data-2026-12-31',
+    image: '/blog-images/princess-cruises-phishing-real-booking-data-2026-12-31.webp',
     title: 'আসল বুকিং তথ্যসহ ভুয়া পেমেন্ট ইমেইল — Princess Cruises গ্রাহকদের টার্গেট করে ফিশিং',
     date: '31 Dec 2026',
     tag: 'Scam Alert',
@@ -18,6 +19,7 @@ export const ARTICLES = [
   },
   {
     slug: 'google-gemini-ai-code-stolen-2026-12-31',
+    image: '/blog-images/google-gemini-ai-code-stolen-2026-12-31.webp',
     title: 'Google-এর দুই Gemini AI মডেলের কোড চুরি — এক কর্মীর লগইন দুর্বলতাই ছিল দরজা',
     date: '31 Dec 2026',
     tag: 'Cyber News',
@@ -33,6 +35,7 @@ export const ARTICLES = [
   },
   {
     slug: 'coinbase-solana-fake-deposit-bug-2026-12-31',
+    image: '/blog-images/coinbase-solana-fake-deposit-bug-2026-12-31.webp',
     title: 'Coinbase-এ ভুয়া ডিপোজিট বাগে $87.5 মিলিয়ন ক্ষতি — টাকা না দিয়েই ব্যালান্স দেখিয়ে তোলা হয়েছে কোম্পানির টাকা',
     date: '31 Dec 2026',
     tag: 'Banking Security',
@@ -48,6 +51,7 @@ export const ARTICLES = [
   },
   {
     slug: 'dutch-banks-bng-nibc-ayvens-cyber-threat-2026-12-30',
+    image: '/blog-images/dutch-banks-bng-nibc-ayvens-cyber-threat-2026-12-30.webp',
     title: 'নেদারল্যান্ডসের তিন ব্যাংক অনলাইন সেবা বন্ধ করল — BNG, NIBC ও Ayvens-এ সাইবার হুমকি, পৌরসভার ভাতা আটকে গেছে',
     date: '30 Dec 2026',
     tag: 'Banking Security',
@@ -63,6 +67,7 @@ export const ARTICLES = [
   },
   {
     slug: 'bank-of-valletta-data-breach-2026-12-30',
+    image: '/blog-images/bank-of-valletta-data-breach-2026-12-30.webp',
     title: 'মাল্টার Bank of Valletta-তে গ্রাহক তথ্য ফাঁস — অনলাইন ব্যাংকিং বন্ধ, ব্যাংক বলছে ransomware নয়',
     date: '30 Dec 2026',
     tag: 'Banking Security',
@@ -78,6 +83,7 @@ export const ARTICLES = [
   },
   {
     slug: 'bandhan-bank-cyber-incident-2026-12-30',
+    image: '/blog-images/bandhan-bank-cyber-incident-2026-12-30.webp',
     title: 'ভারতের Bandhan Bank-এ সাইবার ঘটনা — ব্যাংক বলছে সেবা স্বাভাবিক, তবে কী ঘটেছে তা এখনো অজানা',
     date: '30 Dec 2026',
     tag: 'Banking Security',
@@ -93,6 +99,7 @@ export const ARTICLES = [
   },
   {
     slug: 'maybank-singapore-unauthorised-transfers-2026-12-29',
+    image: '/blog-images/maybank-singapore-unauthorised-transfers-2026-12-29.webp',
     title: 'Maybank Singapore হ্যাক — ১,১৬০ গ্রাহক ক্ষতিগ্রস্ত, ১৩৮ জনের অ্যাকাউন্ট থেকে S$২,২৭,০০০ সরানো হয়েছে',
     date: '29 Dec 2026',
     tag: 'Banking Security',
@@ -108,6 +115,7 @@ export const ARTICLES = [
   },
   {
     slug: 'bank-of-maharashtra-cyber-fraud-arrests-2026-12-29',
+    image: '/blog-images/bank-of-maharashtra-cyber-fraud-arrests-2026-12-29.webp',
     title: 'Bank of Maharashtra-তে ₹৯২.৫৪ কোটির সাইবার জালিয়াতি — maker-checker ও OTP ব্যবস্থা ভেঙে ১,১১৩ লেনদেন, গ্রেপ্তার ৪',
     date: '29 Dec 2026',
     tag: 'Banking Security',
@@ -123,6 +131,7 @@ export const ARTICLES = [
   },
   {
     slug: 'singapore-ai-artex-data-breaches-2026-12-29',
+    image: '/blog-images/singapore-ai-artex-data-breaches-2026-12-29.webp',
     title: 'সিঙ্গাপুরে AI টুল দিয়ে ডেটা ব্রিচের ঢেউ — পুলিশ ও CSA বলল, হামলায় ব্যবহার হয়েছে ARTEX-এর মতো ফ্রেমওয়ার্ক',
     date: '29 Dec 2026',
     tag: 'Cyber News',
@@ -138,6 +147,7 @@ export const ARTICLES = [
   },
   {
     slug: 'vodafone-uk-bank-data-breach-2026-12-28',
+    image: '/blog-images/vodafone-uk-bank-data-breach-2026-12-28.webp',
     title: 'Vodafone UK-তে গ্রাহকদের ব্যাংক তথ্যে অননুমোদিত অ্যাক্সেস — ২৫ হাজারের কম গ্রাহক ক্ষতিগ্রস্ত',
     date: '28 Dec 2026',
     tag: 'Banking Security',
@@ -153,6 +163,7 @@ export const ARTICLES = [
   },
   {
     slug: 'rajasthan-gov-websites-ransomware-threat-2026-12-28',
+    image: '/blog-images/rajasthan-gov-websites-ransomware-threat-2026-12-28.webp',
     title: 'Ransomware হুমকিতে রাজস্থানের ১২০টির বেশি সরকারি ওয়েবসাইট বন্ধ — অর্ধেকের বেশি সেবা ফিরেছে',
     date: '28 Dec 2026',
     tag: 'Cyber News',
@@ -168,6 +179,7 @@ export const ARTICLES = [
   },
   {
     slug: 'japan-post-bank-data-leak-2026-12-28',
+    image: '/blog-images/japan-post-bank-data-leak-2026-12-28.webp',
     title: 'Japan Post Bank-এর বিদেশে টাকা পাঠানোর সাইটে তথ্য ফাঁস — প্রায় ৪৫ হাজার প্রেরক ঝুঁকিতে',
     date: '28 Dec 2026',
     tag: 'Banking Security',
@@ -183,6 +195,7 @@ export const ARTICLES = [
   },
   {
     slug: 'bangladesh-bank-hack-services-resume-2026-12-27',
+    image: '/blog-images/bangladesh-bank-hack-services-resume-2026-12-27.webp',
     title: 'ব্যাংক হামলার পর ডিজিটাল সেবা ফিরছে — প্রায় ৫৪ কোটি টাকা চুরি, কৃষি ব্যাংকেই ২৭ কোটি',
     date: '27 Dec 2026',
     tag: 'Banking Security',
@@ -198,6 +211,7 @@ export const ARTICLES = [
   },
   {
     slug: 'china-payment-firms-ai-hack-2026-12-27',
+    image: '/blog-images/china-payment-firms-ai-hack-2026-12-27.webp',
     title: 'চীনে ৫০টির বেশি পেমেন্ট প্রতিষ্ঠানে AI-সহায়তায় হামলা — ব্যাংকে ভুয়া ট্রান্সফার অর্ডার',
     date: '27 Dec 2026',
     tag: 'Cyber News',
@@ -213,6 +227,7 @@ export const ARTICLES = [
   },
   {
     slug: 'samsung-supplier-hack-2026-12-27',
+    image: '/blog-images/samsung-supplier-hack-2026-12-27.webp',
     title: 'স্যামসাংয়ের সরবরাহকারী হ্যাক — কর্মীদের ১,৬২৫টি তথ্য ফাঁস, চুরি গেছে ডিজিটাল সার্টিফিকেট',
     date: '27 Dec 2026',
     tag: 'Cyber News',
@@ -228,6 +243,7 @@ export const ARTICLES = [
   },
   {
     slug: 'kali-basic-commands',
+    image: '/blog-images/kali-basic-commands.webp',
     title: 'Kali Linux বেসিক কমান্ড — নতুনদের সম্পূর্ণ গাইড',
     date: '24 Dec 2026',
     tag: 'Kali Linux',
@@ -246,6 +262,7 @@ export const ARTICLES = [
   },
   {
     slug: 'sqlmap-lab-guide',
+    image: '/blog-images/sqlmap-lab-guide.webp',
     title: 'SQLMap দিয়ে নিজের ল্যাবে SQL Injection টেস্ট — ধাপে ধাপে',
     date: '24 Dec 2026',
     tag: 'Web Security',
@@ -263,6 +280,7 @@ export const ARTICLES = [
   },
   {
     slug: 'scapy-intro',
+    image: '/blog-images/scapy-intro.webp',
     title: 'Scapy কী? নেটওয়ার্ক প্যাকেট নিজে হাতে বানানোর টুল',
     date: '24 Dec 2026',
     tag: 'Networking',
@@ -279,6 +297,7 @@ export const ARTICLES = [
   },
   {
     slug: 'wifi-security-aircrack',
+    image: '/blog-images/wifi-security-aircrack.webp',
     title: 'তোমার Wi-Fi কতটা নিরাপদ? Aircrack-ng দিয়ে নিজের নেটওয়ার্ক যাচাই',
     date: '24 Dec 2026',
     tag: 'Wi-Fi Security',
@@ -295,6 +314,7 @@ export const ARTICLES = [
   },
   {
     slug: 'phishing-awareness',
+    image: '/blog-images/phishing-awareness.webp',
     title: 'ফিশিং চিনবে কীভাবে? ভুয়া লিংক আর মেসেজের ৭টি লক্ষণ',
     date: '24 Dec 2026',
     tag: 'Cyber Awareness',
@@ -311,6 +331,7 @@ export const ARTICLES = [
   },
   {
     slug: 'password-security',
+    image: '/blog-images/password-security.webp',
     title: 'শক্তিশালী পাসওয়ার্ড আর 2FA — অ্যাকাউন্ট বাঁচানোর সহজ উপায়',
     date: '24 Dec 2026',
     tag: 'Cyber Awareness',
@@ -327,6 +348,7 @@ export const ARTICLES = [
   },
   {
     slug: 'kali-linux-install-virtualbox',
+    image: '/blog-images/kali-linux-install-virtualbox.webp',
     title: 'Kali Linux কীভাবে ইনস্টল করব — VirtualBox-এ ধাপে ধাপে (বাংলা গাইড)',
     date: '24 Dec 2026',
     tag: 'Kali Linux',
@@ -346,6 +368,7 @@ export const ARTICLES = [
   },
   {
     slug: 'kali-linux-basic-commands-guide',
+    image: '/blog-images/kali-linux-basic-commands-guide.webp',
     title: 'Kali Linux Basic Commands — সবচেয়ে জরুরি ২৫টি কমান্ড (বাংলা)',
     date: '24 Dec 2026',
     tag: 'Kali Linux',
@@ -365,6 +388,7 @@ export const ARTICLES = [
   },
   {
     slug: 'ethical-hacking-start-roadmap',
+    image: '/blog-images/ethical-hacking-start-roadmap.webp',
     title: 'Ethical Hacking কীভাবে শুরু করব — নতুনদের সম্পূর্ণ রোডম্যাপ (বাংলা)',
     date: '24 Dec 2026',
     tag: 'Ethical Hacking',
@@ -384,6 +408,7 @@ export const ARTICLES = [
   },
   {
     slug: 'wifi-security-tips',
+    image: '/blog-images/wifi-security-tips.webp',
     title: 'Wi-Fi সিকিউরিটি — নিজের রাউটার সুরক্ষিত রাখার ১০টি উপায়',
     date: '24 Dec 2026',
     tag: 'Wi-Fi Security',

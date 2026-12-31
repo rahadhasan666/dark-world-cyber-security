@@ -32,6 +32,7 @@ export function BlogTeaser({ onNavigate }) {
       <div className="blog-grid">
         {ARTICLES.slice(0, 3).map((raw) => { const a = local(raw, lang); return (
           <article key={a.slug} className="blog-card reveal">
+            {a.image && <img className="blog-card-img" src={a.image} alt={a.title} loading="lazy" width="1200" height="630" />}
             <span className="tool-tag">{a.tag}</span>
             <h3>{a.title}</h3>
             <p>{a.excerpt}</p>
@@ -65,6 +66,11 @@ export default function Blog({ slug, onNavigate }) {
           <p className="learn-sub">{article.excerpt}</p>
           <p className="learn-sub">{L('লেখক: মোহাম্মদ রাহাদ হাসান', 'By Mohammad Rahad Hasan')} • {article.date}</p>
         </header>
+        {article.image && (
+          <div className="section learn-section blog-hero-img-wrap">
+            <img className="blog-hero-img" src={article.image} alt={article.title} width="1200" height="630" />
+          </div>
+        )}
         <section className="section learn-section blog-article">
           {article.body.map(([h, p]) => (
             <div key={h}>
@@ -96,6 +102,7 @@ export default function Blog({ slug, onNavigate }) {
           <div className="blog-grid">
             {ARTICLES.filter((x) => x.slug !== article.slug).slice(0, 3).map((raw) => { const a = local(raw, lang); return (
               <article key={a.slug} className="blog-card">
+                {a.image && <img className="blog-card-img" src={a.image} alt={a.title} loading="lazy" width="1200" height="630" />}
                 <span className="tool-tag">{a.tag}</span>
                 <h3>{a.title}</h3>
                 <p>{a.excerpt}</p>
@@ -138,6 +145,7 @@ export default function Blog({ slug, onNavigate }) {
           <div className="blog-grid">
             {list.map((raw) => { const a = local(raw, lang); return (
               <article key={a.slug} className="blog-card">
+                {a.image && <img className="blog-card-img" src={a.image} alt={a.title} loading="lazy" width="1200" height="630" />}
                 <span className="tool-tag">{a.tag}</span>
                 <h3>{a.title}</h3>
                 <p>{a.excerpt}</p>
