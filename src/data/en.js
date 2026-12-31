@@ -320,6 +320,39 @@ export const GUIDE_EN = {
 }
 
 export const BLOG_EN = {
+  'princess-cruises-phishing-real-booking-data-2026-12-31': {
+    title: 'Fake Payment Emails With Real Booking Details — Phishing Targets Princess Cruises Customers',
+    excerpt: 'Since 27 December, customers have received emails carrying their real name, booking number, dates and correct price, but the payment button leads to a fake site. Real details in a message do not make it genuine.',
+    body: [
+      ['What happened', 'Since 27 December, Princess Cruises customers have been receiving payment emails that include their real name, booking number, travel dates and the correct price. But the Update Payment button in the email leads to a fake website that asks for card details. BleepingComputer reported that the emails even passed SPF, DKIM and DMARC — the three standard checks for email authenticity. The company says it never sends unsolicited payment links.'],
+      ['Who is affected, and what is at risk', 'The targets are customers with real bookings — meaning the attacker somehow obtained booking details, though how is not yet confirmed. Anyone who enters card details on the fake site risks direct unauthorised charges on that card. How many customers received the emails, and whether anyone has lost money, has not been disclosed.'],
+      ['Why this phishing is so dangerous', 'We are usually taught that fake messages contain wrong names and mismatched details. Here it is the opposite: name, number and price are all correct, and even the technical email checks pass. So looking at a message and matching its details is no longer enough to trust it. The same applies in Bangladesh — a message in the name of bKash, a bank or a courier may carry your real name or order number, and that alone proves nothing.'],
+      ['How to stay safe', 'One, never click links in payment or verification messages — open the official app yourself, or type the website address into your browser yourself, and check whether anything is actually due. Two, never enter card details, an OTP or a PIN through a link; banks and companies do not ask for payment this way. Three, if in doubt, call the official number on the back of your card, never a number given in the message. Four, if you did enter your details, call your bank at once to block the card and watch your transactions.'],
+      ['Sources', 'Summary based on BleepingComputer reporting (30 December 2026) and the Princess Cruises warning. How the attacker obtained booking details is unconfirmed.'],
+    ],
+  },
+  'google-gemini-ai-code-stolen-2026-12-31': {
+    title: 'Code of Two Google Gemini AI Models Stolen — One Employee Login Weakness Was the Door',
+    excerpt: 'Google says an attacker used an employee credential weakness to enter a cloud testing environment and take code for Gemini 4 Hydrogen and Gemini 4 Carbon. No sign of access to customer data or training data was found.',
+    body: [
+      ['What happened', 'Google says an attacker exploited an employee credential weakness to enter its cloud testing environment and take code for two AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. According to the company, there is no sign of unauthorised access to customer or user data, or to model training data. The Reuters report was published on 30 December.'],
+      ['How the hack worked', 'No great wall was broken — the door was one employee login. When credentials are stolen or weak, an attacker looks like a legitimate user to the system, so getting inside becomes easy. Google has not disclosed exactly which weakness was used. The lesson is clear: however large an organisation is, a single weak account can put the whole system at risk.'],
+      ['Why it matters', 'AI model code is now among a company’s most valuable assets — stolen, it could reach a competitor, or reveal weaknesses that enable the next attack. For ordinary users, the reassuring part is that Google says user data was not affected. But the incident shows that passwords and login protection are now the biggest battleground in security.'],
+      ['How to stay safe', 'One, turn on two-factor authentication (2FA) for Gmail, GitHub, Facebook and every important account — even if your password leaks, nobody gets in without the second step. Two, use a different, long password for each account, ideally with a password manager. Three, never log in through unfamiliar links — phishing is the main route to credential theft. Four, if you get an alert about an unfamiliar device or login, change your password at once and log out all sessions.'],
+      ['Sources', 'Reuters (30 December 2026), as published by GMA News. The statement that user data was not affected comes from Google.'],
+    ],
+  },
+  'coinbase-solana-fake-deposit-bug-2026-12-31': {
+    title: 'Fake Deposit Bug Costs Coinbase $87.5 Million — Balances Shown Without Money, Company Funds Withdrawn',
+    excerpt: 'On 25 December, a bug in Solana deposit verification was used to show 298 fake deposits across 54 accounts. Coinbase says customer funds were not affected and the bug has been fixed.',
+    body: [
+      ['What happened', 'Crypto exchange Coinbase says that on 25 December an attacker exploited a bug in its Solana deposit verification system to show 298 fake deposits across 54 accounts and withdraw about $87.5 million of the company’s own money. According to Coinbase, customer funds were not affected, there was no unauthorised access to its systems, and the bug has been fixed. CoinDesk reported the story on 30 December.'],
+      ['How the hack worked', 'No password was stolen and no server was broken into — the flaw was in the deposit verification logic. In other words, even though no real money arrived, the system believed it had, credited the balances, and those fake balances were then used to withdraw real money. The technical conditions that triggered the bug have not been disclosed. The core lesson: showing that money has arrived is not the same as money actually arriving — if the verification logic is wrong, the whole system can be fooled.'],
+      ['The lesson for everyone', 'The same principle applies to banks and mobile banking in Bangladesh — without verification of every transaction, balance reconciliation and alerts on unusual activity, a small flaw can cause a large loss. For customers, the reassuring part is that Coinbase says the loss is the company’s own, not customers’ — but not every institution may accept liability that way.'],
+      ['How to stay safe', 'One, do not leave large sums sitting in a single app or exchange; keep balances beyond your needs somewhere separate and safer. Two, keep transaction alerts on and regularly check your balance and transactions — report anything unfamiliar to support at once. Three, stay away from offers promising extra profit in crypto or online payments; most are fraud. Four, always keep a strong password and 2FA on important accounts.'],
+      ['Sources', 'CoinDesk (30 December 2026), based on the Coinbase announcement. The statement that customer funds were not affected comes from the company.'],
+    ],
+  },
   'dutch-banks-bng-nibc-ayvens-cyber-threat-2026-12-30': {
     title: 'Three Dutch Banks Shut Online Services — Cyber Threat at BNG, NIBC and Ayvens, Municipal Benefits Delayed',
     excerpt: 'On 29 December, three Dutch banks restricted online services over cybersecurity threats. No theft of money or data has been confirmed, but the BNG outage stopped some municipalities paying benefits on time.',
