@@ -33,12 +33,14 @@ export function BlogTeaser({ onNavigate }) {
         {ARTICLES.slice(0, 3).map((raw) => { const a = local(raw, lang); return (
           <article key={a.slug} className="blog-card reveal">
             {a.image && <img className="blog-card-img" src={a.image} alt={a.title} loading="lazy" width="1200" height="630" />}
-            <span className="tool-tag">{a.tag}</span>
-            <h3>{a.title}</h3>
-            <p>{a.excerpt}</p>
-            <a href={lp(`/blog/${a.slug}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
-              {L('পড়ো →', 'Read →')}
-            </a>
+            <div className="blog-card-body">
+              <span className="tool-tag">{a.tag}</span>
+              <h3>{a.title}</h3>
+              <p>{a.excerpt}</p>
+              <a href={lp(`/blog/${a.slug}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
+                {L('পড়ো →', 'Read →')}
+              </a>
+            </div>
           </article>
         ) })}
       </div>
@@ -103,12 +105,14 @@ export default function Blog({ slug, onNavigate }) {
             {ARTICLES.filter((x) => x.slug !== article.slug).slice(0, 3).map((raw) => { const a = local(raw, lang); return (
               <article key={a.slug} className="blog-card">
                 {a.image && <img className="blog-card-img" src={a.image} alt={a.title} loading="lazy" width="1200" height="630" />}
-                <span className="tool-tag">{a.tag}</span>
-                <h3>{a.title}</h3>
-                <p>{a.excerpt}</p>
-                <a href={lp(`/blog/${a.slug}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
-                  {L('পড়ো →', 'Read →')}
-                </a>
+                <div className="blog-card-body">
+                  <span className="tool-tag">{a.tag}</span>
+                  <h3>{a.title}</h3>
+                  <p>{a.excerpt}</p>
+                  <a href={lp(`/blog/${a.slug}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
+                    {L('পড়ো →', 'Read →')}
+                  </a>
+                </div>
               </article>
             ) })}
           </div>
@@ -146,13 +150,17 @@ export default function Blog({ slug, onNavigate }) {
             {list.map((raw) => { const a = local(raw, lang); return (
               <article key={a.slug} className="blog-card">
                 {a.image && <img className="blog-card-img" src={a.image} alt={a.title} loading="lazy" width="1200" height="630" />}
-                <span className="tool-tag">{a.tag}</span>
-                <h3>{a.title}</h3>
-                <p>{a.excerpt}</p>
-                <span className="blog-date">{a.date}</span>
-                <a href={lp(`/blog/${a.slug}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
-                  {L('পড়ো →', 'Read →')}
-                </a>
+                <div className="blog-card-body">
+                  <span className="tool-tag">{a.tag}</span>
+                  <h3>{a.title}</h3>
+                  <p>{a.excerpt}</p>
+                  <div className="blog-card-foot">
+                    <span className="blog-date">{a.date}</span>
+                    <a href={lp(`/blog/${a.slug}`)} onClick={(e) => { e.preventDefault(); onNavigate(`/blog/${a.slug}`) }}>
+                      {L('পড়ো →', 'Read →')}
+                    </a>
+                  </div>
+                </div>
               </article>
             ) })}
           </div>

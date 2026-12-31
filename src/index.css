@@ -3012,3 +3012,20 @@ a:hover{color:var(--accent-deep)}
   .blog-card-img{max-height:210px}
   .blog-hero-img{max-height:260px;border-radius:14px}
 }
+
+/* Blog card polish (2026-12-31): text was tight against card border.
+   Image full-bleed on top, content in padded body, more compact. */
+.blog-card:has(.blog-card-img){padding:0;gap:0}
+.blog-card:has(.blog-card-img) .blog-card-img{border:0;border-radius:16px 16px 0 0}
+.blog-card-body{display:flex;flex-direction:column;gap:7px;padding:14px 18px 16px;min-width:0}
+.blog-card-body .tool-tag{align-self:flex-start;margin-top:0;margin-bottom:1px}
+.blog-card-body h3{font-size:17.5px;line-height:1.3}
+.blog-card-body p{font-size:14.5px;line-height:1.5;-webkit-line-clamp:2}
+.blog-card-body>a{margin-top:2px;padding-top:0}
+.blog-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:3px}
+.blog-card-foot a{margin-top:0;padding-top:0}
+@media (max-width:640px){
+  .blog-card:has(.blog-card-img){padding:0}
+  .blog-card-body{padding:13px 16px 15px;gap:6px}
+  .blog-card-body h3{font-size:17px}
+}
