@@ -320,6 +320,39 @@ export const GUIDE_EN = {
 }
 
 export const BLOG_EN = {
+  'bangladesh-cirt-cloverworm-fake-meeting-warning-2027-01-01': {
+    title: 'Fake Zoom/Teams Meeting Could Cost Your Passwords — Bangladesh CIRT Warns of Cloverworm',
+    excerpt: 'BGD e-GOV CIRT issued a HIGH severity advisory on 31 December: fake meeting invites and the ClickFix trick are being used to steal browser passwords, session tokens and crypto wallet data. No confirmed victims in Bangladesh were named — this is an early warning.',
+    body: [
+      ['What happened', 'Bangladesh’s BGD e-GOV CIRT published a HIGH severity advisory on 31 December 2026 about a North Korea-linked campaign called Cloverworm, which lures people with fake Microsoft Teams or Zoom meeting invites. More than 1,900 victims have been identified across over two dozen countries. Importantly, the advisory does not name confirmed victims in Bangladesh — this is not proof of a breach, but an early warning for the financial sector and everyone else.'],
+      ['How the hack works', 'The trap usually looks like this: a meeting link arrives in a familiar name, and on joining you are told to paste and run a command to enter the meeting — a technique called ClickFix. Sometimes a fake software or AI coding assistant installer is offered instead. Once that command or installer runs, saved browser passwords, session tokens, SSH credentials and crypto wallet data can be stolen. Real Zoom or Teams never asks you to run a command to join a meeting — that is the biggest warning sign.'],
+      ['Who is at risk', 'Anyone who regularly joins online meetings for work, freelancing or study is a target. If bank, Gmail, GitHub or wallet passwords are saved in the browser, one mistake can put many accounts at risk at once. A stolen session token can sometimes let an attacker into a logged-in account without even knowing the password.'],
+      ['How to stay safe', 'One, if an unfamiliar or sudden meeting link asks you to paste/run a command or grant odd permissions, stop at once and close the page. Two, verify meeting links with the sender through a known number or a separate message, especially if money or urgent work is mentioned. Three, download software only from official websites, never from an installer offered on a meeting page. Four, keep important passwords in a password manager instead of the browser, and use 2FA on every account. Five, if you did run such a command, quickly change important passwords, log out all sessions, and have the device checked by someone you trust.'],
+      ['Sources', 'BGD e-GOV CIRT advisory (31 December 2026). The advisory does not mention confirmed victims in Bangladesh.'],
+    ],
+  },
+  'france-ants-id-agency-data-breach-2027-01-01': {
+    title: 'Data Breach at France’s ID and Passport Agency — ANTS Services Suspended',
+    excerpt: 'France’s ANTS agency, which holds identity card, passport, driving licence and number plate data, has suspended services after a data breach was detected. Authorities warn about suspicious messages in the agency’s name.',
+    body: [
+      ['What happened', 'France’s interior ministry said on 31 December 2026 that a data breach had been detected at ANTS (France Titres), the agency that manages identity cards, passports, driving licences and vehicle number plates. Services were temporarily suspended and an investigation opened. Citizens were also warned about suspicious messages sent in the agency’s name.'],
+      ['Why government data is so valuable', 'NID, passport or licence details cannot be changed like a password — once leaked, they can be used for years in fake identities, fake messages and fraud. With real names and addresses in hand, phishing messages in the name of a government agency look far more convincing. How many people are affected has not yet been disclosed.'],
+      ['The lesson for Bangladesh', 'Online NID, birth registration and passport services are growing in Bangladesh too. Whenever a government service is briefly down, “alternative link” or “fast service” posts spread on social media — most are traps. For government work, type the official website address yourself instead of following links sent by others.'],
+      ['How to stay safe', 'One, do not click links in messages claiming to be from a government agency — go to the official website yourself and check. Two, never send your NID number, passport number or date of birth to strangers by message. Three, do not post photos of your identity documents on social media or share them without need. Four, if you suspect someone used your details to open an account or commit fraud, inform the relevant agency and your local police station.'],
+      ['Sources', 'Reuters (31 December 2026), citing France’s interior ministry. The number of people affected has not yet been disclosed.'],
+    ],
+  },
+  'zoho-employee-accounts-customer-records-breach-2027-01-01': {
+    title: 'Two Employee Logins Used to Copy Zoho Customer Records — Do Not Pay Just Because the Invoice Number Matches',
+    excerpt: 'An attacker tricked two employees through social engineering, took over their work accounts and copied Zoho customer names, emails, phone numbers, invoices and contract records. The company says passwords and card numbers were not taken — the risk now is fake payment requests with real details.',
+    body: [
+      ['What happened', 'Business software company Zoho says an attacker used social engineering to trick two employees, took over their work accounts and copied customer records, including names, email addresses, phone numbers, subscriptions, invoices and contract details. According to the company, business data inside its apps, passwords or tokens, and card or bank numbers were not taken.'],
+      ['How the hack worked', 'No server was broken into — human trust was. Tricking an employee into logging in or granting access was the door. Once inside, customer lists and billing records look the same as they do to a legitimate employee. That is why large companies now treat staff awareness and limited access as part of security, not just passwords.'],
+      ['Where the real risk lies', 'Even without leaked passwords, real invoice and contract details let an attacker send a payment request where the invoice number and amount all match — only the bank account number has been changed. For freelancers and small businesses, “our bank account has changed, send it to this new number” is the most familiar form of this trick.'],
+      ['How to stay safe', 'One, if a bank-account change request arrives, call a known number to verify before paying, even if the invoice number matches — never a number given in the message. Two, for large payments, have two people check the recipient name and number. Three, keep 2FA on business email and billing accounts, and teach staff not to approve unfamiliar login requests. Four, pause before paying any suspicious request — urgency is the fraudster’s biggest weapon.'],
+      ['Sources', 'BleepingComputer (31 December 2026), based on Zoho’s announcement. The statement that passwords and card data were not affected comes from the company.'],
+    ],
+  },
   'princess-cruises-phishing-real-booking-data-2026-12-31': {
     title: 'Fake Payment Emails With Real Booking Details — Phishing Targets Princess Cruises Customers',
     excerpt: 'Since 27 December, customers have received emails carrying their real name, booking number, dates and correct price, but the payment button leads to a fake site. Real details in a message do not make it genuine.',
