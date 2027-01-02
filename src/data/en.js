@@ -320,6 +320,39 @@ export const GUIDE_EN = {
 }
 
 export const BLOG_EN = {
+  'bangladesh-bank-card-to-mfs-2fa-deadline-2027-01-02': {
+    title: 'Card to bKash/Nagad Add Money: Own-Name Wallet and 2FA Becoming Mandatory, Deadline Extended to 31 March',
+    excerpt: 'Bangladesh Bank has given banks and MFS providers until 31 March 2027 to put card-to-personal-wallet security in place. Two-factor authentication (2FA) is now mandatory for every Add Money transaction.',
+    body: [
+      ['What happened', 'Bangladesh Bank has given banks and mobile financial service (MFS) providers three more months — until 31 March 2027 — to meet the security requirements for adding money from a bank card to a personal mobile wallet. A new circular also makes two-factor authentication (2FA) mandatory for every Add Money transaction, so knowing the card details alone is not enough; a second check such as a code sent to your phone is required.'],
+      ['Why this rule exists', 'An earlier directive said card money may only go into an MFS account registered in the cardholder’s own name. The reason is simple: if someone steals your card number, they could fill a stranger’s wallet and move the money away quickly. If the wallet must be in the same name, that path closes. As an interim step, first linking a card involved a token transaction of up to Tk 500 and a 24-hour wait.'],
+      ['What it means for you', 'The fear of Add Money suddenly stopping on 1 January has eased for now, because the deadline moved. But the rule is not cancelled — institutions only got more preparation time. If your wallet is registered in someone else’s name or opened with someone else’s SIM, adding money from your own card may become a problem later. Check whose name your wallet is registered in.'],
+      ['How to stay safe', 'One, keep both your card and wallet in your own name and avoid using a wallet registered to someone else. Two, never give your 2FA code or OTP to anyone — your bank or bKash/Nagad never asks for codes by phone. Three, do not send photos of your card number, expiry date or CVV over Messenger or WhatsApp. Four, never enter card details on unfamiliar links; use Add Money only inside the official app. Five, if you see an unknown card transaction, call your bank’s official hotline at once and block the card.'],
+      ['Sources', 'The Daily Star, based on Bangladesh Bank’s circular of 31 December 2026. The deadline was extended to 31 March 2027; the rule was not cancelled.'],
+    ],
+  },
+  'india-smriti-bank-server-hack-75-lakh-2027-01-02': {
+    title: 'Bank Server Hacked, ₹75 Lakh Taken From 36 Accounts — Attack Stopped by Shutting Down the Server',
+    excerpt: 'Attackers broke into the server of Smriti Nagrik Sahakari Bank in Madhya Pradesh, India, and took about ₹75 lakh from 36 accounts. The bank shut its server after a security alert, and police froze about ₹25 lakh.',
+    body: [
+      ['What happened', 'Smriti Nagrik Sahakari Bank in Mandsaur, Madhya Pradesh, India, suffered a cyberattack on its server. Reports published on 1 January 2027 say criminals took about ₹75 lakh from 36 accounts, including about ₹35 lakh from a single trust account. The bank’s security system detected suspicious activity and raised an alert, after which management shut down the server so the attack could go no further. Police registered a case on the bank’s complaint and froze about ₹25 lakh that had been transferred to other accounts.'],
+      ['How the hack worked', 'Reports say the target was the bank’s central digital system, not customers’ individual phones. How exactly the attackers got into the server has not been disclosed, and it has not been stated whether customer personal data was copied. In incidents like this, weak passwords, unpatched software or unauthorised access to internal systems are common doors — but which one applied here cannot be confirmed until the investigation ends.'],
+      ['The lesson', 'A small or cooperative bank does not mean small risk. Once a server is taken over, money can be moved from many accounts at once without any OTP reaching customers’ phones. The good part here: shutting the server quickly after the alert and the police freezing funds fast stopped the loss from growing and held back part of the money.'],
+      ['How to stay safe', 'One, keep SMS and app notifications for your bank account always on, so unknown transactions catch your eye at once. Two, if you see an unknown debit, call your bank’s official hotline without delay and ask for a temporary block if needed — reporting fast improves the chance of freezing the money. Three, do not reuse the same password everywhere, and keep 2FA on for banking apps. Four, never give your OTP, PIN or password to links or callers claiming to be from your bank.'],
+      ['Sources', 'Reports by Amar Ujala and Patrika (1 January 2027), based on statements from Mandsaur police. The method used to enter the server has not been disclosed.'],
+    ],
+  },
+  'kaspersky-fake-android-vpn-backdoor-wallet-2027-01-02': {
+    title: 'Installing a Fake VPN App Can Hand Your Phone to Hackers — Even Crypto Wallet Private Keys Can Be Stolen',
+    excerpt: 'Kaspersky says a fake Android VPN app spread through phishing pages as an APK can use an old security flaw to take full control of a phone, read SMS messages and steal crypto wallet private keys.',
+    body: [
+      ['What happened', 'Cybersecurity firm Kaspersky announced on 30 December 2026 that it found a fake Android VPN app that is actually a backdoor. People searching for a VPN land on phishing pages and download an APK file to install manually — not from the Play Store. Once installed, the app tries to take over the phone. Kaspersky has not said how many people were infected or whether any cryptocurrency was stolen.'],
+      ['How the hack works', 'The app exploits CVE-2026-43284, an old security flaw that Google fixed in its November 2026 Android security update. So if your phone has the November 2026 security patch or later, this specific trick should not work. Without the patch, the app can gain root access — the highest level of control over the phone. It can then see what is on your screen, use the camera and microphone, read SMS messages including OTPs, overlay fake login pages on other apps, and steal crypto wallet private keys. With a private key, an attacker can move wallet funds without your approval.'],
+      ['Who is at risk', 'People who install APKs downloaded from websites or links and have not updated their phone’s security patch for a long time are most at risk. The same caution applies to free VPNs, free premium apps, or any app downloaded from an unfamiliar site.'],
+      ['How to stay safe', 'One, install apps only from official places such as the Google Play Store; do not download APKs from links. Two, check your Android security update date in Settings and install the latest update. Three, do not grant SMS, accessibility or device admin permissions to unfamiliar apps. Four, if you did install such an app, take the phone offline, change important passwords from another safe device, move any crypto to a new wallet, and factory reset the phone if needed — deleting the app alone does not bring back a stolen key.'],
+      ['Sources', 'Kaspersky official press release (30 December 2026). Victim numbers and any crypto theft were not disclosed.'],
+    ],
+  },
   'bangladesh-cirt-cloverworm-fake-meeting-warning-2027-01-01': {
     title: 'Fake Zoom/Teams Meeting Could Cost Your Passwords — Bangladesh CIRT Warns of Cloverworm',
     excerpt: 'BGD e-GOV CIRT issued a HIGH severity advisory on 31 December: fake meeting invites and the ClickFix trick are being used to steal browser passwords, session tokens and crypto wallet data. No confirmed victims in Bangladesh were named — this is an early warning.',
