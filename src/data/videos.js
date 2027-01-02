@@ -31,7 +31,7 @@ export function viewsUpdatedLabel() {
   }
 }
 
-// All long-form videos, newest first. Source: YouTube channel, auto-synced 1 Jan 2027.
+// All long-form videos, newest first. Source: YouTube channel, auto-synced 2 Jan 2027.
 export const VIDEOS = [
   { id: 'FeS53Dsy-X4', title: 'SVG File দিয়ে কি সত্যিই Browser Hack করা সম্ভব? 😱 | Cyber Security Bangla', date: '21 Dec 2026', views: 50, likes: 0, duration: '2:46' },
   { id: 'wKBtnDUcjFM', title: 'How to Install Kali Linux on Windows 10/11 Using VirtualBox | Full Tutorial Bangla 2026 🔥', date: '6 Dec 2026', views: 123, likes: 2, duration: '4:42' },
